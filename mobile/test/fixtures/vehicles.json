@@ -1,0 +1,139 @@
+{
+ "data": [
+  {
+   "id": 3,
+   "plate_number": "TX-195-DE",
+   "brand": "Kia",
+   "model": "Rio",
+   "color": "Vert et blanc",
+   "year": 2020,
+   "vin": null,
+   "acquired_on": "2022-10-01",
+   "purchase_price": 7300000,
+   "fuel_type": "essence",
+   "fuel_type_label": "Essence",
+   "mileage": 130913,
+   "status": "active",
+   "status_label": "En activité",
+   "photo_url": null,
+   "notes": "DÉMO — données fictives",
+   "current_driver": {
+    "id": 3,
+    "name": "Arsène Moukala",
+    "phone": "+242066000003",
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 943000,
+    "remitted": 943000,
+    "outstanding": 0,
+    "commission": 235750,
+    "owner_share": 707250,
+    "expenses": 115030,
+    "owner_result": 592220
+   }
+  },
+  {
+   "id": 1,
+   "plate_number": "TX-402-AA",
+   "brand": "Toyota",
+   "model": "Corolla",
+   "color": "Vert et blanc",
+   "year": 2018,
+   "vin": null,
+   "acquired_on": "2024-10-01",
+   "purchase_price": 6500000,
+   "fuel_type": "hybride",
+   "fuel_type_label": "Hybride",
+   "mileage": 151419,
+   "status": "active",
+   "status_label": "En activité",
+   "photo_url": null,
+   "notes": "DÉMO — données fictives",
+   "current_driver": {
+    "id": 1,
+    "name": "Jean Mabiala",
+    "phone": "+242066000001",
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 1186000,
+    "remitted": 1181000,
+    "outstanding": 5000,
+    "commission": 296500,
+    "owner_share": 889500,
+    "expenses": 159810,
+    "owner_result": 729690
+   }
+  },
+  {
+   "id": 2,
+   "plate_number": "TX-718-BC",
+   "brand": "Hyundai",
+   "model": "Elantra",
+   "color": "Vert et blanc",
+   "year": 2019,
+   "vin": null,
+   "acquired_on": "2023-10-01",
+   "purchase_price": 6900000,
+   "fuel_type": "essence",
+   "fuel_type_label": "Essence",
+   "mileage": 107952,
+   "status": "active",
+   "status_label": "En activité",
+   "photo_url": null,
+   "notes": "DÉMO — données fictives",
+   "current_driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou",
+    "phone": "+242066000002",
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 1049000,
+    "remitted": 1049000,
+    "outstanding": 0,
+    "commission": 262250,
+    "owner_share": 786750,
+    "expenses": 167455,
+    "owner_result": 619295
+   }
+  },
+  {
+   "id": 4,
+   "plate_number": "TX-884-FG",
+   "brand": "Peugeot",
+   "model": "301",
+   "color": "Vert et blanc",
+   "year": 2021,
+   "vin": null,
+   "acquired_on": "2021-10-01",
+   "purchase_price": 7700000,
+   "fuel_type": "gasoil",
+   "fuel_type_label": "Gasoil",
+   "mileage": 185319,
+   "status": "broken",
+   "status_label": "En panne",
+   "photo_url": null,
+   "notes": "DÉMO — données fictives",
+   "current_driver": {
+    "id": 4,
+    "name": "Christian Ngoma",
+    "phone": "+242066000004",
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 689000,
+    "remitted": 674000,
+    "outstanding": 15000,
+    "commission": 172250,
+    "owner_share": 516750,
+    "expenses": 171600,
+    "owner_result": 345150
+   }
+  }
+ ],
+ "meta": {
+  "period": "2026-11"
+ }
+}

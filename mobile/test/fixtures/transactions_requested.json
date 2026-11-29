@@ -1,0 +1,60 @@
+{
+ "data": [
+  {
+   "id": 5,
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "date": "2026-11-29",
+   "type": "advance",
+   "type_label": "Avance sur commission",
+   "is_debit": true,
+   "is_system": false,
+   "amount": 25000,
+   "reason": "Scolarité des enfants",
+   "due_on": null,
+   "status": "requested",
+   "status_label": "En attente",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "authorized_by": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  }
+ ],
+ "links": {
+  "first": "http://localhost:8000/api/v1/driver-transactions?page=1",
+  "last": "http://localhost:8000/api/v1/driver-transactions?page=1",
+  "prev": null,
+  "next": null
+ },
+ "meta": {
+  "current_page": 1,
+  "from": 1,
+  "last_page": 1,
+  "links": [
+   {
+    "url": null,
+    "label": "&laquo; Précédent",
+    "page": null,
+    "active": false
+   },
+   {
+    "url": "http://localhost:8000/api/v1/driver-transactions?page=1",
+    "label": "1",
+    "page": 1,
+    "active": true
+   },
+   {
+    "url": null,
+    "label": "Suivant &raquo;",
+    "page": null,
+    "active": false
+   }
+  ],
+  "path": "http://localhost:8000/api/v1/driver-transactions",
+  "per_page": 100,
+  "to": 1,
+  "total": 1
+ }
+}

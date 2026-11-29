@@ -1,0 +1,31 @@
+{
+ "data": {
+  "id": 1,
+  "first_name": "Jean",
+  "last_name": "Mabiala",
+  "full_name": "Jean Mabiala",
+  "phone": "+242066000001",
+  "address": "Brazzaville (démo)",
+  "id_number": null,
+  "license_number": "DEMO-1000",
+  "license_expires_on": "2028-11-29",
+  "hired_on": "2025-10-01",
+  "commission_rate": 25,
+  "has_custom_rate": false,
+  "payment_method": "mtn_momo",
+  "payment_method_label": "MTN Mobile Money",
+  "payment_account": "06 600 00 01",
+  "status": "active",
+  "status_label": "Actif",
+  "has_account": true,
+  "email": null,
+  "current_vehicle": {
+   "id": 1,
+   "plate_number": "TX-402-AA",
+   "brand": "Toyota",
+   "model": "Corolla",
+   "mileage": 151419,
+   "since": "2026-10-01"
+  }
+ }
+}

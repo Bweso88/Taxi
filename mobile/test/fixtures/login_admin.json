@@ -1,0 +1,22 @@
+{
+ "token": "test-token",
+ "token_type": "Bearer",
+ "user": {
+  "id": 1,
+  "name": "Propriétaire (démo)",
+  "email": "demo.proprietaire@taxi-manager.test",
+  "phone": "+242066000000",
+  "role": "admin",
+  "role_label": "Administrateur",
+  "is_active": true,
+  "last_login_at": "2026-11-29T08:39:13+01:00",
+  "driver_id": null
+ },
+ "driver": null,
+ "settings": {
+  "company_name": "TAXI MANAGER",
+  "manager_phone": null,
+  "default_commission_rate": 25,
+  "currency": "XAF"
+ }
+}

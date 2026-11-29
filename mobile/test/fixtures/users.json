@@ -1,0 +1,70 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "name": "Propriétaire (démo)",
+   "email": "demo.proprietaire@taxi-manager.test",
+   "phone": "+242066000000",
+   "role": "admin",
+   "role_label": "Administrateur",
+   "is_active": true,
+   "last_login_at": "2026-11-29T08:39:13+01:00",
+   "driver_id": null
+  },
+  {
+   "id": 5,
+   "name": "Arsène Moukala",
+   "email": null,
+   "phone": "+242066000003",
+   "role": "driver",
+   "role_label": "Chauffeur",
+   "is_active": true,
+   "last_login_at": null,
+   "driver_id": 3
+  },
+  {
+   "id": 6,
+   "name": "Christian Ngoma",
+   "email": null,
+   "phone": "+242066000004",
+   "role": "driver",
+   "role_label": "Chauffeur",
+   "is_active": true,
+   "last_login_at": null,
+   "driver_id": 4
+  },
+  {
+   "id": 3,
+   "name": "Jean Mabiala",
+   "email": null,
+   "phone": "+242066000001",
+   "role": "driver",
+   "role_label": "Chauffeur",
+   "is_active": true,
+   "last_login_at": null,
+   "driver_id": 1
+  },
+  {
+   "id": 4,
+   "name": "Patrick Nkounkou",
+   "email": null,
+   "phone": "+242066000002",
+   "role": "driver",
+   "role_label": "Chauffeur",
+   "is_active": true,
+   "last_login_at": null,
+   "driver_id": 2
+  },
+  {
+   "id": 2,
+   "name": "Gestionnaire (démo)",
+   "email": "demo.gestionnaire@taxi-manager.test",
+   "phone": null,
+   "role": "manager",
+   "role_label": "Gestionnaire",
+   "is_active": true,
+   "last_login_at": null,
+   "driver_id": null
+  }
+ ]
+}

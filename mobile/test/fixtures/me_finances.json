@@ -1,0 +1,191 @@
+{
+ "data": {
+  "period": "2026-11",
+  "period_label": "novembre 2026",
+  "commission_rate": 25,
+  "payroll": {
+   "validated": false,
+   "gross_revenue": 1186000,
+   "commission": 296500,
+   "deductions": 55000,
+   "net": 241500,
+   "paid": 0,
+   "remaining": 241500,
+   "carried_debt": 0,
+   "details": {
+    "period": "2026-11",
+    "period_label": "novembre 2026",
+    "driver_id": 1,
+    "gross_revenue": 1186000,
+    "remitted": 1181000,
+    "worked_days": 24,
+    "rates": [
+     {
+      "rate": 25,
+      "revenue": 1186000,
+      "commission": 296500
+     }
+    ],
+    "commission": 296500,
+    "unremitted": 5000,
+    "eligible_debt": 50000,
+    "total_debt": 50000,
+    "deductions": 55000,
+    "net": 241500,
+    "carried_debt": 0,
+    "pending_declarations": 1
+   }
+  },
+  "debts": [
+   {
+    "id": 3,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "date": "2026-11-18",
+    "type": "advance",
+    "type_label": "Avance sur commission",
+    "is_debit": true,
+    "is_system": false,
+    "amount": 50000,
+    "reason": "Santé",
+    "due_on": null,
+    "status": "approved",
+    "status_label": "Validée",
+    "cancel_reason": null,
+    "created_at": "2026-11-29T08:20:08+01:00",
+    "repaid": 0,
+    "remaining": 50000
+   },
+   {
+    "id": 7,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "date": "2026-10-31",
+    "type": "shortfall",
+    "type_label": "Recette non remise",
+    "is_debit": true,
+    "is_system": true,
+    "amount": 10000,
+    "reason": "Recette du 31/10/2026 non remise",
+    "due_on": null,
+    "status": "approved",
+    "status_label": "Validée",
+    "cancel_reason": null,
+    "created_at": "2026-11-29T08:20:08+01:00",
+    "repaid": 10000,
+    "remaining": 0
+   },
+   {
+    "id": 6,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "date": "2026-10-17",
+    "type": "shortfall",
+    "type_label": "Recette non remise",
+    "is_debit": true,
+    "is_system": true,
+    "amount": 10000,
+    "reason": "Recette du 17/10/2026 non remise",
+    "due_on": null,
+    "status": "approved",
+    "status_label": "Validée",
+    "cancel_reason": null,
+    "created_at": "2026-11-29T08:20:08+01:00",
+    "repaid": 10000,
+    "remaining": 0
+   },
+   {
+    "id": 1,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "date": "2026-10-10",
+    "type": "advance",
+    "type_label": "Avance sur commission",
+    "is_debit": true,
+    "is_system": false,
+    "amount": 30000,
+    "reason": "Frais de route",
+    "due_on": null,
+    "status": "approved",
+    "status_label": "Validée",
+    "cancel_reason": null,
+    "created_at": "2026-11-29T08:20:08+01:00",
+    "repaid": 30000,
+    "remaining": 0
+   }
+  ],
+  "debt_remaining": 50000,
+  "requests": [],
+  "payments": [
+   {
+    "id": 1,
+    "payroll_id": 1,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "period": "2026-10",
+    "paid_on": "2026-11-01",
+    "amount": 269750,
+    "method": "mtn_momo",
+    "method_label": "MTN Mobile Money",
+    "reference": "DEMO-1",
+    "receipt_number": "REC-2026-000001",
+    "status": "paid",
+    "cancel_reason": null
+   }
+  ],
+  "payrolls": [
+   {
+    "id": 1,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "period": "2026-10",
+    "period_label": "octobre 2026",
+    "gross_revenue": 1279000,
+    "commission": 319750,
+    "deductions": 50000,
+    "net": 269750,
+    "paid": 269750,
+    "remaining": 0,
+    "carried_debt": 50000,
+    "status": "paid",
+    "status_label": "Soldée",
+    "details": {
+     "period": "2026-10",
+     "period_label": "octobre 2026",
+     "driver_id": 1,
+     "gross_revenue": 1279000,
+     "remitted": 1259000,
+     "worked_days": 27,
+     "rates": [
+      {
+       "rate": 25,
+       "revenue": 1279000,
+       "commission": 319750
+      }
+     ],
+     "commission": 319750,
+     "unremitted": 0,
+     "eligible_debt": 50000,
+     "total_debt": 100000,
+     "deductions": 50000,
+     "net": 269750,
+     "carried_debt": 50000,
+     "pending_declarations": 0
+    },
+    "validated_at": "2026-11-29T08:20:08+01:00"
+   }
+  ]
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "data": [
+  {
+   "id": 18,
+   "name": "Assurance",
+   "group": "administrative",
+   "group_label": "Charges administratives"
+  },
+  {
+   "id": 20,
+   "name": "Carte grise",
+   "group": "administrative",
+   "group_label": "Charges administratives"
+  },
+  {
+   "id": 22,
+   "name": "Documents administratifs",
+   "group": "administrative",
+   "group_label": "Charges administratives"
+  },
+  {
+   "id": 21,
+   "name": "Taxes",
+   "group": "administrative",
+   "group_label": "Charges administratives"
+  },
+  {
+   "id": 19,
+   "name": "Visite technique",
+   "group": "administrative",
+   "group_label": "Charges administratives"
+  },
+  {
+   "id": 14,
+   "name": "Lavage",
+   "group": "daily",
+   "group_label": "Charges quotidiennes"
+  },
+  {
+   "id": 17,
+   "name": "Petites dépenses",
+   "group": "daily",
+   "group_label": "Charges quotidiennes"
+  },
+  {
+   "id": 16,
+   "name": "Péage",
+   "group": "daily",
+   "group_label": "Charges quotidiennes"
+  },
+  {
+   "id": 15,
+   "name": "Stationnement",
+   "group": "daily",
+   "group_label": "Charges quotidiennes"
+  },
+  {
+   "id": 1,
+   "name": "Essence",
+   "group": "fuel",
+   "group_label": "Carburant"
+  },
+  {
+   "id": 2,
+   "name": "Gasoil",
+   "group": "fuel",
+   "group_label": "Carburant"
+  },
+  {
+   "id": 25,
+   "name": "Autres frais",
+   "group": "general",
+   "group_label": "Frais généraux"
+  },
+  {
+   "id": 24,
+   "name": "Communication",
+   "group": "general",
+   "group_label": "Frais généraux"
+  },
+  {
+   "id": 23,
+   "name": "Loyer / bureau",
+   "group": "general",
+   "group_label": "Frais généraux"
+  },
+  {
+   "id": 8,
+   "name": "Amortisseurs",
+   "group": "maintenance",
+   "group_label": "Entretien"
+  },
+  {
+   "id": 6,
+   "name": "Batterie",
+   "group": "maintenance",
+   "group_label": "Entretien"
+  },
+  {
+   "id": 4,
+   "name": "Filtres",
+   "group": "maintenance",
+   "group_label": "Entretien"
+  },
+  {
+   "id": 7,
+   "name": "Freins",
+   "group": "maintenance",
+   "group_label": "Entretien"
+  },
+  {
+   "id": 5,
+   "name": "Pneumatiques",
+   "group": "maintenance",
+   "group_label": "Entretien"
+  },
+  {
+   "id": 3,
+   "name": "Vidange",
+   "group": "maintenance",
+   "group_label": "Entretien"
+  },
+  {
+   "id": 10,
+   "name": "Boîte de vitesses",
+   "group": "repair",
+   "group_label": "Réparations"
+  },
+  {
+   "id": 12,
+   "name": "Carrosserie",
+   "group": "repair",
+   "group_label": "Réparations"
+  },
+  {
+   "id": 9,
+   "name": "Moteur",
+   "group": "repair",
+   "group_label": "Réparations"
+  },
+  {
+   "id": 13,
+   "name": "Pneumatiques",
+   "group": "repair",
+   "group_label": "Réparations"
+  },
+  {
+   "id": 11,
+   "name": "Électricité",
+   "group": "repair",
+   "group_label": "Réparations"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "data": {
+  "id": 1,
+  "plate_number": "TX-402-AA",
+  "brand": "Toyota",
+  "model": "Corolla",
+  "mileage": 151419,
+  "status": "active",
+  "status_label": "En activité",
+  "next_oil_change_km": 2500,
+  "next_oil_change_on": "2027-01-28"
+ }
+}

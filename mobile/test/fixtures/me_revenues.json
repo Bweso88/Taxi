@@ -1,0 +1,688 @@
+{
+ "data": [
+  {
+   "id": 198,
+   "date": "2026-11-29",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 45000,
+   "remitted_amount": 45000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11250,
+   "owner_share": 33750,
+   "start_mileage": null,
+   "end_mileage": null,
+   "distance": null,
+   "comment": null,
+   "status": "declared",
+   "status_label": "À valider",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 196,
+   "date": "2026-11-28",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 57000,
+   "remitted_amount": 57000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 14250,
+   "owner_share": 42750,
+   "start_mileage": 151235,
+   "end_mileage": 151419,
+   "distance": 184,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 193,
+   "date": "2026-11-27",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 151076,
+   "end_mileage": 151235,
+   "distance": 159,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 190,
+   "date": "2026-11-26",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 150905,
+   "end_mileage": 151076,
+   "distance": 171,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 187,
+   "date": "2026-11-25",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 52000,
+   "remitted_amount": 52000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13000,
+   "owner_share": 39000,
+   "start_mileage": 150718,
+   "end_mileage": 150905,
+   "distance": 187,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 184,
+   "date": "2026-11-24",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 52000,
+   "remitted_amount": 52000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13000,
+   "owner_share": 39000,
+   "start_mileage": 150546,
+   "end_mileage": 150718,
+   "distance": 172,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 181,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 150360,
+   "end_mileage": 150546,
+   "distance": 186,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 177,
+   "date": "2026-11-21",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 48000,
+   "remitted_amount": 48000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12000,
+   "owner_share": 36000,
+   "start_mileage": 150201,
+   "end_mileage": 150360,
+   "distance": 159,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 173,
+   "date": "2026-11-20",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 54000,
+   "remitted_amount": 54000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13500,
+   "owner_share": 40500,
+   "start_mileage": 150034,
+   "end_mileage": 150201,
+   "distance": 167,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 169,
+   "date": "2026-11-19",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 149849,
+   "end_mileage": 150034,
+   "distance": 185,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 165,
+   "date": "2026-11-18",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 149628,
+   "end_mileage": 149849,
+   "distance": 221,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 161,
+   "date": "2026-11-17",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 149408,
+   "end_mileage": 149628,
+   "distance": 220,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 157,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 43000,
+   "remitted_amount": 43000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10750,
+   "owner_share": 32250,
+   "start_mileage": 149234,
+   "end_mileage": 149408,
+   "distance": 174,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 153,
+   "date": "2026-11-14",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 149067,
+   "end_mileage": 149234,
+   "distance": 167,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 149,
+   "date": "2026-11-13",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 51000,
+   "remitted_amount": 51000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12750,
+   "owner_share": 38250,
+   "start_mileage": 148904,
+   "end_mileage": 149067,
+   "distance": 163,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 145,
+   "date": "2026-11-12",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 53000,
+   "remitted_amount": 53000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13250,
+   "owner_share": 39750,
+   "start_mileage": 148749,
+   "end_mileage": 148904,
+   "distance": 155,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 141,
+   "date": "2026-11-11",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 148550,
+   "end_mileage": 148749,
+   "distance": 199,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 137,
+   "date": "2026-11-10",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 148392,
+   "end_mileage": 148550,
+   "distance": 158,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 133,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 148213,
+   "end_mileage": 148392,
+   "distance": 179,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 129,
+   "date": "2026-11-07",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 49000,
+   "remitted_amount": 49000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12250,
+   "owner_share": 36750,
+   "start_mileage": 148053,
+   "end_mileage": 148213,
+   "distance": 160,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 125,
+   "date": "2026-11-06",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 147894,
+   "end_mileage": 148053,
+   "distance": 159,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 121,
+   "date": "2026-11-05",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 147671,
+   "end_mileage": 147894,
+   "distance": 223,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 117,
+   "date": "2026-11-04",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 50000,
+   "remitted_amount": 45000,
+   "outstanding": 5000,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12500,
+   "owner_share": 37500,
+   "start_mileage": 147487,
+   "end_mileage": 147671,
+   "distance": 184,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 113,
+   "date": "2026-11-03",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 50000,
+   "remitted_amount": 50000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12500,
+   "owner_share": 37500,
+   "start_mileage": 147292,
+   "end_mileage": 147487,
+   "distance": 195,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 109,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 147136,
+   "end_mileage": 147292,
+   "distance": 156,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "created_at": "2026-11-29T08:20:08+01:00"
+  }
+ ],
+ "summary": {
+  "period": "2026-11",
+  "period_label": "novembre 2026",
+  "total": 1186000,
+  "driver_share": 296500,
+  "outstanding": 5000,
+  "commission_rate": 25,
+  "pending": 1
+ }
+}

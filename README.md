@@ -1,0 +1,93 @@
+# TAXI MANAGER
+
+Application de gestion et de rentabilité d'une flotte de taxis — République du Congo, montants en FCFA.
+
+> **État : MVP livré.** Tableau de bord, taxis et chauffeurs, recettes quotidiennes, dépenses, avances
+> et dettes, rémunérations mensuelles et clôture, maintenance et alertes, 12 rapports PDF / Excel.
+
+**Espace propriétaire / gestionnaire** — tableau de bord, flotte, finances, rémunération d'un chauffeur, rapports
+
+![Espace propriétaire](docs/screenshots/espace-proprietaire.png)
+
+**Espace chauffeur** — accueil, déclaration de recette, fiche de paie et dettes, profil
+
+![Espace chauffeur](docs/screenshots/espace-chauffeur.png)
+
+## Documentation
+
+- [Architecture, schéma de base de données, règles de calcul, rôles](docs/ARCHITECTURE.md)
+- [Design system (maquettes Stitch)](docs/DESIGN_SYSTEM.md) · [maquettes de référence](docs/ui-references/)
+
+## Structure
+
+```
+backend/   API REST Laravel 13 (PHP 8.3) — MySQL 8 en production
+mobile/    Application Flutter 3.50 (Android / iOS) — Riverpod, go_router, Dio
+docs/      Architecture, design system, maquettes, captures
+```
+
+## Démarrer en local
+
+### Prérequis
+
+PHP 8.3+, Composer, MySQL 8 (ou Docker), Flutter 3.50.
+
+### Backend
+
+```bash
+docker compose up -d                       # MySQL 8 (bases taxi_manager et taxi_manager_test)
+cd backend
+composer install
+cp .env.example .env && php artisan key:generate
+# Renseigner TAXI_ADMIN_EMAIL et TAXI_ADMIN_PASSWORD (compte du propriétaire) dans .env
+php artisan migrate --seed                 # paramètres, catégories de dépenses, compte propriétaire
+php artisan db:seed --class=DemoSeeder     # facultatif : données de démonstration
+php artisan serve                          # http://localhost:8000
+```
+
+Sans MySQL, pour un essai rapide : `DB_CONNECTION=sqlite` dans `.env`, puis `touch database/database.sqlite`.
+
+**Comptes de démonstration** (mot de passe `Demo1234!`, données fictives) :
+
+| Profil | Identifiant |
+|---|---|
+| Propriétaire | `demo.proprietaire@taxi-manager.test` |
+| Gestionnaire | `demo.gestionnaire@taxi-manager.test` |
+| Chauffeurs | `06 600 00 01` à `06 600 00 04` |
+
+Le mois précédent est clôturé et payé ; le mois en cours est ouvert, avec une recette et une demande
+d'avance en attente de validation.
+
+### Mobile
+
+```bash
+cd mobile
+flutter pub get
+flutter run                                                    # émulateur Android → 10.0.2.2:8000
+flutter run --dart-define=API_BASE_URL=http://<IP>:8000/api/v1 # téléphone sur le même réseau
+```
+
+En production, compiler avec l'URL HTTPS de l'API : `--dart-define=API_BASE_URL=https://…/api/v1`.
+
+### Tests et qualité
+
+```bash
+cd backend && vendor/bin/pest && vendor/bin/pint --test   # 99 tests (calculs financiers, droits, API)
+cd mobile && flutter analyze && flutter test               # 26 tests (calculs, écrans, formulaires)
+```
+
+## Les trois distinctions respectées
+
+- **Recettes générées ≠ argent remis** : chaque recette garde les deux montants ; le reste non remis
+  est suivi, puis retenu une seule fois sur la commission.
+- **Avance ≠ dépense** : une avance est une créance sur le chauffeur, jamais une charge du taxi.
+- **Part propriétaire ≠ bénéfice** : le résultat est la part propriétaire moins les dépenses.
+
+## Points à connaître
+
+- **Interface** : application mobile (et non Blade comme prévu au départ dans le cahier des charges),
+  conformément aux maquettes fournies. L'API permet d'ajouter un back-office web plus tard.
+- **Opérations financières** : jamais supprimées, seulement annulées (motif, auteur, date, journal).
+  Un mois clôturé est verrouillé.
+- **Non inclus dans ce MVP** : notifications push, mode hors ligne, réinitialisation du mot de passe
+  par e-mail / SMS, back-office web. Voir [Limites et suite](docs/ARCHITECTURE.md#8-limites-connues-et-suite).

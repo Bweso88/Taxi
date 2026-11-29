@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAXI MANAGER — Flotte (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#19B96B',
+        'on-accent': '#05422B',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'tint': '#E8F5ED',
+        'on-tint': '#064E32',
+        'success': '#087A42',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#087A42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064E32',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#064E32',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F5ED',
+        'light-on-secondary-container': '#064E32',
+        'light-error': '#DC4545',
+        'light-on-error': '#101010',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7F6',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7F6',
+        'light-surface-container': '#E8F5ED',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#064E32',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#19B96B',
+        'dark-primary': '#19B96B',
+        'dark-on-primary': '#05422B',
+        'dark-primary-container': '#087A42',
+        'dark-on-primary-container': '#E8F5ED',
+        'dark-secondary': '#E8F5ED',
+        'dark-on-secondary': '#064E32',
+        'dark-secondary-container': '#064E32',
+        'dark-on-secondary-container': '#E8F5ED',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1510',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111F17',
+        'dark-surface-dim': '#0B1510',
+        'dark-surface-bright': '#1E3327',
+        'dark-surface-container-lowest': '#08100C',
+        'dark-surface-container-low': '#111F17',
+        'dark-surface-container': '#16291F',
+        'dark-surface-container-high': '#1E3327',
+        'dark-surface-container-highest': '#274032',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#274032',
+        'dark-on-surface-variant': '#97A5BA',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#274032',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#087A42',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- En-tête mobile Gestionnaire (parité exacte) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_taxi</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">TAXI MANAGER</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Administrateur · Flotte</span>
+        </div>
+      </div>
+
+      <button id="add-fleet-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Ajouter</span>
+      </button>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 p-4 pb-24 flex flex-col gap-4">
+
+      <!-- Sélecteur Véhicules / Chauffeurs -->
+      <div class="grid grid-cols-2 gap-1.5 bg-light-surface-container p-1 rounded border border-light-outline-variant" role="tablist" aria-label="Vue de la flotte">
+        <button type="button" role="tab" aria-selected="true" data-tab="vehicules" class="fleet-tab py-2 px-3 rounded-sm font-label text-label-md bg-light-surface text-light-primary shadow-sm transition-colors">Véhicules (24)</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="chauffeurs" class="fleet-tab py-2 px-3 rounded-sm font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">Chauffeurs (22)</button>
+      </div>
+
+      <!-- Barre de recherche + Filtres -->
+      <div class="flex flex-col gap-2.5">
+        <div class="relative">
+          <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="fleet-search" type="search" placeholder="Immatriculation ou chauffeur..." aria-label="Rechercher dans la flotte" class="w-full pl-9 pr-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5" role="group" aria-label="Filtrer par statut">
+          <button type="button" data-status-filter="all" class="status-chip shrink-0 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Tous</button>
+          <button type="button" data-status-filter="actif" class="status-chip shrink-0 px-3 py-1 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Actifs</button>
+          <button type="button" data-status-filter="retard" class="status-chip shrink-0 px-3 py-1 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Retard</button>
+          <button type="button" data-status-filter="immobilise" class="status-chip shrink-0 px-3 py-1 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">Immobilisés</button>
+        </div>
+      </div>
+
+      <!-- Panneau Véhicules -->
+      <section id="panel-vehicules" aria-label="Liste des véhicules" class="flex flex-col gap-3">
+        <article data-fleet-status="actif" class="fleet-card bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">DK-402-AA</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Toyota Corolla</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Chauffeur : Moussa Diallo</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Actif</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recettes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1 240 000</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dépenses</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-error-container tabular-nums">280 000</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Net prop.</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">650 000</span>
+            </div>
+          </div>
+        </article>
+
+        <article data-fleet-status="actif" class="fleet-card bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">DK-718-BC</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Hyundai Elantra</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Chauffeur : Ibrahima Ndiaye</p>
+            </div>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">
+              <span data-design-text-token="label-sm">Actif</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recettes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">1 120 000</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dépenses</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-error-container tabular-nums">245 000</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Net prop.</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">595 000</span>
+            </div>
+          </div>
+        </article>
+
+        <article data-fleet-status="retard" class="fleet-card bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">DK-195-DE</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kia Rio</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Chauffeur : Ousmane Sarr</p>
+            </div>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Retard</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recettes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">980 000</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dépenses</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-error-container tabular-nums">310 000</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Net prop.</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">425 000</span>
+            </div>
+          </div>
+        </article>
+
+        <article data-fleet-status="immobilise" class="fleet-card bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2">
+            <div class="flex flex-col gap-0.5">
+              <div class="flex items-center gap-2">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface">DK-884-FG</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Peugeot 301</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Chauffeur : Cheikh Fall</p>
+            </div>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Immobilisé</span>
+            </span>
+          </header>
+          <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recettes</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">640 000</span>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dépenses</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-error-container tabular-nums">410 000</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Net prop.</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">70 000</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panneau Chauffeurs (affiché au clic sur Chauffeurs) -->
+      <section id="panel-chauffeurs" aria-label="Liste des chauffeurs" class="hidden flex-col gap-3">
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-tint text-on-tint flex items-center justify-center font-label text-label-md shrink-0">MD</div>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Moussa Diallo</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">DK-402-AA · 77 458 12 90</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">Actif</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Comm. cumulée</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">310 000 FCFA</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Dette restante</span>
+              <span class="font-mono text-mono-sm text-light-on-error-container tabular-nums">30 000 FCFA</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-tint text-on-tint flex items-center justify-center font-label text-label-md shrink-0">IN</div>
+              <div class="flex flex-col">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ibrahima Ndiaye</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">DK-718-BC · 77 612 34 80</p>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">Actif</span>
+          </header>
+          <div class="grid grid-cols-2 gap-2 pt-2.5 border-t border-light-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Comm. cumulée</span>
+              <span class="font-mono text-mono-sm text-success tabular-nums">280 000 FCFA</span>
+            </div>
+            <div class="flex flex-col text-right">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Dette restante</span>
+              <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">0 FCFA</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Navigation mobile Gestionnaire (Flotte actif) -->
+    <nav aria-label="Navigation gestionnaire" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface border-t border-light-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="#accueil" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Accueil</span>
+      </a>
+      <a href="#flotte" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-primary bg-tint">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_taxi</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Flotte</span>
+      </a>
+      <a href="#finances" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Finances</span>
+      </a>
+      <a href="#rapports" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bar_chart</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Rapports</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      var tabVehicules = document.getElementById('panel-vehicules');
+      var tabChauffeurs = document.getElementById('panel-chauffeurs');
+      var currentStatus = 'all';
+      var currentSearch = '';
+
+      document.querySelectorAll('.fleet-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          document.querySelectorAll('.fleet-tab').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('bg-light-surface', 'text-light-primary', 'shadow-sm');
+            t.classList.add('text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('bg-light-surface', 'text-light-primary', 'shadow-sm');
+          tab.classList.remove('text-light-on-surface-variant');
+
+          if (target === 'vehicules') {
+            tabVehicules.classList.remove('hidden');
+            tabVehicules.classList.add('flex');
+            tabChauffeurs.classList.add('hidden');
+            tabChauffeurs.classList.remove('flex');
+          } else {
+            tabChauffeurs.classList.remove('hidden');
+            tabChauffeurs.classList.add('flex');
+            tabVehicules.classList.add('hidden');
+            tabVehicules.classList.remove('flex');
+          }
+        });
+      });
+
+      function filterCards() {
+        document.querySelectorAll('.fleet-card').forEach(function (card) {
+          var status = card.getAttribute('data-fleet-status');
+          var text = card.textContent.toLowerCase();
+          var ok = (currentStatus === 'all' || status === currentStatus) && (!currentSearch || text.indexOf(currentSearch) !== -1);
+          card.style.display = ok ? '' : 'none';
+        });
+      }
+
+      document.querySelectorAll('.status-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          currentStatus = chip.getAttribute('data-status-filter');
+          document.querySelectorAll('.status-chip').forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          });
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          chip.classList.remove('bg-light-surface', 'text-light-on-surface-variant', 'border', 'border-light-outline-variant');
+          filterCards();
+        });
+      });
+
+      document.getElementById('fleet-search').addEventListener('input', function (e) {
+        currentSearch = e.target.value.trim().toLowerCase();
+        filterCards();
+      });
+    })();
+  </script>
+
+
+</body></html>

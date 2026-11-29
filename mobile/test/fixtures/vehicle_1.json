@@ -1,0 +1,26 @@
+{
+ "data": {
+  "id": 1,
+  "plate_number": "TX-402-AA",
+  "brand": "Toyota",
+  "model": "Corolla",
+  "color": "Vert et blanc",
+  "year": 2018,
+  "vin": null,
+  "acquired_on": "2024-10-01",
+  "purchase_price": 6500000,
+  "fuel_type": "hybride",
+  "fuel_type_label": "Hybride",
+  "mileage": 151419,
+  "status": "active",
+  "status_label": "En activité",
+  "photo_url": null,
+  "notes": "DÉMO — données fictives",
+  "current_driver": {
+   "id": 1,
+   "name": "Jean Mabiala",
+   "phone": "+242066000001",
+   "since": "2026-10-01"
+  }
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "data": [
+  {
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "validated": false,
+   "preview": {
+    "period": "2026-11",
+    "period_label": "novembre 2026",
+    "driver_id": 1,
+    "gross_revenue": 1186000,
+    "remitted": 1181000,
+    "worked_days": 24,
+    "rates": [
+     {
+      "rate": 25,
+      "revenue": 1186000,
+      "commission": 296500
+     }
+    ],
+    "commission": 296500,
+    "unremitted": 5000,
+    "eligible_debt": 50000,
+    "total_debt": 50000,
+    "deductions": 55000,
+    "net": 241500,
+    "carried_debt": 0,
+    "pending_declarations": 1
+   }
+  },
+  {
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "validated": false,
+   "preview": {
+    "period": "2026-11",
+    "period_label": "novembre 2026",
+    "driver_id": 3,
+    "gross_revenue": 943000,
+    "remitted": 943000,
+    "worked_days": 24,
+    "rates": [
+     {
+      "rate": 25,
+      "revenue": 943000,
+      "commission": 235750
+     }
+    ],
+    "commission": 235750,
+    "unremitted": 0,
+    "eligible_debt": 90000,
+    "total_debt": 90000,
+    "deductions": 90000,
+    "net": 145750,
+    "carried_debt": 0,
+    "pending_declarations": 0
+   }
+  },
+  {
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "validated": false,
+   "preview": {
+    "period": "2026-11",
+    "period_label": "novembre 2026",
+    "driver_id": 4,
+    "gross_revenue": 689000,
+    "remitted": 674000,
+    "worked_days": 19,
+    "rates": [
+     {
+      "rate": 25,
+      "revenue": 689000,
+      "commission": 172250
+     }
+    ],
+    "commission": 172250,
+    "unremitted": 15000,
+    "eligible_debt": 0,
+    "total_debt": 0,
+    "deductions": 15000,
+    "net": 157250,
+    "carried_debt": 0,
+    "pending_declarations": 0
+   }
+  },
+  {
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "validated": false,
+   "preview": {
+    "period": "2026-11",
+    "period_label": "novembre 2026",
+    "driver_id": 2,
+    "gross_revenue": 1049000,
+    "remitted": 1049000,
+    "worked_days": 24,
+    "rates": [
+     {
+      "rate": 25,
+      "revenue": 1049000,
+      "commission": 262250
+     }
+    ],
+    "commission": 262250,
+    "unremitted": 0,
+    "eligible_debt": 0,
+    "total_debt": 0,
+    "deductions": 0,
+    "net": 262250,
+    "carried_debt": 0,
+    "pending_declarations": 0
+   }
+  }
+ ],
+ "summary": {
+  "period": "2026-11",
+  "period_label": "novembre 2026",
+  "is_closed": false,
+  "can_close": false,
+  "commission_total": 966750,
+  "deductions_total": 160000,
+  "net_total": 806750,
+  "remaining_total": 806750,
+  "to_validate": 4
+ }
+}

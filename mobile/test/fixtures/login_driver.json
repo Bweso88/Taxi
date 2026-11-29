@@ -1,0 +1,49 @@
+{
+ "token": "test-token",
+ "token_type": "Bearer",
+ "user": {
+  "id": 3,
+  "name": "Jean Mabiala",
+  "email": null,
+  "phone": "+242066000001",
+  "role": "driver",
+  "role_label": "Chauffeur",
+  "is_active": true,
+  "last_login_at": "2026-11-29T08:40:17+01:00",
+  "driver_id": 1
+ },
+ "driver": {
+  "id": 1,
+  "first_name": "Jean",
+  "last_name": "Mabiala",
+  "full_name": "Jean Mabiala",
+  "phone": "+242066000001",
+  "address": "Brazzaville (démo)",
+  "id_number": null,
+  "license_number": "DEMO-1000",
+  "license_expires_on": "2028-11-29",
+  "hired_on": "2025-10-01",
+  "commission_rate": 25,
+  "has_custom_rate": false,
+  "payment_method": "mtn_momo",
+  "payment_method_label": "MTN Mobile Money",
+  "payment_account": "06 600 00 01",
+  "status": "active",
+  "status_label": "Actif",
+  "has_account": true,
+  "current_vehicle": {
+   "id": 1,
+   "plate_number": "TX-402-AA",
+   "brand": "Toyota",
+   "model": "Corolla",
+   "mileage": 151419,
+   "since": "2026-10-01"
+  }
+ },
+ "settings": {
+  "company_name": "TAXI MANAGER",
+  "manager_phone": null,
+  "default_commission_rate": 25,
+  "currency": "XAF"
+ }
+}

@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAXI MANAGER — Espace Chauffeur (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#19B96B',
+        'on-accent': '#05422B',
+        'accent-container': '#FEF3C7',
+        'on-accent-container': '#78350F',
+        'tint': '#E8F5ED',
+        'on-tint': '#064E32',
+        'success': '#087A42',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#087A42',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#064E32',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#064E32',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8F5ED',
+        'light-on-secondary-container': '#064E32',
+        'light-error': '#DC4545',
+        'light-on-error': '#101010',
+        'light-error-container': '#FEE2E2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#F5F7F6',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E2E8F0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7F6',
+        'light-surface-container': '#E8F5ED',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E2E8F0',
+        'light-on-surface-variant': '#5B697E',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'light-inverse-surface': '#064E32',
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#19B96B',
+        'dark-primary': '#19B96B',
+        'dark-on-primary': '#05422B',
+        'dark-primary-container': '#087A42',
+        'dark-on-primary-container': '#E8F5ED',
+        'dark-secondary': '#E8F5ED',
+        'dark-on-secondary': '#064E32',
+        'dark-secondary-container': '#064E32',
+        'dark-on-secondary-container': '#E8F5ED',
+        'dark-error': '#FCA5A5',
+        'dark-on-error': '#7F1D1D',
+        'dark-error-container': '#991B1B',
+        'dark-on-error-container': '#FEE2E2',
+        'dark-background': '#0B1510',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#111F17',
+        'dark-surface-dim': '#0B1510',
+        'dark-surface-bright': '#1E3327',
+        'dark-surface-container-lowest': '#08100C',
+        'dark-surface-container-low': '#111F17',
+        'dark-surface-container': '#16291F',
+        'dark-surface-container-high': '#1E3327',
+        'dark-surface-container-highest': '#274032',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#274032',
+        'dark-on-surface-variant': '#97A5BA',
+        'dark-outline': '#64748B',
+        'dark-outline-variant': '#274032',
+        'dark-inverse-surface': '#F1F5F9',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#087A42',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- En-tête mobile TAXI MANAGER -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_taxi</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-tight">TAXI MANAGER</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Moussa Diallo · DK-402-AA</span>
+        </div>
+      </div>
+
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm">En service</span>
+      </span>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="flex-1 p-4 pb-24 flex flex-col gap-5">
+
+      <!-- Carte principale : Commission & Net à recevoir -->
+      <article class="bg-light-primary text-light-on-primary rounded-md p-5 flex flex-col gap-4 shadow-sm">
+        <header class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-tint">Net estimé à recevoir</span>
+            <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-on-primary tabular-nums">210 000 FCFA</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-sm shrink-0">Nov. 2026</span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-light-primary-container">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-tint">Commission (25 %)</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary tabular-nums">310 000 FCFA</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-tint">Paiements reçus</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary tabular-nums">20 000 FCFA</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Grille 2x2 : Recettes, Avances & Dette -->
+      <section aria-label="Résumé financier chauffeur" class="grid grid-cols-2 gap-3 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recettes du jour</h2>
+            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">today</span>
+          </header>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">45 000 FCFA</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Recettes du mois</h2>
+            <span class="material-symbols-outlined text-light-primary text-title-md" aria-hidden="true">trending_up</span>
+          </header>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">1 240 000 FCFA</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Avances reçues</h2>
+            <span class="material-symbols-outlined text-warning text-title-md" aria-hidden="true">account_balance_wallet</span>
+          </header>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">50 000 FCFA</p>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex flex-col justify-between gap-2">
+          <header class="flex items-center justify-between gap-1">
+            <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Dette restante</h2>
+            <span class="material-symbols-outlined text-light-on-error-container text-title-md" aria-hidden="true">error</span>
+          </header>
+          <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-error-container tabular-nums">30 000 FCFA</p>
+        </article>
+      </section>
+
+      <!-- Action rapide chauffeur -->
+      <button id="declare-receipt-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+        <span data-design-text-token="label-lg">Déclarer ma recette du jour</span>
+      </button>
+
+      <!-- Historique récent -->
+      <section aria-label="Mon historique récent" class="flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Historique récent</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Derniers mouvements</span>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-tint text-on-tint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recette remise</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Aujourd&#39;hui · 19:30</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">45 000 FCFA</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">
+                <span data-design-text-token="label-sm">Validé</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-tint text-on-tint flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Acompte reçu</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">25 nov. · Orange Money</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-success tabular-nums">+20 000 FCFA</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-tint text-on-tint font-label text-label-sm">
+                <span data-design-text-token="label-sm">Payé</span>
+              </span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-outline-variant rounded-md p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-light-error-container text-light-error flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">request_quote</span>
+              </div>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Avance accordée</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">18 nov. · Reste 30 000 FCFA</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-1 shrink-0">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-error-container tabular-nums">50 000 FCFA</span>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="shrink-0 inline-flex items-center px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">En cours</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Navigation mobile en bas de l'écran (4 onglets TAXI MANAGER Chauffeur) -->
+    <nav aria-label="Navigation chauffeur" class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-light-surface border-t border-light-outline-variant px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="#accueil" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-primary bg-tint">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Accueil</span>
+      </a>
+      <a href="#mes-recettes" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">trending_up</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mes recettes</span>
+      </a>
+      <a href="#mes-finances" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_balance_wallet</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mes finances</span>
+      </a>
+      <a href="#mon-profil" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Mon profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 left-4 right-4 max-w-sm mx-auto z-50 bg-light-inverse-surface text-light-inverse-on-surface px-4 py-3 rounded-md flex items-center gap-2 shadow-md">
+    <span class="material-symbols-outlined text-light-inverse-primary text-title-md" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Recette déclarée</span>
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('declare-receipt-btn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var toast = document.getElementById('toast');
+          document.getElementById('toast-msg').textContent = 'Formulaire de déclaration ouvert';
+          toast.classList.remove('hidden');
+          setTimeout(function () { toast.classList.add('hidden'); }, 3000);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

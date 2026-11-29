@@ -1,0 +1,155 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "first_name": "Jean",
+   "last_name": "Mabiala",
+   "full_name": "Jean Mabiala",
+   "phone": "+242066000001",
+   "address": "Brazzaville (démo)",
+   "id_number": null,
+   "license_number": "DEMO-1000",
+   "license_expires_on": "2028-11-29",
+   "hired_on": "2025-10-01",
+   "commission_rate": 25,
+   "has_custom_rate": false,
+   "payment_method": "mtn_momo",
+   "payment_method_label": "MTN Mobile Money",
+   "payment_account": "06 600 00 01",
+   "status": "active",
+   "status_label": "Actif",
+   "has_account": true,
+   "email": null,
+   "current_vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA",
+    "brand": "Toyota",
+    "model": "Corolla",
+    "mileage": 151419,
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 1186000,
+    "remitted": 1181000,
+    "outstanding": 5000,
+    "commission": 296500,
+    "days": 24,
+    "debt": 50000
+   }
+  },
+  {
+   "id": 3,
+   "first_name": "Arsène",
+   "last_name": "Moukala",
+   "full_name": "Arsène Moukala",
+   "phone": "+242066000003",
+   "address": "Brazzaville (démo)",
+   "id_number": null,
+   "license_number": "DEMO-1002",
+   "license_expires_on": "2028-11-29",
+   "hired_on": "2025-10-01",
+   "commission_rate": 25,
+   "has_custom_rate": false,
+   "payment_method": "mtn_momo",
+   "payment_method_label": "MTN Mobile Money",
+   "payment_account": "06 600 00 03",
+   "status": "active",
+   "status_label": "Actif",
+   "has_account": true,
+   "email": null,
+   "current_vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE",
+    "brand": "Kia",
+    "model": "Rio",
+    "mileage": 130913,
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 943000,
+    "remitted": 943000,
+    "outstanding": 0,
+    "commission": 235750,
+    "days": 24,
+    "debt": 90000
+   }
+  },
+  {
+   "id": 4,
+   "first_name": "Christian",
+   "last_name": "Ngoma",
+   "full_name": "Christian Ngoma",
+   "phone": "+242066000004",
+   "address": "Brazzaville (démo)",
+   "id_number": null,
+   "license_number": "DEMO-1003",
+   "license_expires_on": "2026-12-19",
+   "hired_on": "2025-10-01",
+   "commission_rate": 25,
+   "has_custom_rate": false,
+   "payment_method": "airtel_money",
+   "payment_method_label": "Airtel Money",
+   "payment_account": "06 600 00 04",
+   "status": "active",
+   "status_label": "Actif",
+   "has_account": true,
+   "email": null,
+   "current_vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG",
+    "brand": "Peugeot",
+    "model": "301",
+    "mileage": 185319,
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 689000,
+    "remitted": 674000,
+    "outstanding": 15000,
+    "commission": 172250,
+    "days": 19,
+    "debt": 0
+   }
+  },
+  {
+   "id": 2,
+   "first_name": "Patrick",
+   "last_name": "Nkounkou",
+   "full_name": "Patrick Nkounkou",
+   "phone": "+242066000002",
+   "address": "Brazzaville (démo)",
+   "id_number": null,
+   "license_number": "DEMO-1001",
+   "license_expires_on": "2028-11-29",
+   "hired_on": "2025-10-01",
+   "commission_rate": 25,
+   "has_custom_rate": false,
+   "payment_method": "airtel_money",
+   "payment_method_label": "Airtel Money",
+   "payment_account": "06 600 00 02",
+   "status": "active",
+   "status_label": "Actif",
+   "has_account": true,
+   "email": null,
+   "current_vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC",
+    "brand": "Hyundai",
+    "model": "Elantra",
+    "mileage": 107952,
+    "since": "2026-10-01"
+   },
+   "stats": {
+    "revenue": 1049000,
+    "remitted": 1049000,
+    "outstanding": 0,
+    "commission": 262250,
+    "days": 24,
+    "debt": 0
+   }
+  }
+ ],
+ "meta": {
+  "period": "2026-11"
+ }
+}

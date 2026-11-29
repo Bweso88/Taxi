@@ -1,0 +1,955 @@
+{
+ "data": [
+  {
+   "id": 70,
+   "date": "2026-11-24",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 9,
+    "name": "Moteur",
+    "group": "repair",
+    "group_label": "Réparations"
+   },
+   "label": "Réparation — Embrayage",
+   "amount": 85000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": "Garage Central (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": true
+  },
+  {
+   "id": 62,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 61,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 24325,
+   "liters": 35,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 60,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 59,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 28495,
+   "liters": 41,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 58,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 57,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 30580,
+   "liters": 44,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 56,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 55,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 2,
+    "name": "Gasoil",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Gasoil",
+   "amount": 28600,
+   "liters": 44,
+   "unit_price": 650,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 54,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 53,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 27105,
+   "liters": 39,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 52,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 51,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 31275,
+   "liters": 45,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 50,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 49,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 30580,
+   "liters": 44,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 66,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 3,
+    "name": "Vidange",
+    "group": "maintenance",
+    "group_label": "Entretien"
+   },
+   "label": "Vidange — Vidange moteur + filtre",
+   "amount": 42000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": "Garage Central (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": true
+  },
+  {
+   "id": 48,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 47,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 2,
+    "name": "Gasoil",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Gasoil",
+   "amount": 23400,
+   "liters": 36,
+   "unit_price": 650,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 46,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 45,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 30580,
+   "liters": 44,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 44,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 43,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 28495,
+   "liters": 41,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 42,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 41,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 24325,
+   "liters": 35,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 67,
+   "date": "2026-11-04",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 3,
+    "name": "Vidange",
+    "group": "maintenance",
+    "group_label": "Entretien"
+   },
+   "label": "Vidange — Vidange moteur + filtre",
+   "amount": 42000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": "Garage Central (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": true
+  },
+  {
+   "id": 64,
+   "date": "2026-11-03",
+   "vehicle": null,
+   "category": {
+    "id": 24,
+    "name": "Communication",
+    "group": "general",
+    "group_label": "Frais généraux"
+   },
+   "label": "Forfaits téléphoniques",
+   "amount": 15000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 40,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 39,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "category": {
+    "id": 2,
+    "name": "Gasoil",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Gasoil",
+   "amount": 28600,
+   "liters": 44,
+   "unit_price": 650,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 38,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 37,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 25020,
+   "liters": 36,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 36,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 35,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 29190,
+   "liters": 42,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 34,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 14,
+    "name": "Lavage",
+    "group": "daily",
+    "group_label": "Charges quotidiennes"
+   },
+   "label": "Lavage",
+   "amount": 2000,
+   "liters": null,
+   "unit_price": null,
+   "supplier": null,
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": false,
+   "status": "pending",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "from_maintenance": null
+  },
+  {
+   "id": 33,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "category": {
+    "id": 1,
+    "name": "Essence",
+    "group": "fuel",
+    "group_label": "Carburant"
+   },
+   "label": "Essence",
+   "amount": 24325,
+   "liters": 35,
+   "unit_price": 695,
+   "supplier": "Station (démo)",
+   "comment": null,
+   "has_receipt": false,
+   "is_approved": true,
+   "status": "approved",
+   "cancel_reason": null,
+   "recorded_by": "Propriétaire (démo)",
+   "from_maintenance": null
+  }
+ ],
+ "links": {
+  "first": "http://localhost:8000/api/v1/expenses?page=1",
+  "last": "http://localhost:8000/api/v1/expenses?page=1",
+  "prev": null,
+  "next": null
+ },
+ "meta": {
+  "current_page": 1,
+  "from": 1,
+  "last_page": 1,
+  "links": [
+   {
+    "url": null,
+    "label": "&laquo; Précédent",
+    "page": null,
+    "active": false
+   },
+   {
+    "url": "http://localhost:8000/api/v1/expenses?page=1",
+    "label": "1",
+    "page": 1,
+    "active": true
+   },
+   {
+    "url": null,
+    "label": "Suivant &raquo;",
+    "page": null,
+    "active": false
+   }
+  ],
+  "path": "http://localhost:8000/api/v1/expenses",
+  "per_page": 100,
+  "to": 34,
+  "total": 34
+ },
+ "summary": {
+  "total": 628895,
+  "by_group": [
+   {
+    "group": "fuel",
+    "label": "Carburant",
+    "total": 414895
+   },
+   {
+    "group": "maintenance",
+    "label": "Entretien",
+    "total": 84000
+   },
+   {
+    "group": "repair",
+    "label": "Réparations",
+    "total": 85000
+   },
+   {
+    "group": "daily",
+    "label": "Charges quotidiennes",
+    "total": 30000
+   },
+   {
+    "group": "administrative",
+    "label": "Charges administratives",
+    "total": 0
+   },
+   {
+    "group": "general",
+    "label": "Frais généraux",
+    "total": 15000
+   }
+  ]
+ }
+}

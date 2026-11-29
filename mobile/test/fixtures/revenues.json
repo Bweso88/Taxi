@@ -1,0 +1,2629 @@
+{
+ "data": [
+  {
+   "id": 198,
+   "date": "2026-11-29",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 45000,
+   "remitted_amount": 45000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11250,
+   "owner_share": 33750,
+   "start_mileage": null,
+   "end_mileage": null,
+   "distance": null,
+   "comment": null,
+   "status": "declared",
+   "status_label": "À valider",
+   "cancel_reason": null,
+   "recorded_by": "Jean Mabiala",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 197,
+   "date": "2026-11-28",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 33000,
+   "remitted_amount": 33000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8250,
+   "owner_share": 24750,
+   "start_mileage": 130706,
+   "end_mileage": 130913,
+   "distance": 207,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 196,
+   "date": "2026-11-28",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 57000,
+   "remitted_amount": 57000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 14250,
+   "owner_share": 42750,
+   "start_mileage": 151235,
+   "end_mileage": 151419,
+   "distance": 184,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 195,
+   "date": "2026-11-27",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 33000,
+   "remitted_amount": 33000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8250,
+   "owner_share": 24750,
+   "start_mileage": 130555,
+   "end_mileage": 130706,
+   "distance": 151,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 194,
+   "date": "2026-11-27",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 107761,
+   "end_mileage": 107952,
+   "distance": 191,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 193,
+   "date": "2026-11-27",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 151076,
+   "end_mileage": 151235,
+   "distance": 159,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 192,
+   "date": "2026-11-26",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 130393,
+   "end_mileage": 130555,
+   "distance": 162,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 191,
+   "date": "2026-11-26",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 48000,
+   "remitted_amount": 48000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12000,
+   "owner_share": 36000,
+   "start_mileage": 107548,
+   "end_mileage": 107761,
+   "distance": 213,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 190,
+   "date": "2026-11-26",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 150905,
+   "end_mileage": 151076,
+   "distance": 171,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 189,
+   "date": "2026-11-25",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 35000,
+   "remitted_amount": 35000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8750,
+   "owner_share": 26250,
+   "start_mileage": 130186,
+   "end_mileage": 130393,
+   "distance": 207,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 188,
+   "date": "2026-11-25",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 48000,
+   "remitted_amount": 48000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12000,
+   "owner_share": 36000,
+   "start_mileage": 107327,
+   "end_mileage": 107548,
+   "distance": 221,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 187,
+   "date": "2026-11-25",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 52000,
+   "remitted_amount": 52000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13000,
+   "owner_share": 39000,
+   "start_mileage": 150718,
+   "end_mileage": 150905,
+   "distance": 187,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 186,
+   "date": "2026-11-24",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 36000,
+   "remitted_amount": 36000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9000,
+   "owner_share": 27000,
+   "start_mileage": 130016,
+   "end_mileage": 130186,
+   "distance": 170,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 185,
+   "date": "2026-11-24",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 43000,
+   "remitted_amount": 43000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10750,
+   "owner_share": 32250,
+   "start_mileage": 107161,
+   "end_mileage": 107327,
+   "distance": 166,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 184,
+   "date": "2026-11-24",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 52000,
+   "remitted_amount": 52000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13000,
+   "owner_share": 39000,
+   "start_mileage": 150546,
+   "end_mileage": 150718,
+   "distance": 172,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 183,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 34000,
+   "remitted_amount": 34000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8500,
+   "owner_share": 25500,
+   "start_mileage": 129829,
+   "end_mileage": 130016,
+   "distance": 187,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 182,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 36000,
+   "remitted_amount": 36000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9000,
+   "owner_share": 27000,
+   "start_mileage": 106952,
+   "end_mileage": 107161,
+   "distance": 209,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 181,
+   "date": "2026-11-23",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 150360,
+   "end_mileage": 150546,
+   "distance": 186,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 180,
+   "date": "2026-11-22",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 36000,
+   "remitted_amount": 36000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9000,
+   "owner_share": 27000,
+   "start_mileage": 185143,
+   "end_mileage": 185319,
+   "distance": 176,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 179,
+   "date": "2026-11-22",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 44000,
+   "remitted_amount": 44000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11000,
+   "owner_share": 33000,
+   "start_mileage": 106749,
+   "end_mileage": 106952,
+   "distance": 203,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 178,
+   "date": "2026-11-21",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 49000,
+   "remitted_amount": 49000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12250,
+   "owner_share": 36750,
+   "start_mileage": 129618,
+   "end_mileage": 129829,
+   "distance": 211,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 177,
+   "date": "2026-11-21",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 48000,
+   "remitted_amount": 48000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12000,
+   "owner_share": 36000,
+   "start_mileage": 150201,
+   "end_mileage": 150360,
+   "distance": 159,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 176,
+   "date": "2026-11-20",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 29000,
+   "remitted_amount": 29000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 7250,
+   "owner_share": 21750,
+   "start_mileage": 184959,
+   "end_mileage": 185143,
+   "distance": 184,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 175,
+   "date": "2026-11-20",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 48000,
+   "remitted_amount": 48000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12000,
+   "owner_share": 36000,
+   "start_mileage": 129425,
+   "end_mileage": 129618,
+   "distance": 193,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 174,
+   "date": "2026-11-20",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 39000,
+   "remitted_amount": 39000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9750,
+   "owner_share": 29250,
+   "start_mileage": 106549,
+   "end_mileage": 106749,
+   "distance": 200,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 173,
+   "date": "2026-11-20",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 54000,
+   "remitted_amount": 54000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13500,
+   "owner_share": 40500,
+   "start_mileage": 150034,
+   "end_mileage": 150201,
+   "distance": 167,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 172,
+   "date": "2026-11-19",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 184757,
+   "end_mileage": 184959,
+   "distance": 202,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 171,
+   "date": "2026-11-19",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 129255,
+   "end_mileage": 129425,
+   "distance": 170,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 170,
+   "date": "2026-11-19",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 44000,
+   "remitted_amount": 44000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11000,
+   "owner_share": 33000,
+   "start_mileage": 106395,
+   "end_mileage": 106549,
+   "distance": 154,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 169,
+   "date": "2026-11-19",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 149849,
+   "end_mileage": 150034,
+   "distance": 185,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 168,
+   "date": "2026-11-18",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 30000,
+   "remitted_amount": 30000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 7500,
+   "owner_share": 22500,
+   "start_mileage": 184561,
+   "end_mileage": 184757,
+   "distance": 196,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 167,
+   "date": "2026-11-18",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 38000,
+   "remitted_amount": 38000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9500,
+   "owner_share": 28500,
+   "start_mileage": 129078,
+   "end_mileage": 129255,
+   "distance": 177,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 166,
+   "date": "2026-11-18",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 49000,
+   "remitted_amount": 49000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12250,
+   "owner_share": 36750,
+   "start_mileage": 106227,
+   "end_mileage": 106395,
+   "distance": 168,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 165,
+   "date": "2026-11-18",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 149628,
+   "end_mileage": 149849,
+   "distance": 221,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 164,
+   "date": "2026-11-17",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 45000,
+   "remitted_amount": 45000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11250,
+   "owner_share": 33750,
+   "start_mileage": 184376,
+   "end_mileage": 184561,
+   "distance": 185,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 163,
+   "date": "2026-11-17",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 39000,
+   "remitted_amount": 39000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9750,
+   "owner_share": 29250,
+   "start_mileage": 128909,
+   "end_mileage": 129078,
+   "distance": 169,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 162,
+   "date": "2026-11-17",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 106058,
+   "end_mileage": 106227,
+   "distance": 169,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 161,
+   "date": "2026-11-17",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 149408,
+   "end_mileage": 149628,
+   "distance": 220,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 160,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 39000,
+   "remitted_amount": 39000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9750,
+   "owner_share": 29250,
+   "start_mileage": 184175,
+   "end_mileage": 184376,
+   "distance": 201,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 159,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 128754,
+   "end_mileage": 128909,
+   "distance": 155,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 158,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 45000,
+   "remitted_amount": 45000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11250,
+   "owner_share": 33750,
+   "start_mileage": 105853,
+   "end_mileage": 106058,
+   "distance": 205,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 157,
+   "date": "2026-11-16",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 43000,
+   "remitted_amount": 43000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10750,
+   "owner_share": 32250,
+   "start_mileage": 149234,
+   "end_mileage": 149408,
+   "distance": 174,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 156,
+   "date": "2026-11-15",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 45000,
+   "remitted_amount": 45000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11250,
+   "owner_share": 33750,
+   "start_mileage": 183989,
+   "end_mileage": 184175,
+   "distance": 186,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 155,
+   "date": "2026-11-15",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 44000,
+   "remitted_amount": 44000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11000,
+   "owner_share": 33000,
+   "start_mileage": 105642,
+   "end_mileage": 105853,
+   "distance": 211,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 154,
+   "date": "2026-11-14",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 38000,
+   "remitted_amount": 38000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9500,
+   "owner_share": 28500,
+   "start_mileage": 128564,
+   "end_mileage": 128754,
+   "distance": 190,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 153,
+   "date": "2026-11-14",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 149067,
+   "end_mileage": 149234,
+   "distance": 167,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 152,
+   "date": "2026-11-13",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 36000,
+   "remitted_amount": 36000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9000,
+   "owner_share": 27000,
+   "start_mileage": 183809,
+   "end_mileage": 183989,
+   "distance": 180,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 151,
+   "date": "2026-11-13",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 38000,
+   "remitted_amount": 38000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9500,
+   "owner_share": 28500,
+   "start_mileage": 128341,
+   "end_mileage": 128564,
+   "distance": 223,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 150,
+   "date": "2026-11-13",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 105487,
+   "end_mileage": 105642,
+   "distance": 155,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 149,
+   "date": "2026-11-13",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 51000,
+   "remitted_amount": 51000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12750,
+   "owner_share": 38250,
+   "start_mileage": 148904,
+   "end_mileage": 149067,
+   "distance": 163,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 148,
+   "date": "2026-11-12",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 36000,
+   "remitted_amount": 36000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9000,
+   "owner_share": 27000,
+   "start_mileage": 183580,
+   "end_mileage": 183809,
+   "distance": 229,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 147,
+   "date": "2026-11-12",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 35000,
+   "remitted_amount": 35000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8750,
+   "owner_share": 26250,
+   "start_mileage": 128187,
+   "end_mileage": 128341,
+   "distance": 154,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 146,
+   "date": "2026-11-12",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 105301,
+   "end_mileage": 105487,
+   "distance": 186,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 145,
+   "date": "2026-11-12",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 53000,
+   "remitted_amount": 53000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13250,
+   "owner_share": 39750,
+   "start_mileage": 148749,
+   "end_mileage": 148904,
+   "distance": 155,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 144,
+   "date": "2026-11-11",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 32000,
+   "remitted_amount": 32000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8000,
+   "owner_share": 24000,
+   "start_mileage": 183376,
+   "end_mileage": 183580,
+   "distance": 204,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 143,
+   "date": "2026-11-11",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 44000,
+   "remitted_amount": 44000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11000,
+   "owner_share": 33000,
+   "start_mileage": 127997,
+   "end_mileage": 128187,
+   "distance": 190,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 142,
+   "date": "2026-11-11",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 105099,
+   "end_mileage": 105301,
+   "distance": 202,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 141,
+   "date": "2026-11-11",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 148550,
+   "end_mileage": 148749,
+   "distance": 199,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 140,
+   "date": "2026-11-10",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 42000,
+   "remitted_amount": 42000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 183196,
+   "end_mileage": 183376,
+   "distance": 180,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 139,
+   "date": "2026-11-10",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 127775,
+   "end_mileage": 127997,
+   "distance": 222,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 138,
+   "date": "2026-11-10",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 36000,
+   "remitted_amount": 36000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9000,
+   "owner_share": 27000,
+   "start_mileage": 104889,
+   "end_mileage": 105099,
+   "distance": 210,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 137,
+   "date": "2026-11-10",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 148392,
+   "end_mileage": 148550,
+   "distance": 158,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 136,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 32000,
+   "remitted_amount": 32000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8000,
+   "owner_share": 24000,
+   "start_mileage": 183013,
+   "end_mileage": 183196,
+   "distance": 183,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 135,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 32000,
+   "remitted_amount": 32000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8000,
+   "owner_share": 24000,
+   "start_mileage": 127578,
+   "end_mileage": 127775,
+   "distance": 197,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 134,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 104728,
+   "end_mileage": 104889,
+   "distance": 161,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 133,
+   "date": "2026-11-09",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 148213,
+   "end_mileage": 148392,
+   "distance": 179,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 132,
+   "date": "2026-11-08",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 32000,
+   "remitted_amount": 22000,
+   "outstanding": 10000,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8000,
+   "owner_share": 24000,
+   "start_mileage": 182819,
+   "end_mileage": 183013,
+   "distance": 194,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 131,
+   "date": "2026-11-08",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 38000,
+   "remitted_amount": 38000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9500,
+   "owner_share": 28500,
+   "start_mileage": 104525,
+   "end_mileage": 104728,
+   "distance": 203,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 130,
+   "date": "2026-11-07",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 38000,
+   "remitted_amount": 38000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9500,
+   "owner_share": 28500,
+   "start_mileage": 127349,
+   "end_mileage": 127578,
+   "distance": 229,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 129,
+   "date": "2026-11-07",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 49000,
+   "remitted_amount": 49000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12250,
+   "owner_share": 36750,
+   "start_mileage": 148053,
+   "end_mileage": 148213,
+   "distance": 160,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 128,
+   "date": "2026-11-06",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 42000,
+   "remitted_amount": 37000,
+   "outstanding": 5000,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10500,
+   "owner_share": 31500,
+   "start_mileage": 182617,
+   "end_mileage": 182819,
+   "distance": 202,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 127,
+   "date": "2026-11-06",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 50000,
+   "remitted_amount": 50000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12500,
+   "owner_share": 37500,
+   "start_mileage": 127130,
+   "end_mileage": 127349,
+   "distance": 219,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 126,
+   "date": "2026-11-06",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 50000,
+   "remitted_amount": 50000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12500,
+   "owner_share": 37500,
+   "start_mileage": 104328,
+   "end_mileage": 104525,
+   "distance": 197,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 125,
+   "date": "2026-11-06",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 55000,
+   "remitted_amount": 55000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13750,
+   "owner_share": 41250,
+   "start_mileage": 147894,
+   "end_mileage": 148053,
+   "distance": 159,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 124,
+   "date": "2026-11-05",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 28000,
+   "remitted_amount": 28000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 7000,
+   "owner_share": 21000,
+   "start_mileage": 182451,
+   "end_mileage": 182617,
+   "distance": 166,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 123,
+   "date": "2026-11-05",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 35000,
+   "remitted_amount": 35000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 8750,
+   "owner_share": 26250,
+   "start_mileage": 126970,
+   "end_mileage": 127130,
+   "distance": 160,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 122,
+   "date": "2026-11-05",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 51000,
+   "remitted_amount": 51000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12750,
+   "owner_share": 38250,
+   "start_mileage": 104149,
+   "end_mileage": 104328,
+   "distance": 179,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 121,
+   "date": "2026-11-05",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 41000,
+   "remitted_amount": 41000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10250,
+   "owner_share": 30750,
+   "start_mileage": 147671,
+   "end_mileage": 147894,
+   "distance": 223,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 120,
+   "date": "2026-11-04",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 29000,
+   "remitted_amount": 29000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 7250,
+   "owner_share": 21750,
+   "start_mileage": 182287,
+   "end_mileage": 182451,
+   "distance": 164,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 119,
+   "date": "2026-11-04",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 43000,
+   "remitted_amount": 43000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10750,
+   "owner_share": 32250,
+   "start_mileage": 126757,
+   "end_mileage": 126970,
+   "distance": 213,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 118,
+   "date": "2026-11-04",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 51000,
+   "remitted_amount": 51000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12750,
+   "owner_share": 38250,
+   "start_mileage": 103985,
+   "end_mileage": 104149,
+   "distance": 164,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 117,
+   "date": "2026-11-04",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 50000,
+   "remitted_amount": 45000,
+   "outstanding": 5000,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12500,
+   "owner_share": 37500,
+   "start_mileage": 147487,
+   "end_mileage": 147671,
+   "distance": 184,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 116,
+   "date": "2026-11-03",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 45000,
+   "remitted_amount": 45000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11250,
+   "owner_share": 33750,
+   "start_mileage": 182085,
+   "end_mileage": 182287,
+   "distance": 202,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 115,
+   "date": "2026-11-03",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 39000,
+   "remitted_amount": 39000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9750,
+   "owner_share": 29250,
+   "start_mileage": 126564,
+   "end_mileage": 126757,
+   "distance": 193,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 114,
+   "date": "2026-11-03",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 54000,
+   "remitted_amount": 54000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 13500,
+   "owner_share": 40500,
+   "start_mileage": 103791,
+   "end_mileage": 103985,
+   "distance": 194,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 113,
+   "date": "2026-11-03",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 50000,
+   "remitted_amount": 50000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 12500,
+   "owner_share": 37500,
+   "start_mileage": 147292,
+   "end_mileage": 147487,
+   "distance": 195,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 112,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 40000,
+   "remitted_amount": 40000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10000,
+   "owner_share": 30000,
+   "start_mileage": 181885,
+   "end_mileage": 182085,
+   "distance": 200,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 111,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE"
+   },
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "amount": 43000,
+   "remitted_amount": 43000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 10750,
+   "owner_share": 32250,
+   "start_mileage": 126349,
+   "end_mileage": 126564,
+   "distance": 215,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 110,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 46000,
+   "remitted_amount": 46000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11500,
+   "owner_share": 34500,
+   "start_mileage": 103578,
+   "end_mileage": 103791,
+   "distance": 213,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 109,
+   "date": "2026-11-02",
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "amount": 47000,
+   "remitted_amount": 47000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 11750,
+   "owner_share": 35250,
+   "start_mileage": 147136,
+   "end_mileage": 147292,
+   "distance": 156,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 108,
+   "date": "2026-11-01",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "amount": 29000,
+   "remitted_amount": 29000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 7250,
+   "owner_share": 21750,
+   "start_mileage": 181723,
+   "end_mileage": 181885,
+   "distance": 162,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  },
+  {
+   "id": 107,
+   "date": "2026-11-01",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "amount": 37000,
+   "remitted_amount": 37000,
+   "outstanding": 0,
+   "shortfall_transferred": false,
+   "commission_rate": 25,
+   "driver_share": 9250,
+   "owner_share": 27750,
+   "start_mileage": 103370,
+   "end_mileage": 103578,
+   "distance": 208,
+   "comment": null,
+   "status": "validated",
+   "status_label": "Validée",
+   "cancel_reason": null,
+   "recorded_by": "Gestionnaire (démo)",
+   "created_at": "2026-11-29T08:20:08+01:00"
+  }
+ ],
+ "links": {
+  "first": "http://localhost:8000/api/v1/revenues?page=1",
+  "last": "http://localhost:8000/api/v1/revenues?page=1",
+  "prev": null,
+  "next": null
+ },
+ "meta": {
+  "current_page": 1,
+  "from": 1,
+  "last_page": 1,
+  "links": [
+   {
+    "url": null,
+    "label": "&laquo; Précédent",
+    "page": null,
+    "active": false
+   },
+   {
+    "url": "http://localhost:8000/api/v1/revenues?page=1",
+    "label": "1",
+    "page": 1,
+    "active": true
+   },
+   {
+    "url": null,
+    "label": "Suivant &raquo;",
+    "page": null,
+    "active": false
+   }
+  ],
+  "path": "http://localhost:8000/api/v1/revenues",
+  "per_page": 100,
+  "to": 92,
+  "total": 92
+ },
+ "summary": {
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "revenue": 3867000,
+  "remitted": 3847000,
+  "outstanding": 20000,
+  "commission": 966750,
+  "owner_share": 2900250,
+  "expenses": 628895,
+  "owner_result": 2271355,
+  "margin": 58.7,
+  "pending_declarations": 1,
+  "pending_declarations_amount": 45000
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "data": {
+  "driver": {
+   "id": 1,
+   "first_name": "Jean",
+   "last_name": "Mabiala",
+   "full_name": "Jean Mabiala",
+   "phone": "+242066000001",
+   "address": "Brazzaville (démo)",
+   "id_number": null,
+   "license_number": "DEMO-1000",
+   "license_expires_on": "2028-11-29",
+   "hired_on": "2025-10-01",
+   "commission_rate": 25,
+   "has_custom_rate": false,
+   "payment_method": "mtn_momo",
+   "payment_method_label": "MTN Mobile Money",
+   "payment_account": "06 600 00 01",
+   "status": "active",
+   "status_label": "Actif",
+   "has_account": true,
+   "email": null,
+   "current_vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA",
+    "brand": "Toyota",
+    "model": "Corolla",
+    "mileage": 151419,
+    "since": "2026-10-01"
+   }
+  },
+  "period": "2026-11",
+  "period_label": "novembre 2026",
+  "revenue_today": 45000,
+  "revenue_month": 1186000,
+  "declared_today": true,
+  "payroll": {
+   "validated": false,
+   "gross_revenue": 1186000,
+   "commission": 296500,
+   "deductions": 55000,
+   "net": 241500,
+   "paid": 0,
+   "remaining": 241500,
+   "carried_debt": 0,
+   "details": {
+    "period": "2026-11",
+    "period_label": "novembre 2026",
+    "driver_id": 1,
+    "gross_revenue": 1186000,
+    "remitted": 1181000,
+    "worked_days": 24,
+    "rates": [
+     {
+      "rate": 25,
+      "revenue": 1186000,
+      "commission": 296500
+     }
+    ],
+    "commission": 296500,
+    "unremitted": 5000,
+    "eligible_debt": 50000,
+    "total_debt": 50000,
+    "deductions": 55000,
+    "net": 241500,
+    "carried_debt": 0,
+    "pending_declarations": 1
+   }
+  },
+  "payments_month": 269750,
+  "advances_month": 50000,
+  "debt_remaining": 50000,
+  "recent": [
+   {
+    "kind": "revenue",
+    "date": "2026-11-29",
+    "label": "Recette déclarée",
+    "detail": null,
+    "amount": 45000,
+    "status": "declared",
+    "status_label": "À valider"
+   },
+   {
+    "kind": "revenue",
+    "date": "2026-11-28",
+    "label": "Recette remise",
+    "detail": null,
+    "amount": 57000,
+    "status": "validated",
+    "status_label": "Validée"
+   },
+   {
+    "kind": "revenue",
+    "date": "2026-11-27",
+    "label": "Recette remise",
+    "detail": null,
+    "amount": 42000,
+    "status": "validated",
+    "status_label": "Validée"
+   },
+   {
+    "kind": "revenue",
+    "date": "2026-11-26",
+    "label": "Recette remise",
+    "detail": null,
+    "amount": 47000,
+    "status": "validated",
+    "status_label": "Validée"
+   },
+   {
+    "kind": "revenue",
+    "date": "2026-11-25",
+    "label": "Recette remise",
+    "detail": null,
+    "amount": 52000,
+    "status": "validated",
+    "status_label": "Validée"
+   },
+   {
+    "kind": "advance",
+    "date": "2026-11-18",
+    "label": "Avance sur commission",
+    "detail": "Santé",
+    "amount": 50000,
+    "status": "approved",
+    "status_label": "Validée"
+   },
+   {
+    "kind": "payment",
+    "date": "2026-11-01",
+    "label": "Paiement reçu",
+    "detail": "MTN Mobile Money",
+    "amount": 269750,
+    "status": "paid",
+    "status_label": "Payé"
+   },
+   {
+    "kind": "advance",
+    "date": "2026-10-10",
+    "label": "Avance sur commission",
+    "detail": "Frais de route",
+    "amount": 30000,
+    "status": "approved",
+    "status_label": "Validée"
+   }
+  ]
+ }
+}

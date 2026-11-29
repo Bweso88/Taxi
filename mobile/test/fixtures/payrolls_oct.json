@@ -1,0 +1,267 @@
+{
+ "data": [
+  {
+   "driver": {
+    "id": 1,
+    "name": "Jean Mabiala"
+   },
+   "validated": true,
+   "payroll": {
+    "id": 1,
+    "driver": {
+     "id": 1,
+     "name": "Jean Mabiala"
+    },
+    "period": "2026-10",
+    "period_label": "octobre 2026",
+    "gross_revenue": 1279000,
+    "commission": 319750,
+    "deductions": 50000,
+    "net": 269750,
+    "paid": 269750,
+    "remaining": 0,
+    "carried_debt": 50000,
+    "status": "paid",
+    "status_label": "Soldée",
+    "details": {
+     "period": "2026-10",
+     "period_label": "octobre 2026",
+     "driver_id": 1,
+     "gross_revenue": 1279000,
+     "remitted": 1259000,
+     "worked_days": 27,
+     "rates": [
+      {
+       "rate": 25,
+       "revenue": 1279000,
+       "commission": 319750
+      }
+     ],
+     "commission": 319750,
+     "unremitted": 0,
+     "eligible_debt": 50000,
+     "total_debt": 100000,
+     "deductions": 50000,
+     "net": 269750,
+     "carried_debt": 50000,
+     "pending_declarations": 0
+    },
+    "validated_at": "2026-11-29T08:20:08+01:00",
+    "payments": [
+     {
+      "id": 1,
+      "payroll_id": 1,
+      "paid_on": "2026-11-01",
+      "amount": 269750,
+      "method": "mtn_momo",
+      "method_label": "MTN Mobile Money",
+      "reference": "DEMO-1",
+      "receipt_number": "REC-2026-000001",
+      "status": "paid",
+      "cancel_reason": null
+     }
+    ]
+   }
+  },
+  {
+   "driver": {
+    "id": 3,
+    "name": "Arsène Moukala"
+   },
+   "validated": true,
+   "payroll": {
+    "id": 3,
+    "driver": {
+     "id": 3,
+     "name": "Arsène Moukala"
+    },
+    "period": "2026-10",
+    "period_label": "octobre 2026",
+    "gross_revenue": 1105000,
+    "commission": 276250,
+    "deductions": 0,
+    "net": 276250,
+    "paid": 276250,
+    "remaining": 0,
+    "carried_debt": 90000,
+    "status": "paid",
+    "status_label": "Soldée",
+    "details": {
+     "period": "2026-10",
+     "period_label": "octobre 2026",
+     "driver_id": 3,
+     "gross_revenue": 1105000,
+     "remitted": 1100000,
+     "worked_days": 27,
+     "rates": [
+      {
+       "rate": 25,
+       "revenue": 1105000,
+       "commission": 276250
+      }
+     ],
+     "commission": 276250,
+     "unremitted": 0,
+     "eligible_debt": 0,
+     "total_debt": 90000,
+     "deductions": 0,
+     "net": 276250,
+     "carried_debt": 90000,
+     "pending_declarations": 0
+    },
+    "validated_at": "2026-11-29T08:20:08+01:00",
+    "payments": [
+     {
+      "id": 3,
+      "payroll_id": 3,
+      "paid_on": "2026-11-01",
+      "amount": 276250,
+      "method": "mtn_momo",
+      "method_label": "MTN Mobile Money",
+      "reference": "DEMO-3",
+      "receipt_number": "REC-2026-000003",
+      "status": "paid",
+      "cancel_reason": null
+     }
+    ]
+   }
+  },
+  {
+   "driver": {
+    "id": 4,
+    "name": "Christian Ngoma"
+   },
+   "validated": true,
+   "payroll": {
+    "id": 4,
+    "driver": {
+     "id": 4,
+     "name": "Christian Ngoma"
+    },
+    "period": "2026-10",
+    "period_label": "octobre 2026",
+    "gross_revenue": 1020000,
+    "commission": 255000,
+    "deductions": 5000,
+    "net": 250000,
+    "paid": 250000,
+    "remaining": 0,
+    "carried_debt": 0,
+    "status": "paid",
+    "status_label": "Soldée",
+    "details": {
+     "period": "2026-10",
+     "period_label": "octobre 2026",
+     "driver_id": 4,
+     "gross_revenue": 1020000,
+     "remitted": 1015000,
+     "worked_days": 26,
+     "rates": [
+      {
+       "rate": 25,
+       "revenue": 1020000,
+       "commission": 255000
+      }
+     ],
+     "commission": 255000,
+     "unremitted": 0,
+     "eligible_debt": 5000,
+     "total_debt": 5000,
+     "deductions": 5000,
+     "net": 250000,
+     "carried_debt": 0,
+     "pending_declarations": 0
+    },
+    "validated_at": "2026-11-29T08:20:08+01:00",
+    "payments": [
+     {
+      "id": 4,
+      "payroll_id": 4,
+      "paid_on": "2026-11-01",
+      "amount": 250000,
+      "method": "mtn_momo",
+      "method_label": "MTN Mobile Money",
+      "reference": "DEMO-4",
+      "receipt_number": "REC-2026-000004",
+      "status": "paid",
+      "cancel_reason": null
+     }
+    ]
+   }
+  },
+  {
+   "driver": {
+    "id": 2,
+    "name": "Patrick Nkounkou"
+   },
+   "validated": true,
+   "payroll": {
+    "id": 2,
+    "driver": {
+     "id": 2,
+     "name": "Patrick Nkounkou"
+    },
+    "period": "2026-10",
+    "period_label": "octobre 2026",
+    "gross_revenue": 1166000,
+    "commission": 291500,
+    "deductions": 10000,
+    "net": 281500,
+    "paid": 140750,
+    "remaining": 140750,
+    "carried_debt": 0,
+    "status": "partially_paid",
+    "status_label": "Payée partiellement",
+    "details": {
+     "period": "2026-10",
+     "period_label": "octobre 2026",
+     "driver_id": 2,
+     "gross_revenue": 1166000,
+     "remitted": 1156000,
+     "worked_days": 26,
+     "rates": [
+      {
+       "rate": 25,
+       "revenue": 1166000,
+       "commission": 291500
+      }
+     ],
+     "commission": 291500,
+     "unremitted": 0,
+     "eligible_debt": 10000,
+     "total_debt": 10000,
+     "deductions": 10000,
+     "net": 281500,
+     "carried_debt": 0,
+     "pending_declarations": 0
+    },
+    "validated_at": "2026-11-29T08:20:08+01:00",
+    "payments": [
+     {
+      "id": 2,
+      "payroll_id": 2,
+      "paid_on": "2026-11-01",
+      "amount": 140750,
+      "method": "mtn_momo",
+      "method_label": "MTN Mobile Money",
+      "reference": "DEMO-2",
+      "receipt_number": "REC-2026-000002",
+      "status": "paid",
+      "cancel_reason": null
+     }
+    ]
+   }
+  }
+ ],
+ "summary": {
+  "period": "2026-10",
+  "period_label": "octobre 2026",
+  "is_closed": true,
+  "can_close": false,
+  "commission_total": 1142500,
+  "deductions_total": 65000,
+  "net_total": 1077500,
+  "remaining_total": 140750,
+  "to_validate": 0
+ }
+}

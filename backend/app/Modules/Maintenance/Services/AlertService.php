@@ -1,0 +1,164 @@
+<?php
+
+namespace App\Modules\Maintenance\Services;
+
+use App\Modules\Core\Support\Period;
+use App\Modules\Core\Support\PeriodLock;
+use App\Modules\DriverAccount\Enums\TransactionStatus;
+use App\Modules\DriverAccount\Models\DriverTransaction;
+use App\Modules\Expense\Models\Expense;
+use App\Modules\Fleet\Enums\DriverStatus;
+use App\Modules\Fleet\Enums\VehicleStatus;
+use App\Modules\Fleet\Models\Driver;
+use App\Modules\Fleet\Models\Vehicle;
+use App\Modules\Maintenance\Models\MaintenanceRecord;
+use App\Modules\Payroll\Models\DriverPayroll;
+use App\Modules\Revenue\Enums\RevenueStatus;
+use App\Modules\Revenue\Models\DailyRevenue;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
+
+/**
+ * Alertes calculées à partir des données (aucune alerte stockée ne peut devenir obsolète).
+ * Sévérité : critical (rouge), warning (orange), info.
+ */
+class AlertService
+{
+    public const MAINTENANCE_DAYS_AHEAD = 15;
+
+    public const MAINTENANCE_KM_AHEAD = 1000;
+
+    public const LICENSE_DAYS_AHEAD = 30;
+
+    public function all(): Collection
+    {
+        return collect()
+            ->merge($this->unremittedRevenues())
+            ->merge($this->missingDeclarations())
+            ->merge($this->pendingDeclarations())
+            ->merge($this->pendingRequests())
+            ->merge($this->pendingExpenses())
+            ->merge($this->payrollsToValidate())
+            ->merge($this->immobilizedVehicles())
+            ->merge($this->maintenanceDue())
+            ->merge($this->licenseExpiry())
+            ->sortBy(fn ($a) => ['critical' => 0, 'warning' => 1, 'info' => 2][$a['severity']])
+            ->values();
+    }
+
+    /** Recettes non remises (reste à encaisser) du mois en cours. */
+    public function unremittedRevenues(): Collection
+    {
+        $rows = DailyRevenue::active()->validated()->whereNull('shortfall_transferred_at')
+            ->whereColumn('remitted_amount', '<', 'amount')->get();
+        if ($rows->isEmpty()) {
+            return collect();
+        }
+
+        return collect([$this->alert('unremitted', 'critical', "Recettes non remises ({$rows->count()})",
+            'Montants encore détenus par les chauffeurs', $rows->sum(fn ($r) => $r->outstanding()))]);
+    }
+
+    /** Taxis en activité avec chauffeur, sans recette déclarée hier. */
+    public function missingDeclarations(): Collection
+    {
+        $yesterday = Carbon::yesterday()->toDateString();
+        $vehicles = Vehicle::with('currentAssignment.driver')->where('status', VehicleStatus::Active)
+            ->whereHas('currentAssignment', fn ($q) => $q->where('starts_on', '<=', $yesterday))
+            ->whereDoesntHave('revenues', fn ($q) => $q->whereNull('cancelled_at')->whereDate('date', $yesterday))
+            ->get();
+
+        return $vehicles->map(fn (Vehicle $v) => $this->alert('missing_revenue', 'warning',
+            "Recette non déclarée · {$v->plate_number}",
+            'Aucune recette pour hier ('.$v->currentAssignment->driver->fullName().')', vehicleId: $v->id));
+    }
+
+    public function pendingDeclarations(): Collection
+    {
+        $count = DailyRevenue::active()->where('status', RevenueStatus::Declared)->count();
+
+        return $count ? collect([$this->alert('revenues_to_validate', 'info', "Recettes à valider ({$count})", 'Déclarées par les chauffeurs')]) : collect();
+    }
+
+    public function pendingRequests(): Collection
+    {
+        $requests = DriverTransaction::active()->where('status', TransactionStatus::Requested)->get();
+
+        return $requests->isEmpty() ? collect() : collect([$this->alert('advance_requests', 'warning',
+            "Demandes d'avance ou de prêt ({$requests->count()})", 'En attente de votre décision', (int) $requests->sum('amount'))]);
+    }
+
+    public function pendingExpenses(): Collection
+    {
+        $count = Expense::active()->whereNull('approved_at')->count();
+
+        return $count ? collect([$this->alert('expenses_to_approve', 'info', "Dépenses à approuver ({$count})", 'Saisies par les gestionnaires')]) : collect();
+    }
+
+    /** Mois précédent non clôturé avec des chauffeurs sans rémunération validée. */
+    public function payrollsToValidate(): Collection
+    {
+        $period = Period::current()->previous();
+        if (PeriodLock::isClosed($period)) {
+            return collect();
+        }
+        $active = DailyRevenue::active()->validated()->between($period->startDate(), $period->endDate())->distinct()->pluck('driver_id');
+        $done = DriverPayroll::where('period', $period->startDate())->pluck('driver_id');
+        $missing = $active->diff($done)->count();
+
+        return $missing ? collect([$this->alert('commissions_to_validate', 'warning', 'Commissions à valider',
+            "{$missing} chauffeur(s) · {$period->label()}")]) : collect();
+    }
+
+    public function immobilizedVehicles(): Collection
+    {
+        return Vehicle::whereIn('status', [VehicleStatus::Broken, VehicleStatus::Maintenance, VehicleStatus::Immobilized])->get()
+            ->map(fn (Vehicle $v) => $this->alert('vehicle_down', 'warning', "{$v->status->label()} · {$v->plate_number}",
+                "{$v->brand} {$v->model}", vehicleId: $v->id));
+    }
+
+    /** Dernière intervention de chaque type et véhicule dont l'échéance approche ou est dépassée. */
+    public function maintenanceDue(): Collection
+    {
+        $limitDate = Carbon::today()->addDays(self::MAINTENANCE_DAYS_AHEAD);
+
+        return MaintenanceRecord::with('vehicle')
+            ->where(fn ($q) => $q->whereNotNull('next_due_on')->orWhereNotNull('next_due_mileage'))
+            ->orderByDesc('performed_on')->orderByDesc('id')
+            ->get()
+            ->unique(fn ($r) => $r->vehicle_id.'-'.$r->type->value)
+            ->filter(fn ($r) => $r->vehicle && $r->vehicle->status !== VehicleStatus::Sold)
+            ->map(function (MaintenanceRecord $r) use ($limitDate) {
+                $byDate = $r->next_due_on && $r->next_due_on->lte($limitDate);
+                $kmLeft = $r->next_due_mileage !== null ? $r->next_due_mileage - $r->vehicle->mileage : null;
+                $byKm = $kmLeft !== null && $kmLeft <= self::MAINTENANCE_KM_AHEAD;
+                if (! $byDate && ! $byKm) {
+                    return null;
+                }
+                $overdue = ($r->next_due_on && $r->next_due_on->isPast()) || ($kmLeft !== null && $kmLeft < 0);
+                $detail = collect([
+                    $r->next_due_on ? 'échéance '.$r->next_due_on->format('d/m/Y') : null,
+                    $kmLeft !== null ? ($kmLeft < 0 ? 'dépassée de '.number_format(-$kmLeft, 0, ',', ' ').' km' : 'dans '.number_format($kmLeft, 0, ',', ' ').' km') : null,
+                ])->filter()->implode(' · ');
+
+                return $this->alert('maintenance_due', $overdue ? 'critical' : 'warning',
+                    "{$r->type->label()} · {$r->vehicle->plate_number}", ucfirst($detail), vehicleId: $r->vehicle_id);
+            })
+            ->filter()
+            ->values();
+    }
+
+    public function licenseExpiry(): Collection
+    {
+        return Driver::where('status', DriverStatus::Active)->whereNotNull('license_expires_on')
+            ->whereDate('license_expires_on', '<=', Carbon::today()->addDays(self::LICENSE_DAYS_AHEAD))->get()
+            ->map(fn (Driver $d) => $this->alert('license_expiry', $d->license_expires_on->isPast() ? 'critical' : 'warning',
+                "Permis · {$d->fullName()}",
+                ($d->license_expires_on->isPast() ? 'Expiré le ' : 'Expire le ').$d->license_expires_on->format('d/m/Y'), driverId: $d->id));
+    }
+
+    private function alert(string $type, string $severity, string $title, string $detail, ?int $amount = null, ?int $vehicleId = null, ?int $driverId = null): array
+    {
+        return compact('type', 'severity', 'title', 'detail', 'amount') + ['vehicle_id' => $vehicleId, 'driver_id' => $driverId];
+    }
+}

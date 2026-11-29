@@ -1,0 +1,109 @@
+{
+ "data": {
+  "title": "Rentabilité par véhicule",
+  "subtitle": "Du 01/11/2026 au 30/11/2026",
+  "columns": [
+   {
+    "key": "vehicle",
+    "label": "Véhicule",
+    "type": "text"
+   },
+   {
+    "key": "revenue",
+    "label": "Recettes",
+    "type": "money"
+   },
+   {
+    "key": "commission",
+    "label": "Commission",
+    "type": "money"
+   },
+   {
+    "key": "owner_share",
+    "label": "Part prop.",
+    "type": "money"
+   },
+   {
+    "key": "expenses",
+    "label": "Dépenses",
+    "type": "money"
+   },
+   {
+    "key": "result",
+    "label": "Résultat",
+    "type": "money"
+   },
+   {
+    "key": "margin",
+    "label": "Marge",
+    "type": "percent"
+   },
+   {
+    "key": "worked_days",
+    "label": "Jours trav.",
+    "type": "number"
+   },
+   {
+    "key": "downtime_days",
+    "label": "Jours immob.",
+    "type": "number"
+   }
+  ],
+  "rows": [
+   {
+    "vehicle": "TX-195-DE",
+    "revenue": 943000,
+    "commission": 235750,
+    "owner_share": 707250,
+    "expenses": 115030,
+    "result": 592220,
+    "margin": 62.8,
+    "worked_days": 24,
+    "downtime_days": 0
+   },
+   {
+    "vehicle": "TX-402-AA",
+    "revenue": 1186000,
+    "commission": 296500,
+    "owner_share": 889500,
+    "expenses": 159810,
+    "result": 729690,
+    "margin": 61.5,
+    "worked_days": 24,
+    "downtime_days": 0
+   },
+   {
+    "vehicle": "TX-718-BC",
+    "revenue": 1049000,
+    "commission": 262250,
+    "owner_share": 786750,
+    "expenses": 167455,
+    "result": 619295,
+    "margin": 59,
+    "worked_days": 24,
+    "downtime_days": 0
+   },
+   {
+    "vehicle": "TX-884-FG",
+    "revenue": 689000,
+    "commission": 172250,
+    "owner_share": 516750,
+    "expenses": 171600,
+    "result": 345150,
+    "margin": 50.1,
+    "worked_days": 19,
+    "downtime_days": 7
+   }
+  ],
+  "totals": {
+   "vehicle": "Total",
+   "revenue": 3867000,
+   "commission": 966750,
+   "owner_share": 2900250,
+   "expenses": 613895,
+   "result": 2286355,
+   "worked_days": 91,
+   "downtime_days": 7
+  }
+ }
+}

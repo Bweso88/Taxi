@@ -1,0 +1,92 @@
+{
+ "data": {
+  "revenue_total": 2465000,
+  "remitted_total": 2440000,
+  "commission_total": 616250,
+  "advances_total": 80000,
+  "loans_total": 0,
+  "shortfalls_total": 20000,
+  "exceptional_deductions_total": 0,
+  "repayments_total": 0,
+  "payroll_deductions_total": 50000,
+  "loans_outstanding": 0,
+  "advances_outstanding": 50000,
+  "balance": 50000,
+  "debt_remaining": 50000,
+  "commission_validated": 319750,
+  "commission_paid": 269750,
+  "remaining_to_pay": 0
+ },
+ "history": [
+  {
+   "kind": "transaction",
+   "id": 3,
+   "date": "2026-11-18",
+   "type": "advance",
+   "label": "Avance sur commission",
+   "description": "Santé",
+   "amount": 50000,
+   "status": "approved"
+  },
+  {
+   "kind": "payment",
+   "id": 1,
+   "date": "2026-11-01",
+   "type": "payment",
+   "label": "Paiement reçu",
+   "description": "MTN Mobile Money · REC-2026-000001",
+   "amount": 269750,
+   "status": "paid"
+  },
+  {
+   "kind": "payroll",
+   "id": 1,
+   "date": "2026-10-31",
+   "type": "payroll",
+   "label": "Rémunération octobre 2026",
+   "description": "Commission 319 750 FCFA · retenues 50 000 FCFA",
+   "amount": 269750,
+   "status": "paid"
+  },
+  {
+   "kind": "transaction",
+   "id": 8,
+   "date": "2026-10-31",
+   "type": "payroll_deduction",
+   "label": "Retenue sur commission",
+   "description": "Retenue sur la commission de octobre 2026",
+   "amount": -50000,
+   "status": "approved"
+  },
+  {
+   "kind": "transaction",
+   "id": 7,
+   "date": "2026-10-31",
+   "type": "shortfall",
+   "label": "Recette non remise",
+   "description": "Recette du 31/10/2026 non remise",
+   "amount": 10000,
+   "status": "approved"
+  },
+  {
+   "kind": "transaction",
+   "id": 6,
+   "date": "2026-10-17",
+   "type": "shortfall",
+   "label": "Recette non remise",
+   "description": "Recette du 17/10/2026 non remise",
+   "amount": 10000,
+   "status": "approved"
+  },
+  {
+   "kind": "transaction",
+   "id": 1,
+   "date": "2026-10-10",
+   "type": "advance",
+   "label": "Avance sur commission",
+   "description": "Frais de route",
+   "amount": 30000,
+   "status": "approved"
+  }
+ ]
+}

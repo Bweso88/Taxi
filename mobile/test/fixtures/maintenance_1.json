@@ -1,0 +1,56 @@
+{
+ "data": [
+  {
+   "id": 1,
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "type": "oil_change",
+   "type_label": "Vidange",
+   "performed_on": "2026-11-09",
+   "mileage": 148919,
+   "description": "Vidange moteur + filtre",
+   "garage": "Garage Central (démo)",
+   "cost": 42000,
+   "expense_id": 66,
+   "next_due_on": "2027-01-28",
+   "next_due_mileage": 153919
+  }
+ ],
+ "links": {
+  "first": "http://localhost:8000/api/v1/maintenance?page=1",
+  "last": "http://localhost:8000/api/v1/maintenance?page=1",
+  "prev": null,
+  "next": null
+ },
+ "meta": {
+  "current_page": 1,
+  "from": 1,
+  "last_page": 1,
+  "links": [
+   {
+    "url": null,
+    "label": "&laquo; Précédent",
+    "page": null,
+    "active": false
+   },
+   {
+    "url": "http://localhost:8000/api/v1/maintenance?page=1",
+    "label": "1",
+    "page": 1,
+    "active": true
+   },
+   {
+    "url": null,
+    "label": "Suivant &raquo;",
+    "page": null,
+    "active": false
+   }
+  ],
+  "path": "http://localhost:8000/api/v1/maintenance",
+  "per_page": 50,
+  "to": 1,
+  "total": 1
+ }
+}
