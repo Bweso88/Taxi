@@ -7,6 +7,8 @@ use App\Modules\Core\Support\PeriodLock;
 use App\Modules\DriverAccount\Enums\TransactionStatus;
 use App\Modules\DriverAccount\Models\DriverTransaction;
 use App\Modules\Expense\Models\Expense;
+use App\Modules\Financing\Models\BusinessDebt;
+use App\Modules\Financing\Services\DebtSchedule;
 use App\Modules\Fleet\Enums\DriverStatus;
 use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Driver;
@@ -43,6 +45,7 @@ class AlertService
             ->merge($this->immobilizedVehicles())
             ->merge($this->insurances())
             ->merge($this->oilChanges())
+            ->merge($this->debtInstallments())
             ->merge($this->maintenanceDue())
             ->merge($this->licenseExpiry())
             ->sortBy(fn ($a) => ['critical' => 0, 'warning' => 1, 'info' => 2][$a['severity']])
@@ -140,6 +143,22 @@ class AlertService
                 return null;
             })
             ->filter()->values();
+    }
+
+    /** Échéances des dettes de l'entreprise à payer sous 7 jours ou impayées. */
+    public function debtInstallments(): Collection
+    {
+        $schedule = app(DebtSchedule::class);
+
+        return BusinessDebt::active()->get()->flatMap(fn (BusinessDebt $d) => $schedule->installments($d)
+            ->filter(fn ($i) => in_array($i['status'], ['due_soon', 'overdue'], true))
+            ->map(fn ($i) => $this->alert(
+                $i['status'] === 'overdue' ? 'debt_installment_overdue' : 'debt_installment_due',
+                $i['status'] === 'overdue' ? 'critical' : 'warning',
+                ($i['status'] === 'overdue' ? 'Échéance impayée · ' : 'Échéance · ').$d->creditor,
+                'Le '.\Carbon\Carbon::parse($i['due_on'])->format('d/m/Y').' · '.$d->purpose,
+                $i['remaining'],
+            )))->values();
     }
 
     /** Vidanges mensuelles à faire sous 7 jours ou en retard. */

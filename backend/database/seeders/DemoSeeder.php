@@ -6,6 +6,8 @@ use App\Modules\Core\Support\Period;
 use App\Modules\DriverAccount\Actions\RecordTransaction;
 use App\Modules\Expense\Actions\RecordExpense;
 use App\Modules\Expense\Models\ExpenseCategory;
+use App\Modules\Financing\Actions\RecordBusinessDebt;
+use App\Modules\Financing\Actions\RecordDebtPayment;
 use App\Modules\Fleet\Actions\AssignDriver;
 use App\Modules\Fleet\Actions\ChangeVehicleStatus;
 use App\Modules\Fleet\Actions\SaveDriver;
@@ -165,6 +167,22 @@ class DemoSeeder extends Seeder
                 'oil_schedule_since' => $today->subDays(2)->toDateString(),
             ]);
         }
+
+        // Dettes de l'entreprise : prêt pour l'achat d'un taxi (12 mois, 2 échéances payées, la suivante
+        // dans 5 jours) et crédit garage en 3 fois (une échéance impayée).
+        $loan = app(RecordBusinessDebt::class)([
+            'creditor' => 'Banque (démo)', 'purpose' => 'Achat du taxi', 'vehicle_id' => $drivers[3][0]->id,
+            'principal' => 3_000_000, 'total_to_repay' => 3_300_000, 'started_on' => $today->subMonthsNoOverflow(2)->subDays(25)->toDateString(),
+            'installments_count' => 12, 'first_due_on' => $today->subMonthsNoOverflow(2)->addDays(5)->toDateString(),
+        ], $owner);
+        foreach ([2, 1] as $monthsAgo) {
+            app(RecordDebtPayment::class)($loan, ['amount' => 275_000, 'paid_on' => $today->subMonthsNoOverflow($monthsAgo)->addDays(4)->toDateString(), 'method' => PaymentMethod::BankTransfer->value], $owner);
+        }
+        app(RecordBusinessDebt::class)([
+            'creditor' => 'Garage Central (démo)', 'purpose' => 'Réparation boîte de vitesses à crédit', 'vehicle_id' => $drivers[1][0]->id,
+            'principal' => 300_000, 'started_on' => $today->subDays(40)->toDateString(),
+            'installments_count' => 3, 'first_due_on' => $today->subDays(10)->toDateString(),
+        ], $owner);
 
         // Avances, prêt et remboursements.
         $tx = app(RecordTransaction::class);

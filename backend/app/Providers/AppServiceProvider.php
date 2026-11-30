@@ -6,6 +6,8 @@ use App\Modules\DriverAccount\Models\DriverTransaction;
 use App\Modules\DriverAccount\Policies\TransactionPolicy;
 use App\Modules\Expense\Models\Expense;
 use App\Modules\Expense\Policies\ExpensePolicy;
+use App\Modules\Financing\Models\BusinessDebt;
+use App\Modules\Financing\Policies\BusinessDebtPolicy;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Fleet\Policies\FleetPolicy;
@@ -41,6 +43,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Expense::class, ExpensePolicy::class);
         Gate::policy(DriverTransaction::class, TransactionPolicy::class);
         Gate::policy(DriverPayroll::class, PayrollPolicy::class);
+        Gate::policy(BusinessDebt::class, BusinessDebtPolicy::class);
 
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)->by($request->user()?->id ?: $request->ip()));
         RateLimiter::for('auth', fn (Request $request) => [

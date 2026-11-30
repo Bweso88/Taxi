@@ -3,6 +3,8 @@
 namespace App\Modules\Maintenance\Services;
 
 use App\Modules\Core\Models\AppNotification;
+use App\Modules\Financing\Models\BusinessDebt;
+use App\Modules\Financing\Services\DebtSchedule;
 use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Maintenance\Models\VehicleInsurance;
@@ -14,6 +16,7 @@ use Carbon\CarbonImmutable;
  * - Assurance : 14 jours avant la fin, puis 7 jours avant, puis à l'expiration.
  *   Si l'assurance est saisie tard (ex. 5 jours avant la fin), seul le rappel le plus urgent est créé.
  * - Vidange : 7 jours avant l'échéance mensuelle, puis en cas de retard.
+ * - Dettes de l'entreprise : 7 jours avant chaque échéance, puis en cas d'impayé.
  *
  * Exécuté chaque jour par le planificateur (taxi:reminders) et à chaque consultation des notifications.
  */
@@ -21,7 +24,7 @@ class ReminderService
 {
     public const INSURANCE_THRESHOLDS = [14, 7];
 
-    public function __construct(private OilChangeSchedule $oil) {}
+    public function __construct(private OilChangeSchedule $oil, private DebtSchedule $debts) {}
 
     public function run(?CarbonImmutable $today = null): int
     {
@@ -39,7 +42,31 @@ class ReminderService
             }
         }
 
+        foreach (BusinessDebt::active()->get() as $debt) {
+            foreach ($this->debts->installments($debt, $today) as $i) {
+                $amount = number_format($i['remaining'], 0, ',', ' ').' FCFA';
+                $date = CarbonImmutable::parse($i['due_on'])->format('d/m/Y');
+                $created += match ($i['status']) {
+                    'due_soon' => $this->notifyDebt("debt:{$i['id']}:due", 'debt_installment_due', 'warning',
+                        "Échéance · {$debt->creditor} · J-{$i['days_left']}", "{$amount} à rembourser le {$date} ({$debt->purpose}).", $debt, $date),
+                    'overdue' => $this->notifyDebt("debt:{$i['id']}:overdue", 'debt_installment_overdue', 'critical',
+                        "Échéance impayée · {$debt->creditor}", "{$amount} dus depuis le {$date} ({$debt->purpose}).", $debt, $date),
+                    default => 0,
+                };
+            }
+        }
+
         return $created;
+    }
+
+    private function notifyDebt(string $key, string $type, string $severity, string $title, string $body, BusinessDebt $debt, string $date): int
+    {
+        $n = AppNotification::firstOrCreate(['key' => $key], [
+            'type' => $type, 'severity' => $severity, 'title' => $title, 'body' => $body,
+            'vehicle_id' => $debt->vehicle_id, 'due_on' => CarbonImmutable::createFromFormat('d/m/Y', $date)->toDateString(),
+        ]);
+
+        return $n->wasRecentlyCreated ? 1 : 0;
     }
 
     /** Assurance la plus récente du véhicule (fin la plus tardive). */

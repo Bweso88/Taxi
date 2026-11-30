@@ -8,6 +8,9 @@ use App\Modules\DriverAccount\Enums\TransactionType;
 use App\Modules\DriverAccount\Models\DriverTransaction;
 use App\Modules\DriverAccount\Services\DriverLedger;
 use App\Modules\Expense\Models\Expense;
+use App\Modules\Financing\Models\BusinessDebt;
+use App\Modules\Financing\Models\DebtPayment;
+use App\Modules\Financing\Services\DebtSchedule;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Maintenance\Services\MaintenanceSummary;
@@ -38,6 +41,7 @@ class ReportBuilder
         'debts' => 'Rapport des dettes',
         'repayments' => 'Rapport des remboursements',
         'driver_payments' => 'Paiements aux chauffeurs',
+        'business_debts' => 'Dettes de l\'entreprise',
         'cash' => 'Rapport de caisse',
     ];
 
@@ -232,6 +236,8 @@ class ReportBuilder
             ['indicator' => 'Résultat d\'exploitation', 'amount' => $t['owner_result']],
             ['indicator' => 'Avances et prêts accordés (créances, hors charges)', 'amount' => $advances],
             ['indicator' => 'Dettes des chauffeurs à ce jour (créances)', 'amount' => app(DashboardService::class)->debtsTotal()],
+            ['indicator' => 'Remboursements d\'emprunts sur la période (trésorerie, hors charges)', 'amount' => -(int) DebtPayment::active()->whereBetween('paid_on', [$from, $to])->sum('amount')],
+            ['indicator' => 'Dettes de l\'entreprise à ce jour (créanciers)', 'amount' => -app(DebtSchedule::class)->totalRemaining()],
         ];
 
         return [[
@@ -377,12 +383,13 @@ class ReportBuilder
         $expenses = $byDay(Expense::active()->between($from, $to)->get(), 'date', 'amount');
         $advances = $byDay(DriverTransaction::effective()->whereIn('type', [TransactionType::Advance, TransactionType::Loan])->whereBetween('date', [$from, $to])->get(), 'date', 'amount');
         $payments = $byDay(DriverPayment::active()->whereBetween('paid_on', [$from, $to])->get(), 'paid_on', 'amount');
+        $loans = $byDay(DebtPayment::active()->whereBetween('paid_on', [$from, $to])->get(), 'paid_on', 'amount');
 
         $running = 0;
-        $rows = collect(CarbonPeriod::create($from, $to))->map(function ($d) use ($remitted, $repaid, $expenses, $advances, $payments, &$running) {
+        $rows = collect(CarbonPeriod::create($from, $to))->map(function ($d) use ($remitted, $repaid, $expenses, $advances, $payments, $loans, &$running) {
             $k = $d->toDateString();
             $in = (int) ($remitted[$k] ?? 0) + (int) ($repaid[$k] ?? 0);
-            $out = (int) ($expenses[$k] ?? 0) + (int) ($advances[$k] ?? 0) + (int) ($payments[$k] ?? 0);
+            $out = (int) ($expenses[$k] ?? 0) + (int) ($advances[$k] ?? 0) + (int) ($payments[$k] ?? 0) + (int) ($loans[$k] ?? 0);
             $running += $in - $out;
 
             return [
@@ -392,10 +399,11 @@ class ReportBuilder
                 'expenses' => (int) ($expenses[$k] ?? 0),
                 'advances' => (int) ($advances[$k] ?? 0),
                 'payments' => (int) ($payments[$k] ?? 0),
+                'loans' => (int) ($loans[$k] ?? 0),
                 'net' => $in - $out,
                 'cumulative' => $running,
             ];
-        })->filter(fn ($r) => $r['remitted'] || $r['repayments'] || $r['expenses'] || $r['advances'] || $r['payments'])->values()->all();
+        })->filter(fn ($r) => $r['remitted'] || $r['repayments'] || $r['expenses'] || $r['advances'] || $r['payments'] || $r['loans'])->values()->all();
 
         return [[
             'date' => ['label' => 'Date', 'type' => DateOnly::class],
@@ -404,9 +412,42 @@ class ReportBuilder
             'expenses' => ['label' => 'Dépenses', 'type' => 'money'],
             'advances' => ['label' => 'Avances / prêts', 'type' => 'money'],
             'payments' => ['label' => 'Paiements chauff.', 'type' => 'money'],
+            'loans' => ['label' => 'Remb. emprunts', 'type' => 'money'],
             'net' => ['label' => 'Solde du jour', 'type' => 'money'],
             'cumulative' => ['label' => 'Cumul', 'type' => 'money'],
-        ], $rows, ['date' => 'Total'] + $this->sumColumns($rows, ['remitted', 'repayments', 'expenses', 'advances', 'payments', 'net'])];
+        ], $rows, ['date' => 'Total'] + $this->sumColumns($rows, ['remitted', 'repayments', 'expenses', 'advances', 'payments', 'loans', 'net'])];
+    }
+
+    private function businessDebts(string $from, string $to, array $filters): array
+    {
+        $schedule = app(DebtSchedule::class);
+        $rows = BusinessDebt::with('vehicle')->active()->orderBy('started_on')->get()->map(function (BusinessDebt $d) use ($schedule, $from, $to) {
+            $s = $schedule->summary($d);
+
+            return [
+                'creditor' => $d->creditor,
+                'purpose' => $d->purpose.($d->vehicle ? ' ('.$d->vehicle->plate_number.')' : ''),
+                'principal' => $d->principal,
+                'interest' => $d->interest(),
+                'paid' => $s['paid'],
+                'paid_period' => (int) $d->payments()->active()->whereBetween('paid_on', [$from, $to])->sum('amount'),
+                'remaining' => $s['remaining'],
+                'next_due' => $s['next_installment']['due_on'] ?? null,
+                'overdue' => $s['overdue_amount'],
+            ];
+        })->all();
+
+        return [[
+            'creditor' => ['label' => 'Créancier', 'type' => 'text'],
+            'purpose' => ['label' => 'Objet', 'type' => 'text'],
+            'principal' => ['label' => 'Emprunté', 'type' => 'money'],
+            'interest' => ['label' => 'Intérêts', 'type' => 'money'],
+            'paid' => ['label' => 'Remboursé', 'type' => 'money'],
+            'paid_period' => ['label' => 'Remb. période', 'type' => 'money'],
+            'remaining' => ['label' => 'Reste dû', 'type' => 'money'],
+            'next_due' => ['label' => 'Prochaine éch.', 'type' => 'date'],
+            'overdue' => ['label' => 'Impayé', 'type' => 'money'],
+        ], $rows, ['creditor' => 'Total'] + $this->sumColumns($rows, ['principal', 'interest', 'paid', 'paid_period', 'remaining', 'overdue'])];
     }
 
     private function sumColumns(array $rows, array $keys): array

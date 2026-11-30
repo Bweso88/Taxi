@@ -6,6 +6,7 @@ use App\Modules\Core\Support\Period;
 use App\Modules\DriverAccount\Enums\TransactionType;
 use App\Modules\DriverAccount\Models\DriverTransaction;
 use App\Modules\Expense\Enums\ExpenseGroup;
+use App\Modules\Financing\Services\DebtSchedule;
 use App\Modules\Fleet\Enums\DriverStatus;
 use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Driver;
@@ -56,6 +57,9 @@ class DashboardService
                     ->when($filters['driver_id'] ?? null, fn ($q, $id) => $q->where('driver_id', $id))
                     ->get()->sum(fn ($p) => $p->remaining()),
                 'pending_declarations' => $month['pending_declarations'],
+                // Dettes de l'entreprise envers ses créanciers (hors résultat : le capital n'est pas une charge).
+                'business_debts_total' => app(DebtSchedule::class)->totalRemaining(),
+                'business_debts_due_month' => app(DebtSchedule::class)->dueBetween($period->startDate(), $period->endDate()),
             ],
             'charts' => [
                 'revenue_7_days' => $this->lastSevenDays($today, $filters),
