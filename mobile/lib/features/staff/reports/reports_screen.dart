@@ -11,6 +11,7 @@ import '../../../core/widgets/ui.dart';
 import '../../auth/application/session_controller.dart';
 import '../../shared/models.dart';
 import '../../shared/staff_repository.dart';
+import '../schedules/notifications_screen.dart';
 import '../shell/staff_providers.dart';
 
 const reportTypes = [
@@ -26,6 +27,7 @@ const reportTypes = [
   ('debts', 'Dettes des chauffeurs', Icons.account_balance_wallet),
   ('repayments', 'Remboursements', Icons.savings),
   ('driver_payments', 'Paiements aux chauffeurs', Icons.payments),
+  ('business_debts', 'Dettes de l\'entreprise', Icons.account_balance),
   ('cash', 'Rapport de caisse', Icons.point_of_sale),
 ];
 
@@ -42,10 +44,16 @@ class ReportsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TmHeader(
         subtitle: '${user?.role.label ?? ''} · Rapports',
-        trailing: IconButton(
-          tooltip: 'Paramètres',
-          icon: const Icon(Icons.settings_outlined),
-          onPressed: () => context.push('/staff/settings'),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const NotificationBell(),
+            IconButton(
+              tooltip: 'Paramètres',
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => context.push('/staff/settings'),
+            ),
+          ],
         ),
       ),
       body: AsyncBody(

@@ -55,10 +55,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Dépenses du mois'), findsOneWidget);
 
-    await tester.tap(find.text('Dettes'));
+    await tester.ensureVisible(find.text('Dettes chauffeurs'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Dettes chauffeurs'));
     await tester.pumpAndSettle();
     expect(find.text('Dette globale restante'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Commissions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Commissions'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Net à verser'), findsOneWidget);

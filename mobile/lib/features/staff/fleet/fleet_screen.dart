@@ -7,6 +7,9 @@ import '../../../core/theme/tm_colors.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/application/session_controller.dart';
 import '../../shared/models.dart';
+import '../schedules/insurances_tab.dart';
+import '../schedules/notifications_screen.dart';
+import '../schedules/oil_changes_tab.dart';
 import '../shell/staff_providers.dart';
 
 /// Flotte : véhicules (recettes, dépenses, net propriétaire du mois) et chauffeurs.
@@ -18,7 +21,7 @@ class FleetScreen extends ConsumerStatefulWidget {
 }
 
 class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProviderStateMixin {
-  late final _tabs = TabController(length: 2, vsync: this);
+  late final _tabs = TabController(length: 4, vsync: this);
   String _search = '';
   String _filter = 'all';
 
@@ -43,7 +46,8 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
     return Scaffold(
       appBar: TmHeader(
         subtitle: '${ref.watch(sessionProvider).value?.role.label ?? ''} · Flotte',
-        action: isAdmin
+        trailing: const NotificationBell(),
+        action: isAdmin && _tabs.index < 2
             ? HeaderButton(
                 label: 'Ajouter',
                 onPressed: () => context.push(_tabs.index == 0 ? '/staff/vehicles/new' : '/staff/drivers/new'),
@@ -56,22 +60,29 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
             color: TmColors.surface,
             child: TabBar(
               controller: _tabs,
+              isScrollable: true,
+              tabAlignment: TabAlignment.start,
               tabs: [
                 Tab(text: 'Véhicules (${vehicles.value?.length ?? '…'})'),
                 Tab(text: 'Chauffeurs (${drivers.value?.length ?? '…'})'),
+                const Tab(text: 'Vidanges'),
+                const Tab(text: 'Assurances'),
               ],
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-            child: TextField(
-              onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
-              decoration: InputDecoration(
-                hintText: _tabs.index == 0 ? 'Rechercher une immatriculation, un modèle…' : 'Rechercher un chauffeur…',
-                prefixIcon: const Icon(Icons.search),
+          if (_tabs.index < 2)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: TextField(
+                onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
+                decoration: InputDecoration(
+                  hintText: _tabs.index == 0
+                      ? 'Rechercher une immatriculation, un modèle…'
+                      : 'Rechercher un chauffeur…',
+                  prefixIcon: const Icon(Icons.search),
+                ),
               ),
             ),
-          ),
           Expanded(
             child: TabBarView(
               controller: _tabs,
@@ -86,6 +97,8 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
                   onRetry: () => ref.invalidate(driversProvider),
                   builder: (list) => _drivers(list),
                 ),
+                const OilChangesTab(),
+                const InsurancesTab(),
               ],
             ),
           ),

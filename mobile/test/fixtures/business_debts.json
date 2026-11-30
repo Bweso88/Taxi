@@ -1,0 +1,73 @@
+{
+ "data": [
+  {
+   "id": 2,
+   "creditor": "Garage Central (démo)",
+   "creditor_phone": null,
+   "purpose": "Réparation boîte de vitesses à crédit",
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC"
+   },
+   "principal": 300000,
+   "total_to_repay": 300000,
+   "interest": 0,
+   "paid": 0,
+   "remaining": 300000,
+   "started_on": "2026-10-21",
+   "installments_count": 3,
+   "installments_paid": 0,
+   "overdue_amount": 100000,
+   "next_installment": {
+    "id": 13,
+    "number": 1,
+    "due_on": "2026-11-20",
+    "amount": 100000,
+    "paid": 0,
+    "remaining": 100000,
+    "days_left": -10,
+    "status": "overdue"
+   },
+   "status": "late",
+   "notes": null
+  },
+  {
+   "id": 1,
+   "creditor": "Banque (démo)",
+   "creditor_phone": null,
+   "purpose": "Achat du taxi",
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG"
+   },
+   "principal": 3000000,
+   "total_to_repay": 3300000,
+   "interest": 300000,
+   "paid": 550000,
+   "remaining": 2750000,
+   "started_on": "2026-09-05",
+   "installments_count": 12,
+   "installments_paid": 2,
+   "overdue_amount": 0,
+   "next_installment": {
+    "id": 3,
+    "number": 3,
+    "due_on": "2026-12-05",
+    "amount": 275000,
+    "paid": 0,
+    "remaining": 275000,
+    "days_left": 5,
+    "status": "due_soon"
+   },
+   "status": "active",
+   "notes": null
+  }
+ ],
+ "summary": {
+  "remaining": 3050000,
+  "paid": 550000,
+  "overdue": 100000,
+  "due_this_month": 100000,
+  "creditors": 2
+ }
+}

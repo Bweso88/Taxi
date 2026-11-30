@@ -8,13 +8,17 @@ import '../../../core/widgets/ui.dart';
 import '../../shared/models.dart';
 import '../../shared/staff_repository.dart';
 import '../fleet/vehicle_detail_screen.dart';
+import '../schedules/schedule_providers.dart';
 import '../shell/staff_providers.dart';
 
 /// Intervention technique ; son coût est enregistré comme une dépense liée (comptée une seule fois).
 class MaintenanceFormScreen extends ConsumerStatefulWidget {
-  const MaintenanceFormScreen({super.key, this.vehicleId});
+  const MaintenanceFormScreen({super.key, this.vehicleId, this.type});
 
   final int? vehicleId;
+
+  /// Type présélectionné (ex. « oil_change » depuis le sous-menu Vidanges).
+  final String? type;
 
   @override
   ConsumerState<MaintenanceFormScreen> createState() => _MaintenanceFormScreenState();
@@ -50,13 +54,13 @@ class _MaintenanceFormScreenState extends ConsumerState<MaintenanceFormScreen> w
   final _description = TextEditingController();
   final _part = TextEditingController();
   final _quantity = TextEditingController(text: '1');
-  String _system = 'mechanical';
+  late String _system = _defaultSystem(_type);
   final _mileage = TextEditingController();
   final _garage = TextEditingController();
   final _cost = TextEditingController();
   final _nextKm = TextEditingController();
   late int? _vehicleId = widget.vehicleId;
-  String _type = 'oil_change';
+  late String _type = widget.type ?? 'oil_change';
   DateTime _date = DateTime.now();
   DateTime? _nextDue;
 
@@ -78,7 +82,10 @@ class _MaintenanceFormScreenState extends ConsumerState<MaintenanceFormScreen> w
     });
     if (ok && mounted) {
       refreshFinancialData(ref);
-      ref.invalidate(vehicleSheetProvider(_vehicleId!));
+      ref
+        ..invalidate(vehicleSheetProvider(_vehicleId!))
+        ..invalidate(oilChangesProvider)
+        ..invalidate(unreadNotificationsProvider);
       showSuccess(context, 'Intervention enregistrée');
       context.pop();
     }

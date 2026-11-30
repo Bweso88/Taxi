@@ -1,0 +1,71 @@
+{
+ "data": [
+  {
+   "id": 6,
+   "type": "debt_installment_overdue",
+   "severity": "critical",
+   "title": "Échéance impayée · Garage Central (démo)",
+   "body": "100 000 FCFA dus depuis le 20/11/2026 (Réparation boîte de vitesses à crédit).",
+   "vehicle_id": 2,
+   "due_on": "2026-11-20",
+   "created_at": "2026-11-30T20:22:59+01:00",
+   "read": false
+  },
+  {
+   "id": 5,
+   "type": "debt_installment_due",
+   "severity": "warning",
+   "title": "Échéance · Banque (démo) · J-5",
+   "body": "275 000 FCFA à rembourser le 05/12/2026 (Achat du taxi).",
+   "vehicle_id": 4,
+   "due_on": "2026-12-05",
+   "created_at": "2026-11-30T20:22:59+01:00",
+   "read": false
+  },
+  {
+   "id": 4,
+   "type": "insurance_expired",
+   "severity": "critical",
+   "title": "Assurance expirée · TX-884-FG",
+   "body": "Assureur (démo) : expirée depuis le 27/11/2026. Le taxi ne doit pas rouler.",
+   "vehicle_id": 4,
+   "due_on": "2026-11-27",
+   "created_at": "2026-11-30T20:22:59+01:00",
+   "read": false
+  },
+  {
+   "id": 3,
+   "type": "insurance_expiry",
+   "severity": "critical",
+   "title": "Assurance · TX-718-BC · J-5",
+   "body": "Assureur (démo) : fin le 05/12/2026. Pensez au renouvellement.",
+   "vehicle_id": 2,
+   "due_on": "2026-12-05",
+   "created_at": "2026-11-30T20:22:59+01:00",
+   "read": false
+  },
+  {
+   "id": 2,
+   "type": "oil_change_due",
+   "severity": "warning",
+   "title": "Vidange · TX-402-AA · J-4",
+   "body": "Vidange mensuelle prévue le 04/12/2026.",
+   "vehicle_id": 1,
+   "due_on": "2026-12-04",
+   "created_at": "2026-11-30T20:22:59+01:00",
+   "read": false
+  },
+  {
+   "id": 1,
+   "type": "insurance_expiry",
+   "severity": "warning",
+   "title": "Assurance · TX-402-AA · J-12",
+   "body": "Assureur (démo) : fin le 12/12/2026. Pensez au renouvellement.",
+   "vehicle_id": 1,
+   "due_on": "2026-12-12",
+   "created_at": "2026-11-30T20:22:59+01:00",
+   "read": false
+  }
+ ],
+ "unread": 6
+}

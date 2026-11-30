@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_client.dart';
+import '../../core/format/formatters.dart';
 import 'models.dart';
 
 final staffRepositoryProvider = Provider<StaffRepository>((ref) => StaffRepository(ref.watch(apiClientProvider)));
@@ -144,6 +145,44 @@ class StaffRepository {
 
   Future<void> recordMaintenance(int vehicleId, Map<String, dynamic> data) =>
       _api.post('/vehicles/$vehicleId/maintenance', data);
+
+  // Vidanges, assurances, notifications
+  Future<List<Json>> oilChanges() async => [
+    for (final r in unwrapList((await _api.get('/oil-changes'))['data'])) asJson(r),
+  ];
+
+  Future<void> setOilDay(int vehicleId, int? day) =>
+      _api.patch('/vehicles/$vehicleId/oil-schedule', {'oil_change_day': day});
+
+  Future<List<Json>> insurances() async => [
+    for (final r in unwrapList((await _api.get('/insurances'))['data'])) asJson(r),
+  ];
+
+  Future<List<Json>> vehicleInsurances(int vehicleId) async => [
+    for (final r in unwrapList((await _api.get('/vehicles/$vehicleId/insurances'))['data'])) asJson(r),
+  ];
+
+  Future<void> recordInsurance(int vehicleId, Map<String, dynamic> data) =>
+      _api.post('/vehicles/$vehicleId/insurances', data);
+
+  Future<Json> notifications() => _api.get('/notifications');
+
+  Future<int> unreadNotifications() async => asInt((await _api.get('/notifications/unread'))['unread']);
+
+  Future<void> markNotificationsRead() => _api.post('/notifications/read-all');
+
+  // Dettes de l'entreprise (créanciers)
+  Future<Json> businessDebts() => _api.get('/business-debts');
+
+  Future<Json> businessDebt(int id) async => asJson((await _api.get('/business-debts/$id'))['data']);
+
+  Future<Json> recordBusinessDebt(Map<String, dynamic> data) async =>
+      asJson((await _api.post('/business-debts', data))['data']);
+
+  Future<void> payBusinessDebt(int id, Map<String, dynamic> data) => _api.post('/business-debts/$id/payments', data);
+
+  Future<void> cancelBusinessDebtPayment(int paymentId, String reason) =>
+      _api.post('/business-debt-payments/$paymentId/cancel', {'reason': reason});
 
   // Paramètres
   Future<Json> settings() async => asJson((await _api.get('/settings'))['data']);

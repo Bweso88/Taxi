@@ -83,6 +83,9 @@ les entiers évitent toute erreur d'arrondi. Taux : `DECIMAL(5,2)`. Dates : form
 | `driver_payments` | Paiements | n° de reçu unique, total ≤ net à payer |
 | `maintenance_records` | Interventions | système (mécanique, électrique, carrosserie, pneus), pièce, quantité ; coût = **une** dépense liée (`expense_id` unique) ; échéances date / km |
 | `monthly_closures` | Clôtures | unique par mois ; synthèse figée |
+| `vehicle_insurances` | Assurances | période, prime (dépense liée unique) |
+| `app_notifications`, `app_notification_reads` | Rappels | clé unique par rappel ; lu / non lu par utilisateur |
+| `business_debts`, `debt_installments`, `debt_payments` | Dettes de l'entreprise | échéancier, remboursements annulables avec motif |
 | `personal_access_tokens` | Jetons Sanctum | un par appareil |
 
 Correspondance avec la liste du cahier des charges :
@@ -162,7 +165,33 @@ rachetées** : même pièce achetée au moins deux fois pour un même taxi sur l
 (noms comparés sans tenir compte des majuscules ni des espaces). Le coût vient de la dépense liée à
 l'intervention : il n'est jamais compté deux fois.
 
-### 4.7 Synthèse — exemple de novembre (3 taxis)
+### 4.7 Assurances, vidanges et rappels
+
+- **Assurance** de chaque taxi (assureur, police, début, fin, prime). La prime devient une dépense
+  « Assurance » du véhicule. Rappels **14 jours** puis **7 jours** avant la fin, puis à l'expiration.
+- **Vidange mensuelle** à jour fixe par taxi (ex. le 15 de chaque mois). Une échéance est faite si une
+  vidange est enregistrée entre 7 jours avant et la veille de l'échéance suivante moins 7 jours.
+  Rappel **7 jours** avant, puis en cas de retard.
+- **Notifications** : une notification n'est jamais créée deux fois (clé unique). Elles sont créées
+  chaque matin à 7 h (`taxi:reminders`, planificateur Laravel) et aussi recalculées à chaque ouverture
+  de l'app : elles arrivent même si le planificateur n'est pas activé sur le serveur. L'état « lu »
+  est propre à chaque utilisateur. Ce sont des notifications **dans l'application** (cloche + alertes) ;
+  les notifications push sur le téléphone demandent un projet Firebase (non inclus).
+
+### 4.8 Dettes de l'entreprise (créanciers)
+
+Prêts et crédits contractés par l'entreprise (achat ou réparation d'un taxi…) : créancier, objet,
+véhicule, montant emprunté, total à rembourser (intérêts compris), **échéancier** (mensualités égales,
+l'arrondi sur la dernière, ou échéances détaillées). Les remboursements sont imputés aux échéances
+dans l'ordre ; chaque échéance est payée, partielle, à venir, proche (J-7) ou impayée. Rappels 7 jours
+avant chaque échéance et en cas d'impayé.
+
+Traitement financier : le **remboursement du capital n'est pas une dépense d'exploitation** (il ne
+change pas le résultat), mais il sort de la caisse (colonne « Remb. emprunts » du rapport de caisse).
+Les intérêts (total − capital) sont affichés comme charge financière de la dette. Gestion réservée au
+propriétaire ; consultation par le gestionnaire et les lecteurs.
+
+### 4.9 Synthèse — exemple de novembre (3 taxis)
 
 | Indicateur | Montant |
 |---|---|

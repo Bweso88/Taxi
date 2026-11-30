@@ -8,57 +8,59 @@
    "vehicles_down": 1,
    "drivers_active": 4,
    "revenue_today": 0,
-   "revenue_month": 3867000,
-   "remitted_month": 3847000,
+   "revenue_month": 3942000,
+   "remitted_month": 3922000,
    "outstanding_revenue": 20000,
-   "expenses_month": 628895,
-   "commission_month": 966750,
-   "owner_share_month": 2900250,
-   "owner_result": 2271355,
-   "margin": 58.7,
+   "expenses_month": 961645,
+   "commission_month": 985500,
+   "owner_share_month": 2956500,
+   "owner_result": 1994855,
+   "margin": 50.6,
    "advances_month": 50000,
    "debts_total": 140000,
    "commissions_unpaid": 140750,
-   "pending_declarations": 1
+   "pending_declarations": 1,
+   "business_debts_total": 3050000,
+   "business_debts_due_month": 100000
   },
   "charts": {
    "revenue_7_days": {
-    "total": 731000,
-    "change": -29.3,
+    "total": 641000,
+    "change": -37.8,
     "points": [
-     {
-      "date": "2026-11-23",
-      "label": "Lun",
-      "value": 125000
-     },
      {
       "date": "2026-11-24",
       "label": "Mar",
-      "value": 131000
+      "value": 139000
      },
      {
       "date": "2026-11-25",
       "label": "Mer",
-      "value": 135000
+      "value": 129000
      },
      {
       "date": "2026-11-26",
       "label": "Jeu",
-      "value": 135000
+      "value": 120000
      },
      {
       "date": "2026-11-27",
       "label": "Ven",
-      "value": 115000
+      "value": 133000
      },
      {
       "date": "2026-11-28",
       "label": "Sam",
-      "value": 90000
+      "value": 75000
      },
      {
       "date": "2026-11-29",
       "label": "Dim",
+      "value": 45000
+     },
+     {
+      "date": "2026-11-30",
+      "label": "Lun",
       "value": 0
      }
     ]
@@ -67,26 +69,26 @@
     {
      "label": "Sem. 1",
      "revenue": 1042000,
-     "expenses": 172135
+     "expenses": 292135
     },
     {
      "label": "Sem. 2",
      "revenue": 971000,
-     "expenses": 156800
+     "expenses": 192800
     },
     {
      "label": "Sem. 3",
      "revenue": 1043000,
-     "expenses": 125560
+     "expenses": 252560
     },
     {
      "label": "Sem. 4",
-     "revenue": 811000,
-     "expenses": 174400
+     "revenue": 841000,
+     "expenses": 224150
     },
     {
      "label": "Sem. 5",
-     "revenue": 0,
+     "revenue": 45000,
      "expenses": 0
     }
    ],
@@ -95,9 +97,9 @@
      "period": "2026-06",
      "label": "Juin",
      "revenue": 0,
-     "expenses": 0,
+     "expenses": 200000,
      "commission": 0,
-     "result": 0
+     "result": -200000
     },
     {
      "period": "2026-07",
@@ -127,39 +129,39 @@
      "period": "2026-10",
      "label": "Oct.",
      "revenue": 4570000,
-     "expenses": 746650,
+     "expenses": 621650,
      "commission": 1142500,
-     "result": 2680850
+     "result": 2805850
     },
     {
      "period": "2026-11",
      "label": "Nov.",
-     "revenue": 3867000,
-     "expenses": 628895,
-     "commission": 966750,
-     "result": 2271355
+     "revenue": 3942000,
+     "expenses": 961645,
+     "commission": 985500,
+     "result": 1994855
     }
    ],
    "expenses_by_group": [
     {
      "group": "fuel",
      "label": "Carburant",
-     "total": 414895
+     "total": 437645
     },
     {
      "group": "maintenance",
      "label": "Entretien",
-     "total": 84000
+     "total": 247000
     },
     {
      "group": "repair",
      "label": "Réparations",
-     "total": 85000
+     "total": 230000
     },
     {
      "group": "daily",
      "label": "Charges quotidiennes",
-     "total": 30000
+     "total": 32000
     },
     {
      "group": "general",
@@ -213,27 +215,13 @@
     "label": "Toyota Corolla",
     "status": "active",
     "status_label": "En activité",
-    "revenue": 1186000,
-    "remitted": 1181000,
+    "revenue": 1171000,
+    "remitted": 1166000,
     "outstanding": 5000,
-    "commission": 296500,
-    "owner_share": 889500,
-    "expenses": 159810,
-    "owner_result": 729690
-   },
-   {
-    "id": 2,
-    "plate_number": "TX-718-BC",
-    "label": "Hyundai Elantra",
-    "status": "active",
-    "status_label": "En activité",
-    "revenue": 1049000,
-    "remitted": 1049000,
-    "outstanding": 0,
-    "commission": 262250,
-    "owner_share": 786750,
-    "expenses": 167455,
-    "owner_result": 619295
+    "commission": 292750,
+    "owner_share": 878250,
+    "expenses": 229810,
+    "owner_result": 648440
    },
    {
     "id": 3,
@@ -241,13 +229,27 @@
     "label": "Kia Rio",
     "status": "active",
     "status_label": "En activité",
-    "revenue": 943000,
-    "remitted": 943000,
+    "revenue": 956000,
+    "remitted": 956000,
     "outstanding": 0,
-    "commission": 235750,
-    "owner_share": 707250,
-    "expenses": 115030,
-    "owner_result": 592220
+    "commission": 239000,
+    "owner_share": 717000,
+    "expenses": 176030,
+    "owner_result": 540970
+   },
+   {
+    "id": 2,
+    "plate_number": "TX-718-BC",
+    "label": "Hyundai Elantra",
+    "status": "active",
+    "status_label": "En activité",
+    "revenue": 1086000,
+    "remitted": 1086000,
+    "outstanding": 0,
+    "commission": 271500,
+    "owner_share": 814500,
+    "expenses": 287455,
+    "owner_result": 527045
    },
    {
     "id": 4,
@@ -255,51 +257,51 @@
     "label": "Peugeot 301",
     "status": "broken",
     "status_label": "En panne",
-    "revenue": 689000,
-    "remitted": 674000,
+    "revenue": 729000,
+    "remitted": 714000,
     "outstanding": 15000,
-    "commission": 172250,
-    "owner_share": 516750,
-    "expenses": 171600,
-    "owner_result": 345150
+    "commission": 182250,
+    "owner_share": 546750,
+    "expenses": 253350,
+    "owner_result": 293400
    }
   ],
   "top_drivers": [
    {
     "id": 1,
     "name": "Jean Mabiala",
-    "revenue": 1186000,
-    "remitted": 1181000,
+    "revenue": 1171000,
+    "remitted": 1166000,
     "outstanding": 5000,
-    "commission": 296500,
+    "commission": 292750,
     "days": 24
    },
    {
     "id": 2,
     "name": "Patrick Nkounkou",
-    "revenue": 1049000,
-    "remitted": 1049000,
+    "revenue": 1086000,
+    "remitted": 1086000,
     "outstanding": 0,
-    "commission": 262250,
-    "days": 24
+    "commission": 271500,
+    "days": 25
    },
    {
     "id": 3,
     "name": "Arsène Moukala",
-    "revenue": 943000,
-    "remitted": 943000,
+    "revenue": 956000,
+    "remitted": 956000,
     "outstanding": 0,
-    "commission": 235750,
+    "commission": 239000,
     "days": 24
    },
    {
     "id": 4,
     "name": "Christian Ngoma",
-    "revenue": 689000,
-    "remitted": 674000,
+    "revenue": 729000,
+    "remitted": 714000,
     "outstanding": 15000,
-    "commission": 172250,
-    "days": 19
+    "commission": 182250,
+    "days": 20
    }
   ],
   "alerts": [
@@ -313,21 +315,48 @@
     "driver_id": null
    },
    {
-    "type": "maintenance_due",
+    "type": "insurance_expiry",
     "severity": "critical",
-    "title": "Vidange · TX-884-FG",
-    "detail": "échéance 14/11/2026 · dans 1 300 km",
+    "title": "Assurance · TX-718-BC · J-5",
+    "detail": "Assureur (démo) · fin le 05/12/2026",
+    "amount": null,
+    "vehicle_id": 2,
+    "driver_id": null
+   },
+   {
+    "type": "insurance_expired",
+    "severity": "critical",
+    "title": "Assurance expirée · TX-884-FG",
+    "detail": "Assureur (démo) · depuis le 27/11/2026",
     "amount": null,
     "vehicle_id": 4,
     "driver_id": null
    },
    {
+    "type": "debt_installment_overdue",
+    "severity": "critical",
+    "title": "Échéance impayée · Garage Central (démo)",
+    "detail": "Le 20/11/2026 · Réparation boîte de vitesses à crédit",
+    "amount": 100000,
+    "vehicle_id": null,
+    "driver_id": null
+   },
+   {
     "type": "missing_revenue",
     "severity": "warning",
-    "title": "Recette non déclarée · TX-718-BC",
-    "detail": "Aucune recette pour hier (Patrick Nkounkou)",
+    "title": "Recette non déclarée · TX-402-AA",
+    "detail": "Aucune recette pour hier (Jean Mabiala)",
     "amount": null,
-    "vehicle_id": 2,
+    "vehicle_id": 1,
+    "driver_id": null
+   },
+   {
+    "type": "missing_revenue",
+    "severity": "warning",
+    "title": "Recette non déclarée · TX-195-DE",
+    "detail": "Aucune recette pour hier (Arsène Moukala)",
+    "amount": null,
+    "vehicle_id": 3,
     "driver_id": null
    },
    {
@@ -349,39 +378,21 @@
     "driver_id": null
    },
    {
-    "type": "maintenance_due",
+    "type": "insurance_expiry",
     "severity": "warning",
-    "title": "Vidange · TX-195-DE",
-    "detail": "échéance 09/12/2026 · dans 1 700 km",
+    "title": "Assurance · TX-402-AA · J-12",
+    "detail": "Assureur (démo) · fin le 12/12/2026",
     "amount": null,
-    "vehicle_id": 3,
+    "vehicle_id": 1,
     "driver_id": null
    },
    {
-    "type": "license_expiry",
+    "type": "oil_change_due",
     "severity": "warning",
-    "title": "Permis · Christian Ngoma",
-    "detail": "Expire le 19/12/2026",
+    "title": "Vidange · TX-402-AA · J-4",
+    "detail": "Prévue le 04/12/2026",
     "amount": null,
-    "vehicle_id": null,
-    "driver_id": 4
-   },
-   {
-    "type": "revenues_to_validate",
-    "severity": "info",
-    "title": "Recettes à valider (1)",
-    "detail": "Déclarées par les chauffeurs",
-    "amount": null,
-    "vehicle_id": null,
-    "driver_id": null
-   },
-   {
-    "type": "expenses_to_approve",
-    "severity": "info",
-    "title": "Dépenses à approuver (31)",
-    "detail": "Saisies par les gestionnaires",
-    "amount": null,
-    "vehicle_id": null,
+    "vehicle_id": 1,
     "driver_id": null
    }
   ]

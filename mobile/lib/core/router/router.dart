@@ -27,6 +27,10 @@ import '../../features/staff/operations/transaction_form_screen.dart';
 import '../../features/staff/reports/repairs_screen.dart';
 import '../../features/staff/reports/reports_screen.dart';
 import '../../features/staff/reports/settings_screen.dart';
+import '../../features/staff/creditors/debt_detail_screen.dart';
+import '../../features/staff/creditors/debt_form_screen.dart';
+import '../../features/staff/schedules/insurance_form_screen.dart';
+import '../../features/staff/schedules/notifications_screen.dart';
 import '../../features/staff/shell/staff_shell.dart';
 
 /// Redirection pure (testable) selon l'état de session et le rôle.
@@ -112,10 +116,23 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/staff/maintenance/new',
-        builder: (_, s) => MaintenanceFormScreen(vehicleId: int.tryParse(s.uri.queryParameters['vehicle'] ?? '')),
+        builder: (_, s) => MaintenanceFormScreen(
+          vehicleId: int.tryParse(s.uri.queryParameters['vehicle'] ?? ''),
+          type: s.uri.queryParameters['type'],
+        ),
       ),
       GoRoute(path: '/staff/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/staff/repairs', builder: (_, _) => const RepairsScreen()),
+      GoRoute(path: '/staff/notifications', builder: (_, _) => const NotificationsScreen()),
+      GoRoute(
+        path: '/staff/vehicles/:id/insurance',
+        builder: (_, s) => InsuranceFormScreen(vehicleId: _id(s)!),
+      ),
+      GoRoute(path: '/staff/business-debts/new', builder: (_, _) => const DebtFormScreen()),
+      GoRoute(
+        path: '/staff/business-debts/:id',
+        builder: (_, s) => DebtDetailScreen(debtId: _id(s)!),
+      ),
 
       // Chauffeurs : 4 onglets.
       StatefulShellRoute.indexedStack(

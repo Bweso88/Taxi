@@ -9,6 +9,8 @@ import '../../../core/widgets/ui.dart';
 import '../../auth/application/session_controller.dart';
 import '../../shared/models.dart';
 import '../../shared/staff_repository.dart';
+import '../creditors/creditors_tab.dart';
+import '../schedules/notifications_screen.dart';
 import '../shell/staff_providers.dart';
 import 'payroll_sheet.dart';
 import 'revenues_screen.dart';
@@ -21,24 +23,26 @@ class FinancesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(sessionProvider).value;
     return DefaultTabController(
-      length: 4,
+      length: 5,
       child: Builder(
         builder: (context) {
           final tabs = DefaultTabController.of(context);
           return Scaffold(
             appBar: TmHeader(
               subtitle: '${user?.role.label ?? ''} · Finances',
+              trailing: const NotificationBell(),
               action: !(user?.canOperate ?? false)
                   ? null
                   : AnimatedBuilder(
                       animation: tabs,
                       builder: (_, _) => HeaderButton(
-                        label: const ['Recette', 'Dépense', 'Avance', 'Recette'][tabs.index],
+                        label: const ['Recette', 'Dépense', 'Avance', 'Recette', 'Recette'][tabs.index],
                         onPressed: () => context.push(
                           const [
                             '/staff/revenues/new',
                             '/staff/expenses/new',
                             '/staff/transactions/new?type=advance',
+                            '/staff/revenues/new',
                             '/staff/revenues/new',
                           ][tabs.index],
                         ),
@@ -55,12 +59,17 @@ class FinancesScreen extends ConsumerWidget {
                     tabs: [
                       Tab(text: 'Recettes'),
                       Tab(text: 'Dépenses'),
-                      Tab(text: 'Dettes'),
+                      Tab(text: 'Dettes chauffeurs'),
                       Tab(text: 'Commissions'),
+                      Tab(text: 'Créanciers'),
                     ],
                   ),
                 ),
-                Expanded(child: TabBarView(children: [RevenuesTab(), _ExpensesTab(), _DebtsTab(), _CommissionsTab()])),
+                Expanded(
+                  child: TabBarView(
+                    children: [RevenuesTab(), _ExpensesTab(), _DebtsTab(), _CommissionsTab(), CreditorsTab()],
+                  ),
+                ),
               ],
             ),
           );

@@ -1,0 +1,66 @@
+{
+ "data": {
+  "id": 2,
+  "creditor": "Garage Central (démo)",
+  "creditor_phone": null,
+  "purpose": "Réparation boîte de vitesses à crédit",
+  "vehicle": {
+   "id": 2,
+   "plate_number": "TX-718-BC"
+  },
+  "principal": 300000,
+  "total_to_repay": 300000,
+  "interest": 0,
+  "paid": 0,
+  "remaining": 300000,
+  "started_on": "2026-10-21",
+  "installments_count": 3,
+  "installments_paid": 0,
+  "overdue_amount": 100000,
+  "next_installment": {
+   "id": 13,
+   "number": 1,
+   "due_on": "2026-11-20",
+   "amount": 100000,
+   "paid": 0,
+   "remaining": 100000,
+   "days_left": -10,
+   "status": "overdue"
+  },
+  "status": "late",
+  "notes": null,
+  "installments": [
+   {
+    "id": 13,
+    "number": 1,
+    "due_on": "2026-11-20",
+    "amount": 100000,
+    "paid": 0,
+    "remaining": 100000,
+    "days_left": -10,
+    "status": "overdue"
+   },
+   {
+    "id": 14,
+    "number": 2,
+    "due_on": "2026-12-20",
+    "amount": 100000,
+    "paid": 0,
+    "remaining": 100000,
+    "days_left": 20,
+    "status": "upcoming"
+   },
+   {
+    "id": 15,
+    "number": 3,
+    "due_on": "2027-01-20",
+    "amount": 100000,
+    "paid": 0,
+    "remaining": 100000,
+    "days_left": 51,
+    "status": "upcoming"
+   }
+  ],
+  "payments": []
+ }
+}

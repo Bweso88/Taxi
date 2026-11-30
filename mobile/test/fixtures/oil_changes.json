@@ -1,0 +1,72 @@
+{
+ "data": [
+  {
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA",
+    "label": "Toyota Corolla",
+    "mileage": 151512,
+    "driver": "Jean Mabiala"
+   },
+   "schedule": {
+    "day": 4,
+    "due_on": "2026-12-04",
+    "days_left": 4,
+    "status": "due_soon",
+    "last_on": "2026-11-10",
+    "last_mileage": 149012
+   }
+  },
+  {
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC",
+    "label": "Hyundai Elantra",
+    "mileage": 108170,
+    "driver": "Patrick Nkounkou"
+   },
+   "schedule": {
+    "day": 10,
+    "due_on": "2026-12-10",
+    "days_left": 10,
+    "status": "ok",
+    "last_on": "2026-11-05",
+    "last_mileage": 105270
+   }
+  },
+  {
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE",
+    "label": "Kia Rio",
+    "mileage": 131015,
+    "driver": "Arsène Moukala"
+   },
+   "schedule": {
+    "day": 16,
+    "due_on": "2026-12-16",
+    "days_left": 16,
+    "status": "ok",
+    "last_on": "2026-10-31",
+    "last_mileage": 127715
+   }
+  },
+  {
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG",
+    "label": "Peugeot 301",
+    "mileage": 185491,
+    "driver": "Christian Ngoma"
+   },
+   "schedule": {
+    "day": 22,
+    "due_on": "2026-12-22",
+    "days_left": 22,
+    "status": "ok",
+    "last_on": "2026-10-26",
+    "last_mileage": 181791
+   }
+  }
+ ]
+}

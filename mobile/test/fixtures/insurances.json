@@ -1,0 +1,84 @@
+{
+ "data": [
+  {
+   "vehicle": {
+    "id": 4,
+    "plate_number": "TX-884-FG",
+    "label": "Peugeot 301",
+    "mileage": 185491,
+    "driver": "Christian Ngoma"
+   },
+   "insurance": {
+    "id": 4,
+    "insurer": "Assureur (démo)",
+    "policy_number": "DEMO-POL-103",
+    "starts_on": "2025-11-28",
+    "ends_on": "2026-11-27",
+    "amount": 210000,
+    "notes": null,
+    "days_left": -3,
+    "status": "expired"
+   }
+  },
+  {
+   "vehicle": {
+    "id": 2,
+    "plate_number": "TX-718-BC",
+    "label": "Hyundai Elantra",
+    "mileage": 108170,
+    "driver": "Patrick Nkounkou"
+   },
+   "insurance": {
+    "id": 2,
+    "insurer": "Assureur (démo)",
+    "policy_number": "DEMO-POL-101",
+    "starts_on": "2025-12-06",
+    "ends_on": "2026-12-05",
+    "amount": 190000,
+    "notes": null,
+    "days_left": 5,
+    "status": "expiring"
+   }
+  },
+  {
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA",
+    "label": "Toyota Corolla",
+    "mileage": 151512,
+    "driver": "Jean Mabiala"
+   },
+   "insurance": {
+    "id": 1,
+    "insurer": "Assureur (démo)",
+    "policy_number": "DEMO-POL-100",
+    "starts_on": "2025-12-13",
+    "ends_on": "2026-12-12",
+    "amount": 180000,
+    "notes": null,
+    "days_left": 12,
+    "status": "expiring"
+   }
+  },
+  {
+   "vehicle": {
+    "id": 3,
+    "plate_number": "TX-195-DE",
+    "label": "Kia Rio",
+    "mileage": 131015,
+    "driver": "Arsène Moukala"
+   },
+   "insurance": {
+    "id": 3,
+    "insurer": "Assureur (démo)",
+    "policy_number": "DEMO-POL-102",
+    "starts_on": "2026-06-19",
+    "ends_on": "2027-06-18",
+    "amount": 200000,
+    "notes": null,
+    "days_left": 200,
+    "status": "valid"
+   }
+  }
+ ]
+}

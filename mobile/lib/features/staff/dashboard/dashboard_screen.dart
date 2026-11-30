@@ -10,6 +10,8 @@ import '../../../core/widgets/ui.dart';
 import '../../auth/application/session_controller.dart';
 import '../../shared/models.dart';
 import '../operations/new_operation_sheet.dart';
+import '../schedules/notifications_screen.dart';
+import '../schedules/schedule_providers.dart';
 import '../shell/staff_providers.dart';
 
 /// Tableau de bord : résultat net, indicateurs, recettes 7 jours, alertes, top taxis.
@@ -24,6 +26,7 @@ class DashboardScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TmHeader(
         subtitle: '${user?.role.label ?? ''} · Tableau de bord',
+        trailing: const NotificationBell(),
         action: (user?.canOperate ?? false)
             ? HeaderButton(
                 label: 'Opération',
@@ -35,7 +38,10 @@ class DashboardScreen extends ConsumerWidget {
         value: dashboard,
         onRetry: () => ref.invalidate(dashboardProvider),
         builder: (data) => RefreshIndicator(
-          onRefresh: () => ref.refresh(dashboardProvider.future),
+          onRefresh: () {
+            ref.invalidate(unreadNotificationsProvider);
+            return ref.refresh(dashboardProvider.future);
+          },
           child: _DashboardBody(data: data),
         ),
       ),
@@ -103,6 +109,19 @@ class _DashboardBody extends ConsumerWidget {
               value: '${k['vehicles_down']} taxi${asInt(k['vehicles_down']) > 1 ? 's' : ''}',
               icon: Icons.build,
               color: TmColors.warning,
+            ),
+            KpiCard(
+              label: 'Dettes entreprise',
+              value: fcfa(asInt(k['business_debts_total'])),
+              icon: Icons.account_balance_outlined,
+              color: asInt(k['business_debts_total']) > 0 ? TmColors.onErrorContainer : TmColors.text,
+              onTap: () => context.go('/staff/finances'),
+            ),
+            KpiCard(
+              label: 'Échéances du mois',
+              value: fcfa(asInt(k['business_debts_due_month'])),
+              icon: Icons.event_outlined,
+              color: asInt(k['business_debts_due_month']) > 0 ? TmColors.warning : TmColors.text,
             ),
             KpiCard(
               label: 'Commissions du mois',
@@ -224,7 +243,11 @@ class _DashboardBody extends ConsumerWidget {
         context.push('/staff/revenues?status=outstanding');
       case 'revenues_to_validate':
         context.push('/staff/revenues?status=declared');
-      case 'advance_requests' || 'commissions_to_validate' || 'expenses_to_approve':
+      case 'advance_requests' ||
+          'commissions_to_validate' ||
+          'expenses_to_approve' ||
+          'debt_installment_due' ||
+          'debt_installment_overdue':
         context.go('/staff/finances');
       default:
         if (a.vehicleId != null) context.push('/staff/vehicles/${a.vehicleId}');

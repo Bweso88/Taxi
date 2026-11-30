@@ -4,7 +4,8 @@ Application de gestion et de rentabilité d'une flotte de taxis — République 
 
 > **État : MVP livré.** Tableau de bord, taxis et chauffeurs, recettes quotidiennes, dépenses, avances
 > et dettes, rémunérations mensuelles et clôture, maintenance, analyse des réparations et alertes,
-> 13 rapports PDF / Excel. Quatre profils : propriétaire, gestionnaire, lecteur (consultation seule), chauffeur.
+> assurances et vidanges mensuelles avec rappels, dettes de l'entreprise (créanciers, échéanciers),
+> 14 rapports PDF / Excel. Quatre profils : propriétaire, gestionnaire, lecteur (consultation seule), chauffeur.
 
 **Espace propriétaire / gestionnaire** — tableau de bord, flotte, finances, rémunération d'un chauffeur, rapports
 
@@ -74,8 +75,8 @@ En production, compiler avec l'URL HTTPS de l'API : `--dart-define=API_BASE_URL=
 ### Tests et qualité
 
 ```bash
-cd backend && vendor/bin/pest && vendor/bin/pint --test   # 129 tests (calculs financiers, droits, API)
-cd mobile && flutter analyze && flutter test               # 30 tests (calculs, écrans, formulaires)
+cd backend && vendor/bin/pest && vendor/bin/pint --test   # 146 tests (calculs financiers, droits, API)
+cd mobile && flutter analyze && flutter test               # 34 tests (calculs, écrans, formulaires)
 ```
 
 ## Mise en production
@@ -87,6 +88,8 @@ cd mobile && flutter analyze && flutter test               # 30 tests (calculs, 
 3. Variables d'environnement : `APP_KEY`, `APP_LOCALE=fr`, `APP_TIMEZONE=Africa/Brazzaville`,
    `TAXI_ADMIN_EMAIL`, `TAXI_ADMIN_PASSWORD` (mot de passe fort, à retirer après le premier déploiement).
 4. Commande de déploiement : `php artisan migrate --force --seed` (jamais le `DemoSeeder` en production).
+5. Facultatif : activer le **planificateur** (scheduler) pour créer les rappels chaque matin à 7 h.
+   Sans lui, les rappels sont créés à l'ouverture de l'app.
 
 Les fichiers vont sur le disque par défaut (`FILESYSTEM_DISK`) : sur Laravel Cloud, le bucket attaché
 (disque `private`). Sans bucket, ils seraient perdus à chaque déploiement. Les fichiers restent privés et sont servis par l'API (droits vérifiés ou
