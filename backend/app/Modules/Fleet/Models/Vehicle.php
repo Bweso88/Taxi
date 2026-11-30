@@ -31,7 +31,7 @@ class Vehicle extends Model
 
     protected $fillable = [
         'plate_number', 'brand', 'model', 'color', 'year', 'vin', 'acquired_on', 'purchase_price',
-        'fuel_type', 'mileage', 'status', 'photo_path', 'notes',
+        'fuel_type', 'mileage', 'oil_change_day', 'oil_schedule_since', 'status', 'photo_path', 'notes',
     ];
 
     protected function casts(): array
@@ -42,6 +42,8 @@ class Vehicle extends Model
             'fuel_type' => FuelType::class,
             'year' => 'integer',
             'mileage' => 'integer',
+            'oil_change_day' => 'integer',
+            'oil_schedule_since' => DateOnly::class,
             'purchase_price' => 'integer',
         ];
     }

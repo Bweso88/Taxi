@@ -27,6 +27,7 @@ class VehicleResource extends JsonResource
             'fuel_type' => $this->fuel_type->value,
             'fuel_type_label' => $this->fuel_type->label(),
             'mileage' => $this->mileage,
+            'oil_change_day' => $this->oil_change_day,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
             // Lien signé valable 1 h : la photo reste privée quel que soit le disque.

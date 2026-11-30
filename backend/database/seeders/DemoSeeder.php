@@ -15,6 +15,7 @@ use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Identity\Enums\Role;
 use App\Modules\Identity\Models\User;
+use App\Modules\Maintenance\Actions\RecordInsurance;
 use App\Modules\Maintenance\Actions\RecordMaintenance;
 use App\Modules\Payroll\Actions\CloseMonth;
 use App\Modules\Payroll\Actions\RecordPayment;
@@ -117,8 +118,15 @@ class DemoSeeder extends Seeder
             app(RecordExpense::class)(['date' => $period->start->addDays(2)->toDateString(), 'expense_category_id' => $categories['Communication'],
                 'label' => 'Forfaits téléphoniques', 'amount' => 15_000], $owner);
         }
-        app(RecordExpense::class)(['date' => $previous->start->addDays(4)->toDateString(), 'vehicle_id' => $drivers[0][0]->id,
-            'expense_category_id' => $categories['Assurance'], 'label' => 'Assurance annuelle (démo)', 'amount' => 180_000, 'supplier' => 'Assureur (démo)'], $owner);
+        // Assurances : une échéance à J-12, une à J-5, une valide, une expirée.
+        foreach ([12, 5, 200, -3] as $i => $daysLeft) {
+            $end = $today->addDays($daysLeft);
+            app(RecordInsurance::class)($drivers[$i][0], [
+                'insurer' => 'Assureur (démo)', 'policy_number' => 'DEMO-POL-'.(100 + $i),
+                'starts_on' => $end->subYear()->addDay()->toDateString(), 'ends_on' => $end->toDateString(),
+                'amount' => 180_000 + $i * 10_000,
+            ], $owner);
+        }
 
         // Maintenance : vidanges avec échéances, panne en cours sur le 4e taxi.
         foreach ($drivers as $i => [$vehicle]) {
@@ -149,6 +157,14 @@ class DemoSeeder extends Seeder
             ], $owner);
         }
         app(ChangeVehicleStatus::class)($drivers[3][0], VehicleStatus::Broken, $owner, 'Embrayage en réparation', $today->subDays(6)->toDateString());
+
+        // Vidange mensuelle à jour fixe : l'un des taxis est à faire dans 4 jours.
+        foreach ($drivers as $i => [$vehicle]) {
+            $vehicle->update([
+                'oil_change_day' => min(28, max(1, $today->addDays(4 + $i * 6)->day)),
+                'oil_schedule_since' => $today->subDays(2)->toDateString(),
+            ]);
+        }
 
         // Avances, prêt et remboursements.
         $tx = app(RecordTransaction::class);

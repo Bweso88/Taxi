@@ -11,6 +11,7 @@ use App\Modules\Fleet\Enums\DriverStatus;
 use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
+use App\Modules\Maintenance\Enums\MaintenanceType;
 use App\Modules\Maintenance\Models\MaintenanceRecord;
 use App\Modules\Payroll\Models\DriverPayroll;
 use App\Modules\Revenue\Enums\RevenueStatus;
@@ -40,6 +41,8 @@ class AlertService
             ->merge($this->pendingExpenses())
             ->merge($this->payrollsToValidate())
             ->merge($this->immobilizedVehicles())
+            ->merge($this->insurances())
+            ->merge($this->oilChanges())
             ->merge($this->maintenanceDue())
             ->merge($this->licenseExpiry())
             ->sortBy(fn ($a) => ['critical' => 0, 'warning' => 1, 'info' => 2][$a['severity']])
@@ -117,6 +120,47 @@ class AlertService
                 "{$v->brand} {$v->model}", vehicleId: $v->id));
     }
 
+    /** Assurances expirées, expirant sous 14 jours, ou absentes. */
+    public function insurances(): Collection
+    {
+        return Vehicle::where('status', '!=', VehicleStatus::Sold)->orderBy('plate_number')->get()
+            ->map(function (Vehicle $v) {
+                $insurance = ReminderService::currentInsurance($v);
+                if (! $insurance) {
+                    return $this->alert('insurance_missing', 'warning', "Assurance non renseignée · {$v->plate_number}", 'Enregistrez l\'assurance du véhicule', vehicleId: $v->id);
+                }
+                $days = $insurance->daysLeft();
+                if ($days < 0) {
+                    return $this->alert('insurance_expired', 'critical', "Assurance expirée · {$v->plate_number}", "{$insurance->insurer} · depuis le ".$insurance->ends_on->format('d/m/Y'), vehicleId: $v->id);
+                }
+                if ($days <= ReminderService::INSURANCE_THRESHOLDS[0]) {
+                    return $this->alert('insurance_expiry', $days <= 7 ? 'critical' : 'warning', "Assurance · {$v->plate_number} · J-{$days}", "{$insurance->insurer} · fin le ".$insurance->ends_on->format('d/m/Y'), vehicleId: $v->id);
+                }
+
+                return null;
+            })
+            ->filter()->values();
+    }
+
+    /** Vidanges mensuelles à faire sous 7 jours ou en retard. */
+    public function oilChanges(): Collection
+    {
+        $schedule = app(OilChangeSchedule::class);
+
+        return Vehicle::where('status', '!=', VehicleStatus::Sold)->whereNotNull('oil_change_day')->orderBy('plate_number')->get()
+            ->map(function (Vehicle $v) use ($schedule) {
+                $s = $schedule->for($v);
+                $date = \Carbon\Carbon::parse($s['due_on'])->format('d/m/Y');
+
+                return match ($s['status']) {
+                    'overdue' => $this->alert('oil_change_overdue', 'critical', "Vidange en retard · {$v->plate_number}", "Prévue le {$date}", vehicleId: $v->id),
+                    'due_soon' => $this->alert('oil_change_due', 'warning', "Vidange · {$v->plate_number} · J-{$s['days_left']}", "Prévue le {$date}", vehicleId: $v->id),
+                    default => null,
+                };
+            })
+            ->filter()->values();
+    }
+
     /** Dernière intervention de chaque type et véhicule dont l'échéance approche ou est dépassée. */
     public function maintenanceDue(): Collection
     {
@@ -128,6 +172,8 @@ class AlertService
             ->get()
             ->unique(fn ($r) => $r->vehicle_id.'-'.$r->type->value)
             ->filter(fn ($r) => $r->vehicle && $r->vehicle->status !== VehicleStatus::Sold)
+            // Les vidanges des taxis suivis par calendrier mensuel sont signalées par oilChanges().
+            ->reject(fn ($r) => $r->type === MaintenanceType::OilChange && $r->vehicle->oil_change_day)
             ->map(function (MaintenanceRecord $r) use ($limitDate) {
                 $byDate = $r->next_due_on && $r->next_due_on->lte($limitDate);
                 $kmLeft = $r->next_due_mileage !== null ? $r->next_due_mileage - $r->vehicle->mileage : null;
