@@ -2,6 +2,7 @@
 
 namespace App\Modules\Maintenance\Services;
 
+use App\Modules\Core\Jobs\SendPushNotification;
 use App\Modules\Core\Models\AppNotification;
 use App\Modules\Financing\Models\BusinessDebt;
 use App\Modules\Financing\Services\DebtSchedule;
@@ -66,7 +67,20 @@ class ReminderService
             'vehicle_id' => $debt->vehicle_id, 'due_on' => CarbonImmutable::createFromFormat('d/m/Y', $date)->toDateString(),
         ]);
 
-        return $n->wasRecentlyCreated ? 1 : 0;
+        return $this->created($n);
+    }
+
+    /** Nouveau rappel : envoyé aussi en push sur les téléphones (après la réponse HTTP si possible). */
+    private function created(AppNotification $notification): int
+    {
+        if (! $notification->wasRecentlyCreated) {
+            return 0;
+        }
+        app()->runningInConsole()
+            ? SendPushNotification::dispatchSync($notification->id)
+            : SendPushNotification::dispatchAfterResponse($notification->id);
+
+        return 1;
     }
 
     /** Assurance la plus récente du véhicule (fin la plus tardive). */
@@ -115,6 +129,6 @@ class ReminderService
             'vehicle_id' => $vehicle->id, 'due_on' => $dueOn,
         ]);
 
-        return $notification->wasRecentlyCreated ? 1 : 0;
+        return $this->created($notification);
     }
 }

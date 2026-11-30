@@ -175,8 +175,10 @@ l'intervention : il n'est jamais compté deux fois.
 - **Notifications** : une notification n'est jamais créée deux fois (clé unique). Elles sont créées
   chaque matin à 7 h (`taxi:reminders`, planificateur Laravel) et aussi recalculées à chaque ouverture
   de l'app : elles arrivent même si le planificateur n'est pas activé sur le serveur. L'état « lu »
-  est propre à chaque utilisateur. Ce sont des notifications **dans l'application** (cloche + alertes) ;
-  les notifications push sur le téléphone demandent un projet Firebase (non inclus).
+  est propre à chaque utilisateur. Chaque nouveau rappel est aussi envoyé en **notification push**
+  (Firebase Cloud Messaging, API HTTP v1, compte de service) aux téléphones du personnel enregistrés
+  (`device_tokens`) ; les jetons refusés par Firebase sont supprimés. Sans configuration Firebase, le
+  push est désactivé et les rappels restent visibles dans l'application.
 
 ### 4.8 Dettes de l'entreprise (créanciers)
 

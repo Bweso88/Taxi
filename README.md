@@ -75,8 +75,8 @@ En production, compiler avec l'URL HTTPS de l'API : `--dart-define=API_BASE_URL=
 ### Tests et qualité
 
 ```bash
-cd backend && vendor/bin/pest && vendor/bin/pint --test   # 146 tests (calculs financiers, droits, API)
-cd mobile && flutter analyze && flutter test               # 34 tests (calculs, écrans, formulaires)
+cd backend && vendor/bin/pest && vendor/bin/pint --test   # 150 tests (calculs financiers, droits, API)
+cd mobile && flutter analyze && flutter test               # 35 tests (calculs, écrans, formulaires)
 ```
 
 ## Mise en production
@@ -109,6 +109,23 @@ Le fichier [`codemagic.yaml`](codemagic.yaml) définit trois workflows, tous lan
 (adresse HTTPS de l'API, ex. `https://…/api/v1`) et une clé de signature Android nommée
 `taxi_manager_keystore`. Gardez une copie de ce keystore : il est indispensable pour publier les
 mises à jour. iOS demande un compte Apple Developer ; le workflow correspondant sera ajouté le moment venu.
+
+### Notifications push (Firebase)
+
+Les rappels (assurances, vidanges, échéances des dettes) sont aussi envoyés sur les téléphones du
+propriétaire, des gestionnaires et des lecteurs, même app fermée. Sans Firebase, ils restent visibles
+dans l'app (cloche).
+
+1. Sur [console.firebase.google.com](https://console.firebase.google.com) : créer un projet, puis
+   **ajouter une application Android** avec le nom de package `cg.taximanager.taxi_manager`.
+2. **Codemagic**, groupe `taxi_manager` : `FIREBASE_API_KEY`, `FIREBASE_APP_ID`,
+   `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_PROJECT_ID` (Paramètres du projet → Général → Vos
+   applications ; ou dans le fichier `google-services.json` : `current_key`, `mobilesdk_app_id`,
+   `project_number`, `project_id`). Puis recompiler l'APK.
+3. **Laravel Cloud** (secret) : Paramètres du projet → Comptes de service → **Générer une clé privée**,
+   puis, à partir du fichier JSON : `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` et
+   `FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----\n"` (valeur
+   `private_key` copiée telle quelle, entre guillemets). Redéployer.
 
 ## Les trois distinctions respectées
 
