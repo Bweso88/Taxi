@@ -33,7 +33,8 @@ use Illuminate\Support\Facades\Auth;
  *   php artisan migrate:fresh --seed && php artisan db:seed --class=DemoSeeder
  *
  * Comptes (mot de passe « Demo1234! ») : demo.proprietaire@taxi-manager.test,
- * demo.gestionnaire@taxi-manager.test, et les chauffeurs par téléphone (+242 06 600 00 01 à 04).
+ * demo.gestionnaire@taxi-manager.test, demo.lecteur1@ et demo.lecteur2@taxi-manager.test (lecture seule),
+ * et les chauffeurs par téléphone (+242 06 600 00 01 à 04).
  */
 class DemoSeeder extends Seeder
 {
@@ -52,6 +53,11 @@ class DemoSeeder extends Seeder
         $manager = User::firstOrCreate(['email' => 'demo.gestionnaire@taxi-manager.test'], [
             'name' => 'Gestionnaire (démo)', 'password' => self::PASSWORD, 'role' => Role::Manager,
         ]);
+        foreach ([1, 2] as $n) {
+            User::firstOrCreate(['email' => "demo.lecteur{$n}@taxi-manager.test"], [
+                'name' => "Lecteur {$n} (démo)", 'password' => self::PASSWORD, 'role' => Role::Viewer,
+            ]);
+        }
         Auth::setUser($owner);
 
         $fleet = [
@@ -121,8 +127,25 @@ class DemoSeeder extends Seeder
                 'next_due_mileage' => $km - 2500 - $i * 400 + 5000, 'next_due_on' => $today->addDays(60 - $i * 25)->toDateString(),
             ], $owner);
         }
-        app(RecordMaintenance::class)($drivers[3][0], ['type' => 'repair', 'performed_on' => $today->subDays(5)->toDateString(),
-            'description' => 'Embrayage', 'garage' => 'Garage Central (démo)', 'cost' => 85_000], $owner);
+        app(RecordMaintenance::class)($drivers[3][0], ['type' => 'repair', 'system' => 'mechanical', 'performed_on' => $today->subDays(5)->toDateString(),
+            'description' => 'Remplacement embrayage', 'part_name' => 'Kit embrayage', 'garage' => 'Garage Central (démo)', 'cost' => 85_000], $owner);
+
+        // Pièces : batterie remplacée deux fois sur le même taxi (signal d'alerte), réparations électriques et mécaniques.
+        $parts = [
+            [3, 'battery', 'electrical', 40, 'Batterie ne tient plus la charge', 'Batterie 70Ah', 1, 55_000],
+            [3, 'battery', 'electrical', 9, 'Batterie à plat chaque matin', 'Batterie 70Ah', 1, 57_000],
+            [1, 'repair', 'electrical', 25, 'Alternateur défaillant', 'Alternateur', 1, 120_000],
+            [2, 'part_replacement', 'mechanical', 18, 'Freinage avant', 'Plaquettes de frein', 2, 36_000],
+            [0, 'tires', 'tires', 12, 'Pneus avant usés', 'Pneu 185/65 R15', 2, 70_000],
+            [2, 'repair', 'bodywork', 7, 'Rétroviseur cassé', 'Rétroviseur droit', 1, 25_000],
+        ];
+        foreach ($parts as [$i, $type, $system, $daysAgo, $description, $part, $quantity, $cost]) {
+            app(RecordMaintenance::class)($drivers[$i][0], [
+                'type' => $type, 'system' => $system, 'performed_on' => $today->subDays($daysAgo)->toDateString(),
+                'description' => $description, 'part_name' => $part, 'quantity' => $quantity, 'cost' => $cost,
+                'garage' => 'Garage Central (démo)',
+            ], $owner);
+        }
         app(ChangeVehicleStatus::class)($drivers[3][0], VehicleStatus::Broken, $owner, 'Embrayage en réparation', $today->subDays(6)->toDateString());
 
         // Avances, prêt et remboursements.

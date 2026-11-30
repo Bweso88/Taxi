@@ -3,7 +3,8 @@
 Application de gestion et de rentabilité d'une flotte de taxis — République du Congo, montants en FCFA.
 
 > **État : MVP livré.** Tableau de bord, taxis et chauffeurs, recettes quotidiennes, dépenses, avances
-> et dettes, rémunérations mensuelles et clôture, maintenance et alertes, 12 rapports PDF / Excel.
+> et dettes, rémunérations mensuelles et clôture, maintenance, analyse des réparations et alertes,
+> 13 rapports PDF / Excel. Quatre profils : propriétaire, gestionnaire, lecteur (consultation seule), chauffeur.
 
 **Espace propriétaire / gestionnaire** — tableau de bord, flotte, finances, rémunération d'un chauffeur, rapports
 
@@ -53,6 +54,7 @@ Sans MySQL, pour un essai rapide : `DB_CONNECTION=sqlite` dans `.env`, puis `tou
 |---|---|
 | Propriétaire | `demo.proprietaire@taxi-manager.test` |
 | Gestionnaire | `demo.gestionnaire@taxi-manager.test` |
+| Lecteurs (consultation seule) | `demo.lecteur1@taxi-manager.test`, `demo.lecteur2@taxi-manager.test` |
 | Chauffeurs | `06 600 00 01` à `06 600 00 04` |
 
 Le mois précédent est clôturé et payé ; le mois en cours est ouvert, avec une recette et une demande
@@ -72,8 +74,8 @@ En production, compiler avec l'URL HTTPS de l'API : `--dart-define=API_BASE_URL=
 ### Tests et qualité
 
 ```bash
-cd backend && vendor/bin/pest && vendor/bin/pint --test   # 99 tests (calculs financiers, droits, API)
-cd mobile && flutter analyze && flutter test               # 26 tests (calculs, écrans, formulaires)
+cd backend && vendor/bin/pest && vendor/bin/pint --test   # 129 tests (calculs financiers, droits, API)
+cd mobile && flutter analyze && flutter test               # 30 tests (calculs, écrans, formulaires)
 ```
 
 ## Mise en production

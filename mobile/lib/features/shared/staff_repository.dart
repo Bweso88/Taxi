@@ -139,6 +139,9 @@ class StaffRepository {
   Future<List<MaintenanceRecord>> maintenance(int vehicleId) async =>
       mapList((await _api.get('/maintenance', query: {'vehicle_id': vehicleId}))['data'], MaintenanceRecord.fromJson);
 
+  Future<Json> maintenanceSummary(String period) async =>
+      asJson((await _api.get('/maintenance/summary', query: {'period': period}))['data']);
+
   Future<void> recordMaintenance(int vehicleId, Map<String, dynamic> data) =>
       _api.post('/vehicles/$vehicleId/maintenance', data);
 

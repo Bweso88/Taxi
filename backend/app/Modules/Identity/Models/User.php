@@ -59,4 +59,14 @@ class User extends Authenticatable
     {
         return $this->role->isStaff();
     }
+
+    public function isViewer(): bool
+    {
+        return $this->role === Role::Viewer;
+    }
+
+    public function canOperate(): bool
+    {
+        return $this->role->canOperate();
+    }
 }

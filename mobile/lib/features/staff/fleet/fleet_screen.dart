@@ -42,7 +42,7 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
 
     return Scaffold(
       appBar: TmHeader(
-        subtitle: '${isAdmin ? 'Administrateur' : 'Gestionnaire'} · Flotte',
+        subtitle: '${ref.watch(sessionProvider).value?.role.label ?? ''} · Flotte',
         action: isAdmin
             ? HeaderButton(
                 label: 'Ajouter',

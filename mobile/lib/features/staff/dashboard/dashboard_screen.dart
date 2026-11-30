@@ -24,10 +24,12 @@ class DashboardScreen extends ConsumerWidget {
     return Scaffold(
       appBar: TmHeader(
         subtitle: '${user?.role.label ?? ''} · Tableau de bord',
-        action: HeaderButton(
-          label: 'Opération',
-          onPressed: () => showNewOperationSheet(context, isAdmin: user?.isAdmin ?? false),
-        ),
+        action: (user?.canOperate ?? false)
+            ? HeaderButton(
+                label: 'Opération',
+                onPressed: () => showNewOperationSheet(context, isAdmin: user?.isAdmin ?? false),
+              )
+            : null,
       ),
       body: AsyncBody(
         value: dashboard,

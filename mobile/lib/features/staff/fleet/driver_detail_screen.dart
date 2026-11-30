@@ -51,13 +51,13 @@ class DriverDetailScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(driverSheetProvider(driverId)),
         builder: (s) => RefreshIndicator(
           onRefresh: () => ref.refresh(driverSheetProvider(driverId).future),
-          child: _body(context, s),
+          child: _body(context, s, ref.watch(sessionProvider).value?.canOperate ?? false),
         ),
       ),
     );
   }
 
-  Widget _body(BuildContext context, DriverSheet s) {
+  Widget _body(BuildContext context, DriverSheet s, bool canOperate) {
     final d = s.driver;
     final f = s.financials;
     final debt = asInt(f['debt_remaining']);
@@ -96,23 +96,25 @@ class DriverDetailScreen extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            ActionChip(
-              avatar: const Icon(Icons.request_quote_outlined, size: 18),
-              label: const Text('Avance / prêt'),
-              onPressed: () => context.push('/staff/transactions/new?type=advance&driver=${d.id}'),
-            ),
-            ActionChip(
-              avatar: const Icon(Icons.savings_outlined, size: 18),
-              label: const Text('Remboursement'),
-              onPressed: () => context.push('/staff/transactions/new?type=repayment&driver=${d.id}'),
-            ),
-          ],
-        ),
+        if (canOperate) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              ActionChip(
+                avatar: const Icon(Icons.request_quote_outlined, size: 18),
+                label: const Text('Avance / prêt'),
+                onPressed: () => context.push('/staff/transactions/new?type=advance&driver=${d.id}'),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.savings_outlined, size: 18),
+                label: const Text('Remboursement'),
+                onPressed: () => context.push('/staff/transactions/new?type=repayment&driver=${d.id}'),
+              ),
+            ],
+          ),
+        ],
         const SizedBox(height: 16),
         const SectionTitle('Compte financier (cumul)'),
         Panel(

@@ -1,0 +1,23 @@
+{
+ "token": "test-token",
+ "token_type": "Bearer",
+ "user": {
+  "id": 3,
+  "name": "Lecteur 1 (démo)",
+  "email": "demo.lecteur1@taxi-manager.test",
+  "phone": null,
+  "role": "viewer",
+  "role_label": "Lecteur",
+  "can_operate": false,
+  "is_active": true,
+  "last_login_at": "2026-11-30T16:42:06+01:00",
+  "driver_id": null
+ },
+ "driver": null,
+ "settings": {
+  "company_name": "TAXI MANAGER",
+  "manager_phone": null,
+  "default_commission_rate": 25,
+  "currency": "XAF"
+ }
+}

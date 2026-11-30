@@ -24,6 +24,7 @@ import '../../features/staff/operations/expense_form_screen.dart';
 import '../../features/staff/operations/maintenance_form_screen.dart';
 import '../../features/staff/operations/revenue_form_screen.dart';
 import '../../features/staff/operations/transaction_form_screen.dart';
+import '../../features/staff/reports/repairs_screen.dart';
 import '../../features/staff/reports/reports_screen.dart';
 import '../../features/staff/reports/settings_screen.dart';
 import '../../features/staff/shell/staff_shell.dart';
@@ -114,6 +115,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, s) => MaintenanceFormScreen(vehicleId: int.tryParse(s.uri.queryParameters['vehicle'] ?? '')),
       ),
       GoRoute(path: '/staff/settings', builder: (_, _) => const SettingsScreen()),
+      GoRoute(path: '/staff/repairs', builder: (_, _) => const RepairsScreen()),
 
       // Chauffeurs : 4 onglets.
       StatefulShellRoute.indexedStack(

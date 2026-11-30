@@ -20,7 +20,7 @@ class RevenuePolicy
 
     public function create(User $user): bool
     {
-        return $user->isStaff();
+        return $user->canOperate();
     }
 
     /** Déclaration par le chauffeur lui-même. */
@@ -37,12 +37,12 @@ class RevenuePolicy
 
     public function validate(User $user): bool
     {
-        return $user->isStaff();
+        return $user->canOperate();
     }
 
     public function remit(User $user): bool
     {
-        return $user->isStaff();
+        return $user->canOperate();
     }
 
     public function cancel(User $user, DailyRevenue $revenue): bool

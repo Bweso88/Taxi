@@ -54,6 +54,7 @@ Map<String, Json Function()> staffRoutes() => {
   '/vehicles/1/financials': () => fixture('vehicle_1_financials'),
   '/vehicles/1/history': () => fixture('vehicle_1_history'),
   '/maintenance': () => fixture('maintenance_1'),
+  '/maintenance/summary': () => fixture('maintenance_summary'),
   '/drivers/1': () => fixture('driver_1'),
   '/drivers/1/financials': () => fixture('driver_1_financials'),
   '/expense-categories': () => fixture('categories'),

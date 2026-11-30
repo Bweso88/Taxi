@@ -14,7 +14,7 @@ class TransactionPolicy
 
     public function create(User $user): bool
     {
-        return $user->isStaff();
+        return $user->canOperate();
     }
 
     /** Validation des avances et prêts : propriétaire uniquement. */

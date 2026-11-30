@@ -10,6 +10,7 @@ use App\Modules\DriverAccount\Services\DriverLedger;
 use App\Modules\Expense\Models\Expense;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
+use App\Modules\Maintenance\Services\MaintenanceSummary;
 use App\Modules\Payroll\Models\DriverPayment;
 use App\Modules\Payroll\Models\DriverPayroll;
 use App\Modules\Payroll\Services\PayrollCalculator;
@@ -29,6 +30,7 @@ class ReportBuilder
         'monthly_revenues' => 'Rapport mensuel des recettes',
         'annual' => 'Rapport annuel',
         'expenses' => 'Rapport des dépenses',
+        'repairs' => 'Réparations et pièces',
         'vehicle_profitability' => 'Rentabilité par véhicule',
         'global_profitability' => 'Rentabilité globale',
         'commissions' => 'Rapport des commissions',
@@ -44,6 +46,7 @@ class ReportBuilder
         private VehicleFinancials $vehicleFinancials,
         private DriverLedger $ledger,
         private PayrollCalculator $payroll,
+        private MaintenanceSummary $maintenance,
     ) {}
 
     public function build(string $type, string $from, string $to, array $filters = []): ReportTable
@@ -154,6 +157,31 @@ class ReportBuilder
             'supplier' => ['label' => 'Fournisseur', 'type' => 'text'],
             'amount' => ['label' => 'Montant', 'type' => 'money'],
         ], $rows, ['date' => 'Total'] + $this->sumColumns($rows, ['amount'])];
+    }
+
+    private function repairs(string $from, string $to, array $filters): array
+    {
+        $rows = $this->maintenance->rows($from, $to, $filters['vehicle_id'] ?? null)->map(fn ($r) => [
+            'date' => $r['date'],
+            'vehicle' => $r['vehicle'],
+            'system' => $r['system_label'],
+            'intervention' => $r['type_label'].' — '.$r['description'],
+            'part' => $r['part'],
+            'quantity' => $r['part'] ? $r['quantity'] : null,
+            'garage' => $r['garage'],
+            'cost' => $r['cost'],
+        ])->all();
+
+        return [[
+            'date' => ['label' => 'Date', 'type' => 'date'],
+            'vehicle' => ['label' => 'Véhicule', 'type' => 'text'],
+            'system' => ['label' => 'Système', 'type' => 'text'],
+            'intervention' => ['label' => 'Intervention', 'type' => 'text'],
+            'part' => ['label' => 'Pièce', 'type' => 'text'],
+            'quantity' => ['label' => 'Qté', 'type' => 'number'],
+            'garage' => ['label' => 'Garage', 'type' => 'text'],
+            'cost' => ['label' => 'Coût', 'type' => 'money'],
+        ], $rows, ['date' => 'Total'] + $this->sumColumns($rows, ['cost'])];
     }
 
     private function vehicleProfitability(string $from, string $to, array $filters): array

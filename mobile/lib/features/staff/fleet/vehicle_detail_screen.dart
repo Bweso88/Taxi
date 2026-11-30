@@ -61,7 +61,7 @@ class VehicleDetailScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(vehicleSheetProvider(vehicleId)),
         builder: (s) => RefreshIndicator(
           onRefresh: () => ref.refresh(vehicleSheetProvider(vehicleId).future),
-          child: _Body(sheet: s, isAdmin: isAdmin),
+          child: _Body(sheet: s, isAdmin: isAdmin, canOperate: ref.watch(sessionProvider).value?.canOperate ?? false),
         ),
       ),
     );
@@ -69,10 +69,11 @@ class VehicleDetailScreen extends ConsumerWidget {
 }
 
 class _Body extends ConsumerWidget {
-  const _Body({required this.sheet, required this.isAdmin});
+  const _Body({required this.sheet, required this.isAdmin, required this.canOperate});
 
   final VehicleSheet sheet;
   final bool isAdmin;
+  final bool canOperate;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -117,39 +118,41 @@ class _Body extends ConsumerWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            ActionChip(
-              avatar: const Icon(Icons.payments_outlined, size: 18),
-              label: const Text('Recette'),
-              onPressed: () => context.push('/staff/revenues/new?vehicle=${v.id}'),
-            ),
-            ActionChip(
-              avatar: const Icon(Icons.receipt_long_outlined, size: 18),
-              label: const Text('Dépense'),
-              onPressed: () => context.push('/staff/expenses/new?vehicle=${v.id}'),
-            ),
-            ActionChip(
-              avatar: const Icon(Icons.build_outlined, size: 18),
-              label: const Text('Maintenance'),
-              onPressed: () => context.push('/staff/maintenance/new?vehicle=${v.id}'),
-            ),
-            ActionChip(
-              avatar: const Icon(Icons.swap_horiz, size: 18),
-              label: const Text('Statut'),
-              onPressed: () => _changeStatus(context, ref, v),
-            ),
-            if (isAdmin && v.status != 'sold')
+        if (canOperate) ...[
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
               ActionChip(
-                avatar: const Icon(Icons.person_add_alt, size: 18),
-                label: const Text('Affecter un chauffeur'),
-                onPressed: () => _assign(context, ref, v),
+                avatar: const Icon(Icons.payments_outlined, size: 18),
+                label: const Text('Recette'),
+                onPressed: () => context.push('/staff/revenues/new?vehicle=${v.id}'),
               ),
-          ],
-        ),
+              ActionChip(
+                avatar: const Icon(Icons.receipt_long_outlined, size: 18),
+                label: const Text('Dépense'),
+                onPressed: () => context.push('/staff/expenses/new?vehicle=${v.id}'),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.build_outlined, size: 18),
+                label: const Text('Maintenance'),
+                onPressed: () => context.push('/staff/maintenance/new?vehicle=${v.id}'),
+              ),
+              ActionChip(
+                avatar: const Icon(Icons.swap_horiz, size: 18),
+                label: const Text('Statut'),
+                onPressed: () => _changeStatus(context, ref, v),
+              ),
+              if (isAdmin && v.status != 'sold')
+                ActionChip(
+                  avatar: const Icon(Icons.person_add_alt, size: 18),
+                  label: const Text('Affecter un chauffeur'),
+                  onPressed: () => _assign(context, ref, v),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: 16),
         SectionTitle(
           'État financier',
@@ -218,6 +221,14 @@ class _Body extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('${m.typeLabel} · ${m.description}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                        if (m.partName != null || m.systemLabel != null)
+                          Text(
+                            [
+                              ?m.systemLabel,
+                              if (m.partName != null) '${m.partName}${m.quantity > 1 ? ' × ${m.quantity}' : ''}',
+                            ].join(' · '),
+                            style: const TextStyle(fontSize: 13),
+                          ),
                         Text(
                           [
                             fullDate(m.performedOn),

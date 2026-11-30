@@ -18,6 +18,7 @@ const reportTypes = [
   ('monthly_revenues', 'Recettes mensuelles', Icons.calendar_month),
   ('annual', 'Rapport annuel', Icons.date_range),
   ('expenses', 'Dépenses', Icons.receipt_long),
+  ('repairs', 'Réparations et pièces', Icons.build),
   ('vehicle_profitability', 'Rentabilité par taxi', Icons.local_taxi),
   ('global_profitability', 'Rentabilité globale', Icons.insights),
   ('commissions', 'Commissions', Icons.groups),
@@ -135,6 +136,29 @@ class ReportsScreen extends ConsumerWidget {
                     ),
                   ),
                 ],
+                const SizedBox(height: 16),
+                Panel(
+                  onTap: () => context.push('/staff/repairs'),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.build_circle_outlined, color: TmColors.primary, size: 32),
+                      SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Analyse des réparations', style: TextStyle(fontWeight: FontWeight.w600)),
+                            Text(
+                              'Mécanique, électrique, pièces achetées, pièces rachetées',
+                              style: TextStyle(fontSize: 12, color: TmColors.textMuted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Icon(Icons.chevron_right),
+                    ],
+                  ),
+                ),
                 const SizedBox(height: 16),
                 const SectionTitle('Rapports disponibles'),
                 for (final (type, label, icon) in reportTypes)

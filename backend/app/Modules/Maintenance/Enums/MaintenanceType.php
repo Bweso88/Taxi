@@ -27,9 +27,24 @@ enum MaintenanceType: string
         };
     }
 
-    /** Catégorie de dépense utilisée pour enregistrer le coût de l'intervention. */
-    public function expenseCategory(): array
+    /** Système concerné par défaut (modifiable à la saisie). */
+    public function defaultSystem(): MaintenanceSystem
     {
+        return match ($this) {
+            self::Battery => MaintenanceSystem::Electrical,
+            self::Tires => MaintenanceSystem::Tires,
+            self::TechnicalInspection, self::Other => MaintenanceSystem::Other,
+            default => MaintenanceSystem::Mechanical,
+        };
+    }
+
+    /** Catégorie de dépense utilisée pour enregistrer le coût de l'intervention. */
+    public function expenseCategory(?MaintenanceSystem $system = null): array
+    {
+        if ($this === self::Repair && $system !== null) {
+            return $system->repairCategory();
+        }
+
         return match ($this) {
             self::OilChange => [ExpenseGroup::Maintenance, 'Vidange'],
             self::Tires => [ExpenseGroup::Maintenance, 'Pneumatiques'],

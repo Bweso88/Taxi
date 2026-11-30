@@ -1,0 +1,269 @@
+{
+ "data": {
+  "from": "2026-11-01",
+  "to": "2026-11-30",
+  "count": 8,
+  "total_cost": 477000,
+  "by_system": [
+   {
+    "system": "mechanical",
+    "label": "Mécanique",
+    "count": 4,
+    "cost": 205000
+   },
+   {
+    "system": "electrical",
+    "label": "Électrique",
+    "count": 2,
+    "cost": 177000
+   },
+   {
+    "system": "bodywork",
+    "label": "Carrosserie",
+    "count": 1,
+    "cost": 25000
+   },
+   {
+    "system": "tires",
+    "label": "Pneumatiques",
+    "count": 1,
+    "cost": 70000
+   }
+  ],
+  "by_vehicle": [
+   {
+    "vehicle": {
+     "id": 2,
+     "plate_number": "TX-718-BC"
+    },
+    "count": 2,
+    "cost": 162000
+   },
+   {
+    "vehicle": {
+     "id": 4,
+     "plate_number": "TX-884-FG"
+    },
+    "count": 2,
+    "cost": 142000
+   },
+   {
+    "vehicle": {
+     "id": 1,
+     "plate_number": "TX-402-AA"
+    },
+    "count": 2,
+    "cost": 112000
+   },
+   {
+    "vehicle": {
+     "id": 3,
+     "plate_number": "TX-195-DE"
+    },
+    "count": 2,
+    "cost": 61000
+   }
+  ],
+  "parts": [
+   {
+    "part": "Alternateur",
+    "purchases": 1,
+    "quantity": 1,
+    "total_cost": 120000,
+    "average_unit_price": 120000,
+    "vehicles": [
+     "TX-718-BC"
+    ]
+   },
+   {
+    "part": "Kit embrayage",
+    "purchases": 1,
+    "quantity": 1,
+    "total_cost": 85000,
+    "average_unit_price": 85000,
+    "vehicles": [
+     "TX-884-FG"
+    ]
+   },
+   {
+    "part": "Pneu 185/65 R15",
+    "purchases": 1,
+    "quantity": 2,
+    "total_cost": 70000,
+    "average_unit_price": 35000,
+    "vehicles": [
+     "TX-402-AA"
+    ]
+   },
+   {
+    "part": "Batterie 70Ah",
+    "purchases": 1,
+    "quantity": 1,
+    "total_cost": 57000,
+    "average_unit_price": 57000,
+    "vehicles": [
+     "TX-884-FG"
+    ]
+   },
+   {
+    "part": "Plaquettes de frein",
+    "purchases": 1,
+    "quantity": 2,
+    "total_cost": 36000,
+    "average_unit_price": 18000,
+    "vehicles": [
+     "TX-195-DE"
+    ]
+   },
+   {
+    "part": "Rétroviseur droit",
+    "purchases": 1,
+    "quantity": 1,
+    "total_cost": 25000,
+    "average_unit_price": 25000,
+    "vehicles": [
+     "TX-195-DE"
+    ]
+   }
+  ],
+  "repeated_parts": [
+   {
+    "vehicle": {
+     "id": 4,
+     "plate_number": "TX-884-FG"
+    },
+    "part": "Batterie 70Ah",
+    "system_label": "Électrique",
+    "times": 2,
+    "quantity": 2,
+    "total_cost": 112000,
+    "dates": [
+     "2026-10-21",
+     "2026-11-21"
+    ]
+   }
+  ],
+  "interventions": [
+   {
+    "id": 5,
+    "date": "2026-11-25",
+    "vehicle": "TX-884-FG",
+    "vehicle_id": 4,
+    "type_label": "Réparation",
+    "system": "mechanical",
+    "system_label": "Mécanique",
+    "description": "Remplacement embrayage",
+    "part": "Kit embrayage",
+    "quantity": 1,
+    "cost": 85000,
+    "garage": "Garage Central (démo)",
+    "mileage": null
+   },
+   {
+    "id": 11,
+    "date": "2026-11-23",
+    "vehicle": "TX-195-DE",
+    "vehicle_id": 3,
+    "type_label": "Réparation",
+    "system": "bodywork",
+    "system_label": "Carrosserie",
+    "description": "Rétroviseur cassé",
+    "part": "Rétroviseur droit",
+    "quantity": 1,
+    "cost": 25000,
+    "garage": "Garage Central (démo)",
+    "mileage": null
+   },
+   {
+    "id": 7,
+    "date": "2026-11-21",
+    "vehicle": "TX-884-FG",
+    "vehicle_id": 4,
+    "type_label": "Batterie",
+    "system": "electrical",
+    "system_label": "Électrique",
+    "description": "Batterie à plat chaque matin",
+    "part": "Batterie 70Ah",
+    "quantity": 1,
+    "cost": 57000,
+    "garage": "Garage Central (démo)",
+    "mileage": null
+   },
+   {
+    "id": 10,
+    "date": "2026-11-18",
+    "vehicle": "TX-402-AA",
+    "vehicle_id": 1,
+    "type_label": "Pneumatiques",
+    "system": "tires",
+    "system_label": "Pneumatiques",
+    "description": "Pneus avant usés",
+    "part": "Pneu 185/65 R15",
+    "quantity": 2,
+    "cost": 70000,
+    "garage": "Garage Central (démo)",
+    "mileage": null
+   },
+   {
+    "id": 9,
+    "date": "2026-11-12",
+    "vehicle": "TX-195-DE",
+    "vehicle_id": 3,
+    "type_label": "Changement de pièce",
+    "system": "mechanical",
+    "system_label": "Mécanique",
+    "description": "Freinage avant",
+    "part": "Plaquettes de frein",
+    "quantity": 2,
+    "cost": 36000,
+    "garage": "Garage Central (démo)",
+    "mileage": null
+   },
+   {
+    "id": 1,
+    "date": "2026-11-10",
+    "vehicle": "TX-402-AA",
+    "vehicle_id": 1,
+    "type_label": "Vidange",
+    "system": "mechanical",
+    "system_label": "Mécanique",
+    "description": "Vidange moteur + filtre",
+    "part": null,
+    "quantity": 1,
+    "cost": 42000,
+    "garage": "Garage Central (démo)",
+    "mileage": 149012
+   },
+   {
+    "id": 8,
+    "date": "2026-11-05",
+    "vehicle": "TX-718-BC",
+    "vehicle_id": 2,
+    "type_label": "Réparation",
+    "system": "electrical",
+    "system_label": "Électrique",
+    "description": "Alternateur défaillant",
+    "part": "Alternateur",
+    "quantity": 1,
+    "cost": 120000,
+    "garage": "Garage Central (démo)",
+    "mileage": null
+   },
+   {
+    "id": 2,
+    "date": "2026-11-05",
+    "vehicle": "TX-718-BC",
+    "vehicle_id": 2,
+    "type_label": "Vidange",
+    "system": "mechanical",
+    "system_label": "Mécanique",
+    "description": "Vidange moteur + filtre",
+    "part": null,
+    "quantity": 1,
+    "cost": 42000,
+    "garage": "Garage Central (démo)",
+    "mileage": 105270
+   }
+  ]
+ }
+}

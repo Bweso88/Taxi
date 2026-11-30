@@ -3,13 +3,16 @@
 namespace App\Modules\Maintenance\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Core\Http\Requests\PeriodRequest;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Maintenance\Actions\RecordMaintenance;
+use App\Modules\Maintenance\Enums\MaintenanceSystem;
 use App\Modules\Maintenance\Enums\MaintenanceType;
 use App\Modules\Maintenance\Http\Requests\MaintenanceRequest;
 use App\Modules\Maintenance\Http\Resources\MaintenanceResource;
 use App\Modules\Maintenance\Models\MaintenanceRecord;
 use App\Modules\Maintenance\Services\AlertService;
+use App\Modules\Maintenance\Services\MaintenanceSummary;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -34,7 +37,19 @@ class MaintenanceController extends Controller
 
     public function types(): JsonResponse
     {
-        return response()->json(['data' => collect(MaintenanceType::cases())->map(fn ($t) => ['value' => $t->value, 'label' => $t->label()])]);
+        return response()->json([
+            'data' => collect(MaintenanceType::cases())->map(fn ($t) => ['value' => $t->value, 'label' => $t->label(), 'default_system' => $t->defaultSystem()->value]),
+            'systems' => collect(MaintenanceSystem::cases())->map(fn ($s) => ['value' => $s->value, 'label' => $s->label()]),
+        ]);
+    }
+
+    /** Analyse des réparations de la période (système, pièces, pièces rachetées). */
+    public function summary(PeriodRequest $request, MaintenanceSummary $summary): JsonResponse
+    {
+        $this->authorize('viewAny', Vehicle::class);
+        [$from, $to] = $request->range();
+
+        return response()->json(['data' => $summary->for($from, $to, $request->filters()['vehicle_id'] ?? null)]);
     }
 
     public function alerts(Request $request, AlertService $alerts): JsonResponse

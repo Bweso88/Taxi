@@ -555,6 +555,9 @@ class MaintenanceRecord {
     required this.typeLabel,
     required this.performedOn,
     required this.description,
+    this.systemLabel,
+    this.partName,
+    this.quantity = 1,
     this.mileage,
     this.cost,
     this.garage,
@@ -567,6 +570,9 @@ class MaintenanceRecord {
     typeLabel: j['type_label'] as String,
     performedOn: j['performed_on'] as String,
     description: j['description'] as String,
+    systemLabel: j['system_label'] as String?,
+    partName: j['part_name'] as String?,
+    quantity: j['quantity'] == null ? 1 : asInt(j['quantity']),
     mileage: j['mileage'] == null ? null : asInt(j['mileage']),
     cost: j['cost'] == null ? null : asInt(j['cost']),
     garage: j['garage'] as String?,
@@ -578,6 +584,9 @@ class MaintenanceRecord {
   final String typeLabel;
   final String performedOn;
   final String description;
+  final String? systemLabel;
+  final String? partName;
+  final int quantity;
   final int? mileage;
   final int? cost;
   final String? garage;

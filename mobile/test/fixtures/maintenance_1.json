@@ -1,6 +1,27 @@
 {
  "data": [
   {
+   "id": 10,
+   "vehicle": {
+    "id": 1,
+    "plate_number": "TX-402-AA"
+   },
+   "type": "tires",
+   "type_label": "Pneumatiques",
+   "system": "tires",
+   "system_label": "Pneumatiques",
+   "part_name": "Pneu 185/65 R15",
+   "quantity": 2,
+   "performed_on": "2026-11-18",
+   "mileage": null,
+   "description": "Pneus avant usés",
+   "garage": "Garage Central (démo)",
+   "cost": 70000,
+   "expense_id": 77,
+   "next_due_on": null,
+   "next_due_mileage": null
+  },
+  {
    "id": 1,
    "vehicle": {
     "id": 1,
@@ -8,14 +29,18 @@
    },
    "type": "oil_change",
    "type_label": "Vidange",
-   "performed_on": "2026-11-09",
-   "mileage": 148919,
+   "system": "mechanical",
+   "system_label": "Mécanique",
+   "part_name": null,
+   "quantity": 1,
+   "performed_on": "2026-11-10",
+   "mileage": 149012,
    "description": "Vidange moteur + filtre",
    "garage": "Garage Central (démo)",
    "cost": 42000,
-   "expense_id": 66,
-   "next_due_on": "2027-01-28",
-   "next_due_mileage": 153919
+   "expense_id": 68,
+   "next_due_on": "2027-01-29",
+   "next_due_mileage": 154012
   }
  ],
  "links": {
@@ -50,7 +75,7 @@
   ],
   "path": "http://localhost:8000/api/v1/maintenance",
   "per_page": 50,
-  "to": 1,
-  "total": 1
+  "to": 2,
+  "total": 2
  }
 }

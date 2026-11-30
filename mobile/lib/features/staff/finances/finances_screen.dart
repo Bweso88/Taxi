@@ -28,20 +28,22 @@ class FinancesScreen extends ConsumerWidget {
           return Scaffold(
             appBar: TmHeader(
               subtitle: '${user?.role.label ?? ''} · Finances',
-              action: AnimatedBuilder(
-                animation: tabs,
-                builder: (_, _) => HeaderButton(
-                  label: const ['Recette', 'Dépense', 'Avance', 'Recette'][tabs.index],
-                  onPressed: () => context.push(
-                    const [
-                      '/staff/revenues/new',
-                      '/staff/expenses/new',
-                      '/staff/transactions/new?type=advance',
-                      '/staff/revenues/new',
-                    ][tabs.index],
-                  ),
-                ),
-              ),
+              action: !(user?.canOperate ?? false)
+                  ? null
+                  : AnimatedBuilder(
+                      animation: tabs,
+                      builder: (_, _) => HeaderButton(
+                        label: const ['Recette', 'Dépense', 'Avance', 'Recette'][tabs.index],
+                        onPressed: () => context.push(
+                          const [
+                            '/staff/revenues/new',
+                            '/staff/expenses/new',
+                            '/staff/transactions/new?type=advance',
+                            '/staff/revenues/new',
+                          ][tabs.index],
+                        ),
+                      ),
+                    ),
             ),
             body: Column(
               children: const [
@@ -82,6 +84,7 @@ class _ExpensesTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final expenses = ref.watch(expensesProvider);
     final isAdmin = ref.watch(sessionProvider).value?.isAdmin ?? false;
+    final canOperate = ref.watch(sessionProvider).value?.canOperate ?? false;
 
     return AsyncBody(
       value: expenses,
@@ -122,7 +125,7 @@ class _ExpensesTab extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Panel(
-                    onTap: () => _expenseActions(context, ref, e, isAdmin),
+                    onTap: () => _expenseActions(context, ref, e, isAdmin, canOperate),
                     child: Row(
                       children: [
                         Expanded(
@@ -159,7 +162,7 @@ class _ExpensesTab extends ConsumerWidget {
     );
   }
 
-  Future<void> _expenseActions(BuildContext context, WidgetRef ref, Expense e, bool isAdmin) async {
+  Future<void> _expenseActions(BuildContext context, WidgetRef ref, Expense e, bool isAdmin, bool canOperate) async {
     final repo = ref.read(staffRepositoryProvider);
     final choice = await showModalBottomSheet<String>(
       context: context,
@@ -184,7 +187,7 @@ class _ExpensesTab extends ConsumerWidget {
                 title: const Text('Approuver'),
                 onTap: () => Navigator.pop(sheet, 'approve'),
               ),
-            if (isAdmin || e.status == 'pending')
+            if (isAdmin || (e.status == 'pending' && canOperate))
               ListTile(
                 leading: const Icon(Icons.block, color: TmColors.error),
                 title: const Text('Annuler (avec motif)'),

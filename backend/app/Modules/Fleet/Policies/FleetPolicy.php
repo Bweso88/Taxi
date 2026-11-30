@@ -42,7 +42,7 @@ class FleetPolicy
     /** Signaler une panne ou une remise en service : propriétaire et gestionnaire. */
     public function changeStatus(User $user): bool
     {
-        return $user->isStaff();
+        return $user->canOperate();
     }
 
     public function assign(User $user): bool

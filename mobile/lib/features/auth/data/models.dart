@@ -4,6 +4,7 @@ import '../../shared/models.dart';
 enum AppRole {
   admin('Administrateur'),
   manager('Gestionnaire'),
+  viewer('Lecteur'),
   driver('Chauffeur');
 
   const AppRole(this.label);
@@ -49,4 +50,7 @@ class AppUser {
 
   bool get isStaff => role != AppRole.driver;
   bool get isAdmin => role == AppRole.admin;
+
+  /// Peut saisir des opérations (propriétaire, gestionnaire). Le lecteur consulte seulement.
+  bool get canOperate => role == AppRole.admin || role == AppRole.manager;
 }

@@ -7,6 +7,7 @@ use App\Modules\Expense\Actions\RecordExpense;
 use App\Modules\Expense\Models\ExpenseCategory;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Identity\Models\User;
+use App\Modules\Maintenance\Enums\MaintenanceSystem;
 use App\Modules\Maintenance\Enums\MaintenanceType;
 use App\Modules\Maintenance\Models\MaintenanceRecord;
 use Illuminate\Support\Facades\DB;
@@ -23,17 +24,19 @@ class RecordMaintenance
     {
         PeriodLock::assertOpen($data['performed_on'], field: 'performed_on');
         $type = MaintenanceType::from($data['type']);
+        $system = isset($data['system']) ? MaintenanceSystem::from($data['system']) : $type->defaultSystem();
+        $part = isset($data['part_name']) ? trim($data['part_name']) : null;
 
-        return DB::transaction(function () use ($vehicle, $data, $by, $type) {
+        return DB::transaction(function () use ($vehicle, $data, $by, $type, $system, $part) {
             $expenseId = null;
             if (! empty($data['cost'])) {
-                [$group, $name] = $type->expenseCategory();
+                [$group, $name] = $type->expenseCategory($system);
                 $category = ExpenseCategory::firstOrCreate(['group' => $group, 'name' => $name]);
                 $expenseId = ($this->recordExpense)([
                     'date' => $data['performed_on'],
                     'vehicle_id' => $vehicle->id,
                     'expense_category_id' => $data['expense_category_id'] ?? $category->id,
-                    'label' => $type->label().' — '.$data['description'],
+                    'label' => $type->label().' — '.($part ? "{$part} · " : '').$data['description'],
                     'amount' => (int) $data['cost'],
                     'supplier' => $data['garage'] ?? null,
                 ], $by)->id;
@@ -42,6 +45,9 @@ class RecordMaintenance
             $record = MaintenanceRecord::create([
                 'vehicle_id' => $vehicle->id,
                 'type' => $type,
+                'system' => $system,
+                'part_name' => $part ?: null,
+                'quantity' => $data['quantity'] ?? 1,
                 'performed_on' => $data['performed_on'],
                 'mileage' => $data['mileage'] ?? null,
                 'description' => $data['description'],

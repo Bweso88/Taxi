@@ -18,6 +18,7 @@ class UserResource extends JsonResource
             'phone' => $this->phone,
             'role' => $this->role->value,
             'role_label' => $this->role->label(),
+            'can_operate' => $this->role->canOperate(),
             'is_active' => $this->is_active,
             'last_login_at' => $this->last_login_at?->toIso8601String(),
             'driver_id' => $this->whenLoaded('driver', fn () => $this->driver?->id),

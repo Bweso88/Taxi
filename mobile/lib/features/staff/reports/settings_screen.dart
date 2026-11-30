@@ -209,6 +209,7 @@ class _StaffAccounts extends ConsumerWidget {
                   items: const [
                     DropdownMenuItem(value: 'manager', child: Text('Gestionnaire')),
                     DropdownMenuItem(value: 'admin', child: Text('Administrateur')),
+                    DropdownMenuItem(value: 'viewer', child: Text('Lecteur (consultation seule)')),
                   ],
                   onChanged: (v) => setDialog(() => role = v ?? 'manager'),
                 ),

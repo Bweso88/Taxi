@@ -45,13 +45,16 @@ class _RevenuesScreenState extends ConsumerState<RevenuesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final canOperate = ref.watch(sessionProvider).value?.canOperate ?? false;
     return Scaffold(
       appBar: AppBar(title: const Text('Recettes')),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/staff/revenues/new'),
-        icon: const Icon(Icons.add),
-        label: const Text('Recette'),
-      ),
+      floatingActionButton: !canOperate
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () => context.push('/staff/revenues/new'),
+              icon: const Icon(Icons.add),
+              label: const Text('Recette'),
+            ),
       body: const RevenuesTab(),
     );
   }
@@ -180,6 +183,7 @@ class _RevenueCard extends ConsumerWidget {
   Future<void> _actions(BuildContext context, WidgetRef ref) async {
     final r = revenue;
     final isAdmin = ref.read(sessionProvider).value?.isAdmin ?? false;
+    final canOperate = ref.read(sessionProvider).value?.canOperate ?? false;
     final repo = ref.read(staffRepositoryProvider);
     final choice = await showModalBottomSheet<String>(
       context: context,
@@ -201,19 +205,19 @@ class _RevenueCard extends ConsumerWidget {
               isThreeLine: true,
             ),
             const Divider(),
-            if (r.isDeclared)
+            if (r.isDeclared && canOperate)
               ListTile(
                 leading: const Icon(Icons.check_circle_outline, color: TmColors.primary),
                 title: const Text('Valider la recette'),
                 onTap: () => Navigator.pop(sheet, 'validate'),
               ),
-            if (r.status == 'validated' && r.outstanding > 0)
+            if (r.status == 'validated' && r.outstanding > 0 && canOperate)
               ListTile(
                 leading: const Icon(Icons.savings_outlined, color: TmColors.primary),
                 title: const Text('Enregistrer un complément remis'),
                 onTap: () => Navigator.pop(sheet, 'remit'),
               ),
-            if (isAdmin || r.isDeclared)
+            if (isAdmin || (r.isDeclared && canOperate))
               ListTile(
                 leading: const Icon(Icons.block, color: TmColors.error),
                 title: const Text('Annuler (avec motif)'),

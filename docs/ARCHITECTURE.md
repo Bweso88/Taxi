@@ -81,7 +81,7 @@ les entiers évitent toute erreur d'arrondi. Taux : `DECIMAL(5,2)`. Dates : form
 | `driver_transactions` | Compte chauffeur | avance, prêt, recette non remise, retenue exceptionnelle (débits) ; remboursement, retenue sur commission (crédits) |
 | `driver_payrolls` | Rémunérations mensuelles validées | unique (chauffeur, mois) ; détail du calcul figé en JSON |
 | `driver_payments` | Paiements | n° de reçu unique, total ≤ net à payer |
-| `maintenance_records` | Interventions | coût = **une** dépense liée (`expense_id` unique) ; échéances date / km |
+| `maintenance_records` | Interventions | système (mécanique, électrique, carrosserie, pneus), pièce, quantité ; coût = **une** dépense liée (`expense_id` unique) ; échéances date / km |
 | `monthly_closures` | Clôtures | unique par mois ; synthèse figée |
 | `personal_access_tokens` | Jetons Sanctum | un par appareil |
 
@@ -153,7 +153,16 @@ toute création, modification ou annulation datée de ce mois. Les recettes d'un
 verrouillées dès que sa paie du mois est validée. Conditions : mois terminé, mois précédent clôturé,
 aucune recette déclarée ni demande d'avance en attente.
 
-### 4.6 Synthèse — exemple de novembre (3 taxis)
+### 4.6 Réparations et pièces
+
+L'écran « Analyse des réparations » (et le rapport « Réparations et pièces ») donne, pour un mois :
+le coût total, la répartition **par système** (mécanique, électrique, carrosserie, pneumatiques),
+le coût **par taxi**, les **pièces achetées** (quantité, prix moyen unitaire) et les **pièces
+rachetées** : même pièce achetée au moins deux fois pour un même taxi sur les 12 derniers mois
+(noms comparés sans tenir compte des majuscules ni des espaces). Le coût vient de la dépense liée à
+l'intervention : il n'est jamais compté deux fois.
+
+### 4.7 Synthèse — exemple de novembre (3 taxis)
 
 | Indicateur | Montant |
 |---|---|
@@ -168,16 +177,20 @@ Ces exemples sont vérifiés par les tests automatisés (`tests/Feature/PayrollC
 
 ## 5. Rôles et permissions
 
-| Action | Propriétaire | Gestionnaire | Chauffeur |
-|---|:-:|:-:|:-:|
-| Véhicules, chauffeurs, affectations (création, modification) | ✓ | — | — |
-| Consulter flotte, finances, tableau de bord, rapports | ✓ | ✓ | — |
-| Saisir recettes, dépenses, remboursements, maintenance, statut véhicule | ✓ | ✓ | — |
-| Avance / prêt / retenue exceptionnelle | validé d'office | soumis à validation | demande |
-| Valider avances et dépenses, rémunérations, paiements, clôture | ✓ | — | — |
-| Corriger / annuler une recette validée | ✓ | — | — |
-| Déclarer sa recette, consulter ses recettes, commission, dettes, paiements | — | — | ✓ (les siennes) |
-| Paramètres, comptes du personnel, journal d'audit | ✓ | lecture | — |
+| Action | Propriétaire | Gestionnaire | Lecteur | Chauffeur |
+|---|:-:|:-:|:-:|:-:|
+| Consulter tableau de bord, flotte, recettes, dépenses, dettes, salaires et restes à payer, réparations, rapports PDF / Excel | ✓ | ✓ | ✓ | — |
+| Véhicules, chauffeurs, affectations (création, modification) | ✓ | — | — | — |
+| Saisir recettes, dépenses, remboursements, maintenance, statut véhicule | ✓ | ✓ | — | — |
+| Avance / prêt / retenue exceptionnelle | validé d'office | soumis à validation | — | demande |
+| Valider avances et dépenses, rémunérations, paiements, clôture | ✓ | — | — | — |
+| Corriger / annuler une recette validée | ✓ | — | — | — |
+| Déclarer sa recette, consulter ses recettes, commission, dettes, paiements | — | — | — | ✓ (les siennes) |
+| Paramètres, comptes du personnel, journal d'audit | ✓ | lecture | lecture | — |
+
+Le **lecteur** (par exemple un associé ou un membre de la famille) consulte toute l'activité, mais
+aucune saisie ni validation : l'API le refuse (policies) et l'app masque les boutons correspondants.
+Les comptes lecteurs sont créés par le propriétaire (Rapports → Paramètres → Comptes du personnel).
 
 Sécurité : jetons Sanctum par appareil (révoqués à la désactivation d'un compte), limitation des
 tentatives de connexion, liens de téléchargement signés et temporaires, aucune suppression

@@ -19,7 +19,7 @@ class ExpensePolicy
 
     public function create(User $user): bool
     {
-        return $user->isStaff();
+        return $user->canOperate();
     }
 
     public function approve(User $user): bool
