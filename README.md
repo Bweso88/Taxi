@@ -83,11 +83,11 @@ cd mobile && flutter analyze && flutter test               # 26 tests (calculs, 
 1. Créer l'application à partir du dépôt (le projet Laravel est dans `backend/`).
 2. Ajouter une base **MySQL** et un **bucket** de stockage (justificatifs, photos).
 3. Variables d'environnement : `APP_KEY`, `APP_LOCALE=fr`, `APP_TIMEZONE=Africa/Brazzaville`,
-   `TAXI_FILES_DISK=s3`, `TAXI_ADMIN_EMAIL`, `TAXI_ADMIN_PASSWORD` (mot de passe fort).
+   `TAXI_ADMIN_EMAIL`, `TAXI_ADMIN_PASSWORD` (mot de passe fort, à retirer après le premier déploiement).
 4. Commande de déploiement : `php artisan migrate --force --seed` (jamais le `DemoSeeder` en production).
 
-Avec `TAXI_FILES_DISK=local`, les fichiers seraient perdus à chaque déploiement : le disque `s3` est
-indispensable en production. Les fichiers restent privés et sont servis par l'API (droits vérifiés ou
+Les fichiers vont sur le disque par défaut (`FILESYSTEM_DISK`) : sur Laravel Cloud, le bucket attaché
+(disque `private`). Sans bucket, ils seraient perdus à chaque déploiement. Les fichiers restent privés et sont servis par l'API (droits vérifiés ou
 lien signé temporaire).
 
 ### Application mobile avec Codemagic
