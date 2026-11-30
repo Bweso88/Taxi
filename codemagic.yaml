@@ -10,7 +10,7 @@ workflows:
   # Analyse et tests à chaque push sur une branche.
   mobile-tests:
     name: Mobile · tests
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 30
     environment:
       flutter: 3.50.1
@@ -35,7 +35,7 @@ workflows:
   # À installer directement sur les téléphones pour essayer l'app ; ne convient pas au Play Store.
   android-test:
     name: Android · APK de test
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       flutter: 3.50.1
@@ -59,7 +59,7 @@ workflows:
   # Lancement manuel depuis Codemagic (« Start new build »).
   android-release:
     name: Android · release
-    instance_type: linux_x2
+    instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       flutter: 3.50.1
