@@ -31,6 +31,30 @@ workflows:
       - name: Tests
         script: flutter test
 
+  # APK de test, sans clé de signature à configurer (signé avec la clé de debug).
+  # À installer directement sur les téléphones pour essayer l'app ; ne convient pas au Play Store.
+  android-test:
+    name: Android · APK de test
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: 3.50.1
+      groups:
+        - taxi_manager
+    working_directory: mobile
+    scripts:
+      - name: Vérifier l'adresse de l'API
+        script: |
+          if [ -z "$API_BASE_URL" ]; then
+            echo "API_BASE_URL manquant (groupe de variables taxi_manager)."; exit 1
+          fi
+      - name: Dépendances
+        script: flutter pub get
+      - name: APK
+        script: flutter build apk --release --build-number=$BUILD_NUMBER --dart-define=API_BASE_URL=$API_BASE_URL
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+
   # Version Android signée (APK à installer directement + AAB pour le Play Store).
   # Lancement manuel depuis Codemagic (« Start new build »).
   android-release:
