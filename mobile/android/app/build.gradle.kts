@@ -43,6 +43,12 @@ android {
         }
     }
 
+    // L'analyse lint des modules Android des plugins n'apporte rien ici (le code Dart est vérifié par
+    // `flutter analyze`) et peut planter selon la version de Java de la machine de build.
+    lint {
+        checkReleaseBuilds = false
+    }
+
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName(if (keystorePath != null) "release" else "debug")

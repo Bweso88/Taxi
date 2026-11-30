@@ -15,6 +15,8 @@ workflows:
     max_build_duration: 30
     environment:
       flutter: 3.50.1
+      # Java 21 : l'analyse Android (lint) plante avec Java 17 (List.removeLast).
+      java: 21
     working_directory: mobile
     scripts:
       - name: Dépendances
@@ -34,6 +36,8 @@ workflows:
     max_build_duration: 60
     environment:
       flutter: 3.50.1
+      # Java 21 : l'analyse Android (lint) plante avec Java 17 (List.removeLast).
+      java: 21
       groups:
         - taxi_manager
     working_directory: mobile
@@ -58,6 +62,8 @@ workflows:
     max_build_duration: 60
     environment:
       flutter: 3.50.1
+      # Java 21 : l'analyse Android (lint) plante avec Java 17 (List.removeLast).
+      java: 21
       groups:
         - taxi_manager
       android_signing:
