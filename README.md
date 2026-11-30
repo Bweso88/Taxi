@@ -92,11 +92,12 @@ lien signé temporaire).
 
 ### Application mobile avec Codemagic
 
-Le fichier [`codemagic.yaml`](codemagic.yaml) définit deux workflows :
+Le fichier [`codemagic.yaml`](codemagic.yaml) définit trois workflows, tous lancés à la main :
 
 | Workflow | Déclenchement | Résultat |
 |---|---|---|
-| `mobile-tests` | chaque push touchant `mobile/` | format, analyse, tests |
+| `mobile-tests` | manuel (les tests tournent déjà sur GitHub Actions) | format, analyse, tests |
+| `android-test` | manuel | APK de test, sans keystore (installation directe) |
 | `android-release` | manuel | APK (installation directe) et AAB (Play Store) signés |
 
 À configurer une fois dans Codemagic : un groupe de variables `taxi_manager` contenant `API_BASE_URL`
