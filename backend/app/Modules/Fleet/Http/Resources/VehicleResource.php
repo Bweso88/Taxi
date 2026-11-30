@@ -5,7 +5,7 @@ namespace App\Modules\Fleet\Http\Resources;
 use App\Modules\Fleet\Models\Vehicle;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
 
 /** @mixin Vehicle */
 class VehicleResource extends JsonResource
@@ -29,7 +29,8 @@ class VehicleResource extends JsonResource
             'mileage' => $this->mileage,
             'status' => $this->status->value,
             'status_label' => $this->status->label(),
-            'photo_url' => $this->photo_path ? Storage::disk('public')->url($this->photo_path) : null,
+            // Lien signé valable 1 h : la photo reste privée quel que soit le disque.
+            'photo_url' => $this->photo_path ? URL::temporarySignedRoute('vehicles.photo', now()->addHour(), ['vehicle' => $this->id]) : null,
             'notes' => $this->notes,
             'current_driver' => $this->when($this->relationLoaded('currentAssignment'), fn () => $driver ? [
                 'id' => $driver->id,

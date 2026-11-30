@@ -5,6 +5,8 @@ use App\Modules\Fleet\Http\Controllers\DriverController;
 use App\Modules\Fleet\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
+Route::get('vehicles/{vehicle}/photo', [VehicleController::class, 'photo'])->name('vehicles.photo')->middleware('signed');
+
 Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('vehicles', [VehicleController::class, 'index']);
     Route::post('vehicles', [VehicleController::class, 'store']);

@@ -35,7 +35,7 @@ class RecordExpense
 
         $expense = new Expense([...$data, 'recorded_by' => $by->id]);
         if ($receipt) {
-            $expense->receipt_path = $receipt->store('receipts', 'local');
+            $expense->receipt_path = $receipt->store('receipts', config('taxi.files_disk'));
         }
         if ($by->isAdmin()) {
             $expense->forceFill(['approved_by' => $by->id, 'approved_at' => now()]);

@@ -84,9 +84,10 @@ class ExpenseController extends Controller
     public function receipt(Expense $expense): StreamedResponse
     {
         $this->authorize('view', $expense);
-        abort_unless($expense->receipt_path && Storage::disk('local')->exists($expense->receipt_path), 404);
+        $disk = Storage::disk(config('taxi.files_disk'));
+        abort_unless($expense->receipt_path && $disk->exists($expense->receipt_path), 404);
 
-        return Storage::disk('local')->response($expense->receipt_path);
+        return $disk->response($expense->receipt_path);
     }
 
     public function categories(): JsonResponse

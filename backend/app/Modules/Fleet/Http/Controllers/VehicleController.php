@@ -18,6 +18,8 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Storage;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class VehicleController extends Controller
 {
@@ -48,7 +50,7 @@ class VehicleController extends Controller
         $data = $request->safe()->except('photo');
         $data['status'] ??= VehicleStatus::Active->value;
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = $request->file('photo')->store('vehicles', 'public');
+            $data['photo_path'] = $request->file('photo')->store('vehicles', config('taxi.files_disk'));
         }
 
         return VehicleResource::make(Vehicle::create($data)->load('currentAssignment.driver'));
@@ -66,7 +68,7 @@ class VehicleController extends Controller
         $this->authorize('update', Vehicle::class);
         $data = $request->safe()->except('photo');
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = $request->file('photo')->store('vehicles', 'public');
+            $data['photo_path'] = $request->file('photo')->store('vehicles', config('taxi.files_disk'));
         }
         $vehicle->update($data);
 
@@ -99,6 +101,15 @@ class VehicleController extends Controller
         [$from, $to] = $request->range();
 
         return response()->json(['data' => $financials->for($vehicle, $from, $to)]);
+    }
+
+    /** Photo du véhicule (lien signé fourni par VehicleResource). */
+    public function photo(Vehicle $vehicle): StreamedResponse
+    {
+        $disk = Storage::disk(config('taxi.files_disk'));
+        abort_unless($vehicle->photo_path && $disk->exists($vehicle->photo_path), 404);
+
+        return $disk->response($vehicle->photo_path);
     }
 
     public function history(Vehicle $vehicle): JsonResponse

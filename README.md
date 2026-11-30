@@ -76,6 +76,34 @@ cd backend && vendor/bin/pest && vendor/bin/pint --test   # 99 tests (calculs fi
 cd mobile && flutter analyze && flutter test               # 26 tests (calculs, écrans, formulaires)
 ```
 
+## Mise en production
+
+### Backend sur Laravel Cloud
+
+1. Créer l'application à partir du dépôt (le projet Laravel est dans `backend/`).
+2. Ajouter une base **MySQL** et un **bucket** de stockage (justificatifs, photos).
+3. Variables d'environnement : `APP_KEY`, `APP_LOCALE=fr`, `APP_TIMEZONE=Africa/Brazzaville`,
+   `TAXI_FILES_DISK=s3`, `TAXI_ADMIN_EMAIL`, `TAXI_ADMIN_PASSWORD` (mot de passe fort).
+4. Commande de déploiement : `php artisan migrate --force --seed` (jamais le `DemoSeeder` en production).
+
+Avec `TAXI_FILES_DISK=local`, les fichiers seraient perdus à chaque déploiement : le disque `s3` est
+indispensable en production. Les fichiers restent privés et sont servis par l'API (droits vérifiés ou
+lien signé temporaire).
+
+### Application mobile avec Codemagic
+
+Le fichier [`codemagic.yaml`](codemagic.yaml) définit deux workflows :
+
+| Workflow | Déclenchement | Résultat |
+|---|---|---|
+| `mobile-tests` | chaque push touchant `mobile/` | format, analyse, tests |
+| `android-release` | manuel | APK (installation directe) et AAB (Play Store) signés |
+
+À configurer une fois dans Codemagic : un groupe de variables `taxi_manager` contenant `API_BASE_URL`
+(adresse HTTPS de l'API, ex. `https://…/api/v1`) et une clé de signature Android nommée
+`taxi_manager_keystore`. Gardez une copie de ce keystore : il est indispensable pour publier les
+mises à jour. iOS demande un compte Apple Developer ; le workflow correspondant sera ajouté le moment venu.
+
 ## Les trois distinctions respectées
 
 - **Recettes générées ≠ argent remis** : chaque recette garde les deux montants ; le reste non remis

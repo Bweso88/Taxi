@@ -1,0 +1,64 @@
+# Codemagic — compilation de l'application mobile (le code Flutter est dans mobile/).
+#
+# À configurer une fois dans Codemagic (Teams → Global variables / Code signing) :
+#   • groupe de variables « taxi_manager » contenant API_BASE_URL
+#     (ex. https://<votre-app>.laravel.cloud/api/v1) ;
+#   • clé de signature Android (keystore) nommée « taxi_manager_keystore ».
+#     Conservez une copie de ce keystore : sans lui, impossible de mettre à jour l'app sur le Play Store.
+
+workflows:
+  # Analyse et tests à chaque push sur une branche.
+  mobile-tests:
+    name: Mobile · tests
+    instance_type: linux_x2
+    max_build_duration: 30
+    environment:
+      flutter: 3.50.1
+    triggering:
+      events: [push, pull_request]
+      cancel_previous_builds: true
+    when:
+      changeset:
+        includes: ['mobile/']
+    working_directory: mobile
+    scripts:
+      - name: Dépendances
+        script: flutter pub get
+      - name: Format
+        script: dart format -l 120 --set-exit-if-changed lib test
+      - name: Analyse
+        script: flutter analyze
+      - name: Tests
+        script: flutter test
+
+  # Version Android signée (APK à installer directement + AAB pour le Play Store).
+  # Lancement manuel depuis Codemagic (« Start new build »).
+  android-release:
+    name: Android · release
+    instance_type: linux_x2
+    max_build_duration: 60
+    environment:
+      flutter: 3.50.1
+      groups:
+        - taxi_manager
+      android_signing:
+        - taxi_manager_keystore
+    working_directory: mobile
+    scripts:
+      - name: Vérifier l'adresse de l'API
+        script: |
+          if [ -z "$API_BASE_URL" ]; then
+            echo "API_BASE_URL manquant (groupe de variables taxi_manager)."; exit 1
+          fi
+          case "$API_BASE_URL" in https://*) ;; *) echo "API_BASE_URL doit commencer par https://"; exit 1 ;; esac
+      - name: Dépendances
+        script: flutter pub get
+      - name: Tests
+        script: flutter test
+      - name: APK
+        script: flutter build apk --release --build-number=$BUILD_NUMBER --dart-define=API_BASE_URL=$API_BASE_URL
+      - name: App Bundle (Play Store)
+        script: flutter build appbundle --release --build-number=$BUILD_NUMBER --dart-define=API_BASE_URL=$API_BASE_URL
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/bundle/release/app-release.aab
