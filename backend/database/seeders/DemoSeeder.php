@@ -42,6 +42,8 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
+        // Données de base indispensables (paramètres, catégories de dépenses), si absentes.
+        $this->call(DatabaseSeeder::class);
         mt_srand(2026);
         $today = CarbonImmutable::today();
         $current = Period::current();
