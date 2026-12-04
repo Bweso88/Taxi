@@ -24,7 +24,7 @@ Schedule::command('taxi:reminders')->dailyAt('07:00')->timezone('Africa/Brazzavi
 Artisan::command('taxi:reset-data {--force : Ne pas demander de confirmation}', function (ResetOperationalData $reset) {
     $this->warn('Cette commande EFFACE toute l\'activité : recettes, dépenses, avances, paies, paiements, clôtures,');
     $this->warn('maintenance, assurances, dettes de l\'entreprise, notifications et justificatifs.');
-    $this->info('Conservés : '.Vehicle::count().' taxi(s), '.Driver::count().' chauffeur(s), affectations en cours, comptes, paramètres.');
+    $this->info('Conservés : '.Vehicle::count().' taxi(s), '.Driver::count().' chauffeur(s), '.User::count().' compte(s), affectations en cours, paramètres.');
 
     if (! $this->option('force') && ! $this->confirm('Confirmer l\'effacement définitif ?')) {
         $this->info('Annulé : rien n\'a été effacé.');
@@ -34,9 +34,6 @@ Artisan::command('taxi:reset-data {--force : Ne pas demander de confirmation}', 
 
     $counts = $reset();
     $this->table(['Données', 'Lignes effacées'], collect($counts)->map(fn ($n, $k) => [$k, $n])->values()->all());
-    if ($counts['comptes de démonstration'] === 0 && User::where('email', 'like', '%'.ResetOperationalData::DEMO_EMAIL_DOMAIN)->where('role', '!=', 'driver')->exists()) {
-        $this->warn('Comptes de démonstration conservés : aucun autre propriétaire actif. Créez votre compte (TAXI_ADMIN_EMAIL) puis relancez.');
-    }
     $this->info('Terminé. Vous pouvez saisir les données réelles.');
 
     return 0;

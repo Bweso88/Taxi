@@ -9,13 +9,14 @@ use App\Modules\Identity\Models\User;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Support\Facades\DB;
 
-it('efface toute l\'activité mais conserve taxis, chauffeurs, affectations en cours et comptes', function () {
+it('efface toute l\'activité mais conserve taxis, chauffeurs, affectations en cours et tous les comptes', function () {
     $owner = User::factory()->admin()->create(['email' => 'vrai.proprietaire@example.com']);
     $this->seed(DemoSeeder::class);
     $vehicles = Vehicle::count();
     $drivers = Driver::count();
     $current = VehicleAssignment::whereNull('ends_on')->count();
     $categories = ExpenseCategory::count();
+    $users = User::count();
 
     $this->artisan('taxi:reset-data')->expectsConfirmation('Confirmer l\'effacement définitif ?', 'yes')->assertSuccessful();
 
@@ -28,23 +29,13 @@ it('efface toute l\'activité mais conserve taxis, chauffeurs, affectations en c
         ->and(Driver::count())->toBe($drivers)
         ->and(VehicleAssignment::count())->toBe($current)
         ->and(ExpenseCategory::count())->toBe($categories)
-        ->and(User::where('role', 'driver')->count())->toBe($drivers)              // connexion des chauffeurs
-        ->and(User::where('email', 'like', '%@taxi-manager.test')->count())->toBe(0) // démo supprimée
-        ->and($owner->fresh())->not->toBeNull()
+        ->and(User::count())->toBe($users)                                          // aucun compte supprimé
+        ->and(User::where('email', 'demo.lecteur1@taxi-manager.test')->exists())->toBeTrue()
         ->and(DB::table('audit_logs')->where('action', 'reset')->count())->toBe(1);
 
     // L'application fonctionne normalement après la remise à zéro.
     actingAsAdmin($owner);
     $this->getJson('/api/v1/dashboard')->assertOk()->assertJsonPath('data.kpis.revenue_month', 0)->assertJsonPath('data.kpis.vehicles_total', $vehicles);
-});
-
-it('garde les comptes de démonstration s\'il n\'y a pas d\'autre propriétaire', function () {
-    $this->seed(DemoSeeder::class);
-    User::where('role', 'admin')->where('email', 'not like', '%@taxi-manager.test')->delete();
-
-    $this->artisan('taxi:reset-data', ['--force' => true])->assertSuccessful();
-
-    expect(User::where('email', 'demo.proprietaire@taxi-manager.test')->exists())->toBeTrue();
 });
 
 it('n\'efface rien sans confirmation', function () {
