@@ -1,5 +1,7 @@
 <?php
 
+use App\Modules\Core\Support\Files;
+
 return [
 
     /*
@@ -59,6 +61,9 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
+        // Buckets Laravel Cloud (ex. « private »), déclarés avec leur région.
+        ...Files::cloudDisks(env('LARAVEL_CLOUD_DISK_CONFIG')),
 
     ],
 

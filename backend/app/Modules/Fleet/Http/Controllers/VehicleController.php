@@ -4,6 +4,7 @@ namespace App\Modules\Fleet\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Http\Requests\PeriodRequest;
+use App\Modules\Core\Support\Files;
 use App\Modules\Core\Support\Period;
 use App\Modules\Fleet\Actions\ChangeVehicleStatus;
 use App\Modules\Fleet\Enums\VehicleStatus;
@@ -18,7 +19,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class VehicleController extends Controller
@@ -50,7 +50,7 @@ class VehicleController extends Controller
         $data = $request->safe()->except('photo');
         $data['status'] ??= VehicleStatus::Active->value;
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = $request->file('photo')->store('vehicles', config('taxi.files_disk'));
+            $data['photo_path'] = $request->file('photo')->store('vehicles', Files::diskName());
         }
 
         return VehicleResource::make(Vehicle::create($data)->load('currentAssignment.driver'));
@@ -68,7 +68,7 @@ class VehicleController extends Controller
         $this->authorize('update', Vehicle::class);
         $data = $request->safe()->except('photo');
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = $request->file('photo')->store('vehicles', config('taxi.files_disk'));
+            $data['photo_path'] = $request->file('photo')->store('vehicles', Files::diskName());
         }
         $vehicle->update($data);
 
@@ -106,7 +106,7 @@ class VehicleController extends Controller
     /** Photo du véhicule (lien signé fourni par VehicleResource). */
     public function photo(Vehicle $vehicle): StreamedResponse
     {
-        $disk = Storage::disk(config('taxi.files_disk'));
+        $disk = Files::disk();
         abort_unless($vehicle->photo_path && $disk->exists($vehicle->photo_path), 404);
 
         return $disk->response($vehicle->photo_path);

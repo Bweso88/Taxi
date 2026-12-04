@@ -3,8 +3,10 @@
 namespace App\Modules\Core\Actions;
 
 use App\Modules\Core\Models\AuditLog;
+use App\Modules\Core\Support\Files;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
+use Throwable;
 
 /**
  * Remise à zéro avant la saisie des données réelles.
@@ -50,10 +52,16 @@ class ResetOperationalData
             return $counts;
         });
 
-        // Justificatifs des dépenses effacées (les photos des taxis sont conservées).
-        $disk = Storage::disk(config('taxi.files_disk'));
-        $counts['justificatifs'] = count($disk->allFiles('receipts'));
-        $disk->deleteDirectory('receipts');
+        // Justificatifs des dépenses effacées (les photos des taxis sont conservées). Un problème de
+        // stockage est signalé sans annuler la remise à zéro, déjà enregistrée en base.
+        try {
+            $disk = Files::disk();
+            $counts['justificatifs'] = count($disk->allFiles('receipts'));
+            $disk->deleteDirectory('receipts');
+        } catch (Throwable $e) {
+            $counts['justificatifs'] = -1;
+            Log::warning('Remise à zéro : justificatifs non supprimés', ['error' => $e->getMessage()]);
+        }
 
         AuditLog::create([
             'action' => 'reset',

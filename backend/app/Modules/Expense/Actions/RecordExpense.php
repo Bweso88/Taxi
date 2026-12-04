@@ -2,6 +2,7 @@
 
 namespace App\Modules\Expense\Actions;
 
+use App\Modules\Core\Support\Files;
 use App\Modules\Core\Support\PeriodLock;
 use App\Modules\Expense\Enums\ExpenseGroup;
 use App\Modules\Expense\Models\Expense;
@@ -35,7 +36,7 @@ class RecordExpense
 
         $expense = new Expense([...$data, 'recorded_by' => $by->id]);
         if ($receipt) {
-            $expense->receipt_path = $receipt->store('receipts', config('taxi.files_disk'));
+            $expense->receipt_path = $receipt->store('receipts', Files::diskName());
         }
         if ($by->isAdmin()) {
             $expense->forceFill(['approved_by' => $by->id, 'approved_at' => now()]);

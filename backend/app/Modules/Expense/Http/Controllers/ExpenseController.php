@@ -4,6 +4,7 @@ namespace App\Modules\Expense\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Http\Requests\PeriodRequest;
+use App\Modules\Core\Support\Files;
 use App\Modules\Expense\Actions\ApproveExpense;
 use App\Modules\Expense\Actions\CancelExpense;
 use App\Modules\Expense\Actions\RecordExpense;
@@ -16,7 +17,6 @@ use App\Modules\Reporting\Services\FinanceSummary;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ExpenseController extends Controller
@@ -84,7 +84,7 @@ class ExpenseController extends Controller
     public function receipt(Expense $expense): StreamedResponse
     {
         $this->authorize('view', $expense);
-        $disk = Storage::disk(config('taxi.files_disk'));
+        $disk = Files::disk();
         abort_unless($expense->receipt_path && $disk->exists($expense->receipt_path), 404);
 
         return $disk->response($expense->receipt_path);

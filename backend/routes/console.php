@@ -34,6 +34,9 @@ Artisan::command('taxi:reset-data {--force : Ne pas demander de confirmation}', 
 
     $counts = $reset();
     $this->table(['Données', 'Lignes effacées'], collect($counts)->map(fn ($n, $k) => [$k, $n])->values()->all());
+    if ($counts['justificatifs'] === -1) {
+        $this->warn('Les données sont effacées, mais les fichiers justificatifs n\'ont pas pu être supprimés du stockage (voir les journaux).');
+    }
     $this->info('Terminé. Vous pouvez saisir les données réelles.');
 
     return 0;
