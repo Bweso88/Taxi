@@ -156,7 +156,7 @@ class _RevenueCard extends ConsumerWidget {
                 Wrap(
                   children: [
                     PlateText(r.vehicle.label, size: 13),
-                    Text(' · ${shortDate(r.date)}', style: const TextStyle(color: TmColors.textMuted, fontSize: 13)),
+                    Text(' · ${r.periodLabel}', style: const TextStyle(color: TmColors.textMuted, fontSize: 13)),
                   ],
                 ),
                 Text(r.driver.label, style: const TextStyle(fontSize: 13)),

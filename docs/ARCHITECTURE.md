@@ -122,6 +122,13 @@ Chaque recette a un montant généré et un montant remis. `Reste à remettre = 
 complément peut être enregistré ensuite. À la validation de la paie, le reste non remis devient une
 dette « Recette non remise » du chauffeur, donc il est compté **une seule fois**.
 
+**Remise d'enveloppes.** Chaque jour travaillé correspond à une enveloppe ; le chauffeur remet ses
+enveloppes en fin de semaine. Une recette couvre donc une période (du … au …, dans un même mois car la
+paie est mensuelle) avec un **nombre d'enveloppes** (= jours travaillés, au plus un par jour) et un
+montant total ; le contenu de chaque enveloppe n'est pas saisi. Deux recettes ne peuvent pas couvrir
+les mêmes jours. L'alerte « Enveloppes non remises » signale chaque taxi actif sans remise pour la
+semaine écoulée (lundi → dimanche). La saisie d'une seule journée reste possible.
+
 ### 4.3 Avance ≠ dépense : le compte du chauffeur
 
 ```

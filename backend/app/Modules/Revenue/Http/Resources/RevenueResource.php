@@ -16,6 +16,8 @@ class RevenueResource extends JsonResource
         return [
             'id' => $this->id,
             'date' => $this->date->toDateString(),
+            'period_start' => $this->period_start?->toDateString(),
+            'envelopes' => $this->envelopes,
             'vehicle' => ['id' => $this->vehicle_id, 'plate_number' => $this->vehicle?->plate_number],
             'driver' => ['id' => $this->driver_id, 'name' => $this->driver?->fullName()],
             'amount' => $this->amount,

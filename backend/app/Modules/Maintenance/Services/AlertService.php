@@ -90,17 +90,25 @@ class AlertService
     }
 
     /** Taxis en activité avec chauffeur, sans recette déclarée hier. */
+    /**
+     * Taxis en activité sans aucune remise d'enveloppes pour la semaine écoulée (lundi → dimanche).
+     * Les recettes sont remises en fin de semaine : on ne contrôle que les semaines terminées.
+     */
     public function missingDeclarations(): Collection
     {
-        $yesterday = Carbon::yesterday()->toDateString();
+        $weekStart = Carbon::today()->startOfWeek()->subWeek()->toDateString();
+        $weekEnd = Carbon::today()->startOfWeek()->subDay()->toDateString();
         $vehicles = Vehicle::with('currentAssignment.driver')->where('status', VehicleStatus::Active)
-            ->whereHas('currentAssignment', fn ($q) => $q->where('starts_on', '<=', $yesterday))
-            ->whereDoesntHave('revenues', fn ($q) => $q->whereNull('cancelled_at')->whereDate('date', $yesterday))
+            ->whereHas('currentAssignment', fn ($q) => $q->where('starts_on', '<=', $weekEnd))
+            ->whereDoesntHave('revenues', fn ($q) => $q->whereNull('cancelled_at')
+                ->where('date', '>=', $weekStart)->whereRaw('COALESCE(period_start, date) <= ?', [$weekEnd]))
             ->get();
 
+        $label = 'du '.Carbon::parse($weekStart)->format('d/m').' au '.Carbon::parse($weekEnd)->format('d/m');
+
         return $vehicles->map(fn (Vehicle $v) => $this->alert('missing_revenue', 'warning',
-            "Recette non déclarée · {$v->plate_number}",
-            'Aucune recette pour hier ('.$v->currentAssignment->driver->fullName().')', vehicleId: $v->id, keyExtra: $yesterday));
+            "Enveloppes non remises · {$v->plate_number}",
+            "Semaine {$label} ({$v->currentAssignment->driver->fullName()})", vehicleId: $v->id, keyExtra: $weekStart));
     }
 
     public function pendingDeclarations(): Collection

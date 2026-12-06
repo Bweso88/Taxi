@@ -13,6 +13,7 @@ use App\Modules\Revenue\Enums\RevenueStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Recette d'une journée : distingue la recette générée (amount) de l'argent
@@ -27,7 +28,7 @@ class DailyRevenue extends Model
     use Auditable, Cancellable;
 
     protected $fillable = [
-        'date', 'vehicle_id', 'driver_id', 'amount', 'remitted_amount', 'commission_rate', 'start_mileage',
+        'date', 'period_start', 'vehicle_id', 'driver_id', 'amount', 'remitted_amount', 'envelopes', 'commission_rate', 'start_mileage',
         'end_mileage', 'comment', 'status', 'recorded_by',
     ];
 
@@ -37,6 +38,8 @@ class DailyRevenue extends Model
             'date' => DateOnly::class,
             'amount' => 'integer',
             'remitted_amount' => 'integer',
+            'period_start' => DateOnly::class,
+            'envelopes' => 'integer',
             'commission_rate' => 'decimal:2',
             'start_mileage' => 'integer',
             'end_mileage' => 'integer',
@@ -70,6 +73,17 @@ class DailyRevenue extends Model
     public function recorder(): BelongsTo
     {
         return $this->belongsTo(User::class, 'recorded_by');
+    }
+
+    /** Premier jour couvert (remise d'enveloppes d'une semaine) ; = date pour une journée. */
+    public function startDate(): Carbon
+    {
+        return $this->period_start ?? $this->date;
+    }
+
+    public function isPeriod(): bool
+    {
+        return $this->period_start !== null && ! $this->period_start->isSameDay($this->date);
     }
 
     /** Montant restant à remettre par le chauffeur. */

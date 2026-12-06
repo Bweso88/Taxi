@@ -54,7 +54,8 @@ class PayrollCalculator
             driverId: $driver->id,
             grossRevenue: (int) $validated->sum('amount'),
             remitted: (int) $validated->sum('remitted_amount'),
-            workedDays: $validated->unique(fn ($r) => $r->date->toDateString())->count(),
+            // Une enveloppe par jour travaillé.
+            workedDays: (int) $validated->sum('envelopes'),
             rates: $rates,
             commission: $commission,
             unremitted: $unremitted,

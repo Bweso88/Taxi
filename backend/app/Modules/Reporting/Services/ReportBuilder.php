@@ -2,7 +2,6 @@
 
 namespace App\Modules\Reporting\Services;
 
-use App\Modules\Core\Casts\DateOnly;
 use App\Modules\Core\Support\Period;
 use App\Modules\DriverAccount\Enums\TransactionType;
 use App\Modules\DriverAccount\Models\DriverTransaction;
@@ -29,7 +28,7 @@ use InvalidArgumentException;
 class ReportBuilder
 {
     public const TYPES = [
-        'daily_revenues' => 'Rapport journalier des recettes',
+        'daily_revenues' => 'Remises de recettes (enveloppes)',
         'monthly_revenues' => 'Rapport mensuel des recettes',
         'annual' => 'Rapport annuel',
         'expenses' => 'Rapport des dépenses',
@@ -76,6 +75,8 @@ class ReportBuilder
             ->orderBy('date')->orderBy('vehicle_id')->get()
             ->map(fn (DailyRevenue $r) => [
                 'date' => $r->date->toDateString(),
+                'period' => $r->isPeriod() ? 'Du '.$r->startDate()->format('d/m').' au '.$r->date->format('d/m') : 'Journée',
+                'envelopes' => $r->envelopes,
                 'vehicle' => $r->vehicle?->plate_number,
                 'driver' => $r->driver?->fullName(),
                 'amount' => $r->amount,
@@ -86,7 +87,9 @@ class ReportBuilder
             ])->all();
 
         return [[
-            'date' => ['label' => 'Date', 'type' => DateOnly::class],
+            'date' => ['label' => 'Remise', 'type' => 'date'],
+            'period' => ['label' => 'Période', 'type' => 'text'],
+            'envelopes' => ['label' => 'Env.', 'type' => 'number'],
             'vehicle' => ['label' => 'Véhicule', 'type' => 'text'],
             'driver' => ['label' => 'Chauffeur', 'type' => 'text'],
             'amount' => ['label' => 'Recette', 'type' => 'money'],
@@ -94,7 +97,7 @@ class ReportBuilder
             'outstanding' => ['label' => 'Reste', 'type' => 'money'],
             'driver_share' => ['label' => 'Part chauffeur', 'type' => 'money'],
             'distance' => ['label' => 'Km', 'type' => 'number'],
-        ], $rows, $this->sumColumns($rows, ['amount', 'remitted', 'outstanding', 'driver_share', 'distance'])];
+        ], $rows, $this->sumColumns($rows, ['envelopes', 'amount', 'remitted', 'outstanding', 'driver_share', 'distance'])];
     }
 
     private function monthlyRevenues(string $from, string $to, array $filters): array
@@ -107,7 +110,7 @@ class ReportBuilder
         $totals = $this->summary->totals($from, $to, $filters);
 
         return [[
-            'date' => ['label' => 'Jour', 'type' => DateOnly::class],
+            'date' => ['label' => 'Jour', 'type' => 'date'],
             'amount' => ['label' => 'Recettes', 'type' => 'money'],
         ], $rows, ['date' => 'Total', 'amount' => $totals['revenue']]];
     }
@@ -154,7 +157,7 @@ class ReportBuilder
             ])->all();
 
         return [[
-            'date' => ['label' => 'Date', 'type' => DateOnly::class],
+            'date' => ['label' => 'Date', 'type' => 'date'],
             'vehicle' => ['label' => 'Véhicule', 'type' => 'text'],
             'group' => ['label' => 'Catégorie', 'type' => 'text'],
             'label' => ['label' => 'Désignation', 'type' => 'text'],
@@ -309,7 +312,7 @@ class ReportBuilder
             ])->all();
 
         return [[
-            'date' => ['label' => 'Date', 'type' => DateOnly::class],
+            'date' => ['label' => 'Date', 'type' => 'date'],
             'driver' => ['label' => 'Chauffeur', 'type' => 'text'],
             'type' => ['label' => 'Type', 'type' => 'text'],
             'reason' => ['label' => 'Motif', 'type' => 'text'],
@@ -361,7 +364,7 @@ class ReportBuilder
             ])->all();
 
         return [[
-            'date' => ['label' => 'Date', 'type' => DateOnly::class],
+            'date' => ['label' => 'Date', 'type' => 'date'],
             'receipt' => ['label' => 'Reçu', 'type' => 'text'],
             'driver' => ['label' => 'Chauffeur', 'type' => 'text'],
             'period' => ['label' => 'Mois payé', 'type' => 'text'],
@@ -406,7 +409,7 @@ class ReportBuilder
         })->filter(fn ($r) => $r['remitted'] || $r['repayments'] || $r['expenses'] || $r['advances'] || $r['payments'] || $r['loans'])->values()->all();
 
         return [[
-            'date' => ['label' => 'Date', 'type' => DateOnly::class],
+            'date' => ['label' => 'Date', 'type' => 'date'],
             'remitted' => ['label' => 'Recettes remises', 'type' => 'money'],
             'repayments' => ['label' => 'Rembours.', 'type' => 'money'],
             'expenses' => ['label' => 'Dépenses', 'type' => 'money'],

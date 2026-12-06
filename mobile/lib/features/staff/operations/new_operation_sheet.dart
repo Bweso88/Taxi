@@ -32,8 +32,8 @@ Future<void> showNewOperationSheet(BuildContext context, WidgetRef ref, {require
               ),
               _tile(
                 Icons.payments_outlined,
-                'Recette du jour',
-                'Montant généré et montant remis',
+                'Remise d\'enveloppes',
+                'Recettes de la semaine (ou d\'une journée)',
                 () => go('/staff/revenues/new'),
               ),
               _tile(

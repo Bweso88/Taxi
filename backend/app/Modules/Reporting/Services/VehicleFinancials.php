@@ -24,11 +24,11 @@ class VehicleFinancials
             ->sum(fn ($d) => $d->daysWithin($start, $end));
 
         $workedDays = DailyRevenue::active()->validated()->where('vehicle_id', $vehicle->id)
-            ->between($from, $to)->distinct()->count('date');
+            ->between($from, $to)->sum('envelopes');
 
         return [
             ...$totals,
-            'worked_days' => $workedDays,
+            'worked_days' => (int) $workedDays,
             'downtime_days' => (int) $downtimeDays,
             // Objet JSON même vide (« {} » et non « [] »).
             'expenses_by_group' => (object) $this->summary->expensesByGroup($from, $to, ['vehicle_id' => $vehicle->id])->all(),

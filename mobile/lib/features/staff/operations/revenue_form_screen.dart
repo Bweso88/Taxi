@@ -26,7 +26,27 @@ class _RevenueFormScreenState extends ConsumerState<RevenueFormScreen> with ApiF
   final _startKm = TextEditingController();
   final _endKm = TextEditingController();
   final _comment = TextEditingController();
-  DateTime _date = DateTime.now();
+
+  /// Remise d'enveloppes de la semaine (par défaut) ou recette d'une seule journée.
+  bool _weekly = true;
+  late DateTime _date = _defaultEnd();
+  late DateTime _start = _defaultStart(_date);
+  final _envelopes = TextEditingController();
+
+  /// Fin par défaut : dernier dimanche (semaine écoulée) ; aujourd'hui si on est dimanche.
+  static DateTime _defaultEnd() {
+    final today = DateTime.now();
+    final d = DateTime(today.year, today.month, today.day);
+    return d.weekday == DateTime.sunday ? d : d.subtract(Duration(days: d.weekday));
+  }
+
+  /// Début par défaut : le lundi de la même semaine, sans sortir du mois (la paie est mensuelle).
+  static DateTime _defaultStart(DateTime end) {
+    final monday = end.subtract(Duration(days: end.weekday - 1));
+    return monday.month == end.month ? monday : DateTime(end.year, end.month, 1);
+  }
+
+  int get _days => _date.difference(_start).inDays + 1;
   int? _vehicleId;
   int? _driverId;
   bool _remittedTouched = false;
@@ -41,6 +61,8 @@ class _RevenueFormScreenState extends ConsumerState<RevenueFormScreen> with ApiF
     final ok = await submit(() async {
       await ref.read(staffRepositoryProvider).recordRevenue({
         'date': isoDate(_date),
+        'period_start': _weekly ? isoDate(_start) : null,
+        'envelopes': _weekly ? (parseIntOrNull(_envelopes.text) ?? _days) : 1,
         'vehicle_id': _vehicleId,
         'driver_id': _driverId,
         'amount': parseIntOrNull(_amount.text),
@@ -52,7 +74,7 @@ class _RevenueFormScreenState extends ConsumerState<RevenueFormScreen> with ApiF
     });
     if (ok && mounted) {
       refreshFinancialData(ref);
-      showSuccess(context, 'Recette enregistrée');
+      showSuccess(context, _weekly ? 'Remise d\'enveloppes enregistrée' : 'Recette enregistrée');
       context.pop();
     }
   }
@@ -70,16 +92,59 @@ class _RevenueFormScreenState extends ConsumerState<RevenueFormScreen> with ApiF
     final driverShare = (amountValue * rate / 100).round();
 
     return FormPage(
-      title: 'Recette du jour',
+      title: _weekly ? 'Remise d\'enveloppes' : 'Recette du jour',
       formKey: formKey,
       children: [
         ?errorBanner(),
-        DateField(
-          label: 'Date *',
-          value: _date,
-          errorText: fieldError('date'),
-          onChanged: (d) => setState(() => _date = d),
+        SegmentedButton<bool>(
+          showSelectedIcon: false,
+          segments: const [
+            ButtonSegment(value: true, label: Text('Enveloppes (semaine)')),
+            ButtonSegment(value: false, label: Text('Une journée')),
+          ],
+          selected: {_weekly},
+          onSelectionChanged: (s) => setState(() => _weekly = s.first),
         ),
+        if (_weekly) ...[
+          Row(
+            children: [
+              Expanded(
+                child: DateField(
+                  label: 'Du *',
+                  value: _start,
+                  errorText: fieldError('period_start'),
+                  onChanged: (d) => setState(() {
+                    _start = d;
+                    if (_date.isBefore(d)) _date = d;
+                  }),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: DateField(
+                  label: 'Au *',
+                  value: _date,
+                  errorText: fieldError('date'),
+                  onChanged: (d) => setState(() {
+                    _date = d;
+                    if (_start.isAfter(d)) _start = d;
+                  }),
+                ),
+              ),
+            ],
+          ),
+          NumberField(
+            controller: _envelopes,
+            label: 'Nombre d\'enveloppes (vide = $_days, une par jour)',
+            errorText: fieldError('envelopes'),
+          ),
+        ] else
+          DateField(
+            label: 'Date *',
+            value: _date,
+            errorText: fieldError('date'),
+            onChanged: (d) => setState(() => _date = d),
+          ),
         DropdownButtonFormField<int>(
           isExpanded: true,
           initialValue: _vehicleId,
@@ -111,7 +176,7 @@ class _RevenueFormScreenState extends ConsumerState<RevenueFormScreen> with ApiF
         ),
         AmountField(
           controller: _amount,
-          label: 'Recette du jour *',
+          label: _weekly ? 'Montant total des enveloppes *' : 'Recette du jour *',
           errorText: fieldError('amount'),
           onChanged: (v) => setState(() {
             if (!_remittedTouched) _remitted.text = v;

@@ -83,7 +83,7 @@ class FinanceSummary
     {
         $groups = $this->revenueGroups($from, $to, [], ['driver_id', 'commission_rate'])->groupBy('driver_id');
         $days = DailyRevenue::active()->validated()->between($from, $to)
-            ->groupBy('driver_id')->select('driver_id', DB::raw('COUNT(DISTINCT date) as days'))->pluck('days', 'driver_id');
+            ->groupBy('driver_id')->select('driver_id', DB::raw('SUM(envelopes) as days'))->pluck('days', 'driver_id');
 
         return $groups->map(fn ($g, $driverId) => [
             'revenue' => (int) $g->sum('revenue'),

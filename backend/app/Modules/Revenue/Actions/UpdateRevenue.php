@@ -19,7 +19,10 @@ class UpdateRevenue
             throw ValidationException::withMessages(['remitted_amount' => 'Le montant remis ne peut pas dépasser la recette.']);
         }
 
-        $revenue->update(array_intersect_key($data, array_flip(['amount', 'remitted_amount', 'start_mileage', 'end_mileage', 'comment'])));
+        if (isset($data['envelopes'])) {
+            RecordRevenue::coverage(['date' => $revenue->date->toDateString(), 'period_start' => $revenue->startDate()->toDateString(), 'envelopes' => $data['envelopes']]);
+        }
+        $revenue->update(array_intersect_key($data, array_flip(['amount', 'remitted_amount', 'envelopes', 'start_mileage', 'end_mileage', 'comment'])));
 
         return $revenue;
     }

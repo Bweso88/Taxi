@@ -188,6 +188,8 @@ class Revenue {
     required this.commissionRate,
     required this.status,
     required this.statusLabel,
+    this.periodStart,
+    this.envelopes = 1,
     this.distance,
     this.comment,
     this.startMileage,
@@ -207,6 +209,8 @@ class Revenue {
     commissionRate: asDouble(j['commission_rate']) ?? 25,
     status: j['status'] as String,
     statusLabel: j['status_label'] as String,
+    periodStart: j['period_start'] as String?,
+    envelopes: j['envelopes'] == null ? 1 : asInt(j['envelopes']),
     distance: j['distance'] == null ? null : asInt(j['distance']),
     comment: j['comment'] as String?,
     startMileage: j['start_mileage'] == null ? null : asInt(j['start_mileage']),
@@ -229,6 +233,17 @@ class Revenue {
   final String? comment;
   final int? startMileage;
   final int? endMileage;
+
+  /// Premier jour couvert par une remise d'enveloppes (null = une seule journée).
+  final String? periodStart;
+  final int envelopes;
+
+  bool get isPeriod => periodStart != null && periodStart != date;
+
+  /// « Sem. du 7 au 13 déc. · 6 enveloppes » ou « 28 nov. ».
+  String get periodLabel => isPeriod
+      ? 'Du ${shortDate(periodStart)} au ${shortDate(date)} · $envelopes enveloppe${envelopes > 1 ? 's' : ''}'
+      : shortDate(date);
 
   bool get isDeclared => status == 'declared';
   bool get isCancelled => status == 'cancelled';

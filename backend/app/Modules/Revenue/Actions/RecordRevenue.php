@@ -10,6 +10,7 @@ use App\Modules\Fleet\Models\VehicleAssignment;
 use App\Modules\Identity\Models\User;
 use App\Modules\Revenue\Enums\RevenueStatus;
 use App\Modules\Revenue\Models\DailyRevenue;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -37,21 +38,31 @@ class RecordRevenue
 
         PeriodLock::assertOpen($data['date'], $driver->id);
 
+        [$start, $envelopes] = self::coverage($data);
+
         $remitted = (int) ($data['remitted_amount'] ?? 0);
         if ($remitted > (int) $data['amount']) {
             throw ValidationException::withMessages(['remitted_amount' => 'Le montant remis ne peut pas dépasser la recette.']);
         }
 
-        return DB::transaction(function () use ($data, $by, $status, $vehicle, $driver, $remitted) {
-            $duplicate = DailyRevenue::active()
+        return DB::transaction(function () use ($data, $by, $status, $vehicle, $driver, $remitted, $start, $envelopes) {
+            // Pas deux recettes pour les mêmes jours (journée ou semaine) d'un chauffeur sur un taxi.
+            $overlap = DailyRevenue::active()
                 ->where('vehicle_id', $vehicle->id)->where('driver_id', $driver->id)
-                ->whereDate('date', $data['date'])->lockForUpdate()->exists();
-            if ($duplicate) {
-                throw ValidationException::withMessages(['date' => 'Une recette existe déjà pour ce chauffeur, ce véhicule et cette date.']);
+                ->where('date', '>=', $start)
+                ->whereRaw('COALESCE(period_start, date) <= ?', [$data['date']])
+                ->lockForUpdate()->first();
+            if ($overlap) {
+                $label = $overlap->isPeriod()
+                    ? 'du '.$overlap->startDate()->format('d/m/Y').' au '.$overlap->date->format('d/m/Y')
+                    : 'du '.$overlap->date->format('d/m/Y');
+                throw ValidationException::withMessages(['date' => "Une recette existe déjà pour ce chauffeur et ce taxi sur ces jours ({$label})."]);
             }
 
             $revenue = new DailyRevenue([
                 'date' => $data['date'],
+                'period_start' => $start === $data['date'] ? null : $start,
+                'envelopes' => $envelopes,
                 'vehicle_id' => $vehicle->id,
                 'driver_id' => $driver->id,
                 'amount' => (int) $data['amount'],
@@ -74,6 +85,32 @@ class RecordRevenue
 
             return $revenue;
         });
+    }
+
+    /**
+     * Période couverte et nombre d'enveloppes. Une remise couvre au plus 31 jours d'un même mois
+     * (la paie est mensuelle) ; le nombre d'enveloppes ne peut pas dépasser le nombre de jours.
+     *
+     * @return array{0: string, 1: int}
+     */
+    public static function coverage(array $data): array
+    {
+        $end = Carbon::parse($data['date'])->toDateString();
+        $start = isset($data['period_start']) ? Carbon::parse($data['period_start'])->toDateString() : $end;
+        if ($start > $end) {
+            throw ValidationException::withMessages(['period_start' => 'Le premier jour doit précéder le dernier jour.']);
+        }
+        if (substr($start, 0, 7) !== substr($end, 0, 7)) {
+            throw ValidationException::withMessages(['period_start' => 'Une remise ne peut pas couvrir deux mois (la paie est mensuelle) : '
+                .'enregistrez une remise jusqu\'au '.Carbon::parse($start)->endOfMonth()->format('d/m').', puis une autre à partir du '.Carbon::parse($end)->startOfMonth()->format('d/m').'.']);
+        }
+        $days = (int) Carbon::parse($start)->diffInDays(Carbon::parse($end)) + 1;
+        $envelopes = (int) ($data['envelopes'] ?? $days);
+        if ($envelopes < 1 || $envelopes > $days) {
+            throw ValidationException::withMessages(['envelopes' => "Le nombre d'enveloppes doit être compris entre 1 et {$days} (une par jour)."]);
+        }
+
+        return [$start, $envelopes];
     }
 
     private function assignedDriverId(Vehicle $vehicle, string $date): ?int

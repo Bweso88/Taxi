@@ -110,6 +110,9 @@ void main() {
     await pumpWithApi(tester, const RevenueFormScreen(vehicleId: 1), api);
     await tester.pumpAndSettle();
 
+    // Saisie d'une seule journée.
+    await tester.tap(find.text('Une journée'));
+    await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextFormField, 'Recette du jour *'), '45000');
     await tester.pumpAndSettle();
     expect(find.text(fcfa(11250)), findsOneWidget); // part chauffeur 25 %
@@ -119,7 +122,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(fcfa(5000)), findsOneWidget); // reste à remettre
 
-    await tester.ensureVisible(find.text('Enregistrer la recette'));
+    await tester.scrollUntilVisible(
+      find.text('Enregistrer la recette'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enregistrer la recette'));
     await tester.pumpAndSettle();
@@ -127,5 +134,32 @@ void main() {
     expect(call, contains('"amount":45000'));
     expect(call, contains('"remitted_amount":40000'));
     expect(call, contains('"vehicle_id":1'));
+  });
+
+  testWidgets('remise d\'enveloppes de la semaine : période et nombre d\'enveloppes envoyés', (tester) async {
+    api.routes['POST /revenues'] = () => {'data': (fixture('revenues')['data'] as List).first};
+    await pumpWithApi(tester, const RevenueFormScreen(vehicleId: 1), api);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Remise d\'enveloppes'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextFormField, 'Montant total des enveloppes *'), '270000');
+    await tester.enterText(
+      find.byWidgetPredicate((w) => w is TextField && (w.decoration?.labelText ?? '').startsWith('Nombre d')),
+      '6',
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Enregistrer la recette'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enregistrer la recette'));
+    await tester.pumpAndSettle();
+
+    final call = api.calls.lastWhere((c) => c.startsWith('POST /revenues'));
+    expect(call, contains('"period_start":'));
+    expect(call, contains('"envelopes":6'));
+    expect(call, contains('"amount":270000'));
   });
 }
