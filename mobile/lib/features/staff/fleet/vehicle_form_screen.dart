@@ -165,14 +165,31 @@ class _VehicleFormScreenState extends ConsumerState<VehicleFormScreen> with ApiF
           required: false,
           errorText: fieldError('purchase_price'),
         ),
-        OutlinedButton.icon(
-          onPressed: () async {
-            final file = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 80);
-            if (file != null) setState(() => _photoPath = file.path);
-          },
-          icon: const Icon(Icons.photo_camera_outlined),
-          label: Text(_photoPath == null ? 'Ajouter une photo' : 'Photo sélectionnée ✓'),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  final file = await ImagePicker().pickImage(
+                    source: ImageSource.gallery,
+                    maxWidth: 1600,
+                    imageQuality: 80,
+                  );
+                  if (file != null) setState(() => _photoPath = file.path);
+                },
+                icon: const Icon(Icons.photo_camera_outlined),
+                label: Text(_photoPath == null ? 'Ajouter une photo' : 'Photo sélectionnée ✓'),
+              ),
+            ),
+            if (_photoPath != null)
+              IconButton(
+                tooltip: 'Retirer la photo',
+                onPressed: () => setState(() => _photoPath = null),
+                icon: const Icon(Icons.close),
+              ),
+          ],
         ),
+        if (fieldError('photo') != null) ErrorBanner(fieldError('photo')!),
         TextFormField(
           controller: _notes,
           maxLines: 3,

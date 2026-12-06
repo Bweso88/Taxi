@@ -50,7 +50,7 @@ class VehicleController extends Controller
         $data = $request->safe()->except('photo');
         $data['status'] ??= VehicleStatus::Active->value;
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = $request->file('photo')->store('vehicles', Files::diskName());
+            $data['photo_path'] = Files::store($request->file('photo'), 'vehicles', 'photo');
         }
 
         return VehicleResource::make(Vehicle::create($data)->load('currentAssignment.driver'));
@@ -68,7 +68,7 @@ class VehicleController extends Controller
         $this->authorize('update', Vehicle::class);
         $data = $request->safe()->except('photo');
         if ($request->hasFile('photo')) {
-            $data['photo_path'] = $request->file('photo')->store('vehicles', Files::diskName());
+            $data['photo_path'] = Files::store($request->file('photo'), 'vehicles', 'photo');
         }
         $vehicle->update($data);
 

@@ -36,7 +36,7 @@ class RecordExpense
 
         $expense = new Expense([...$data, 'recorded_by' => $by->id]);
         if ($receipt) {
-            $expense->receipt_path = $receipt->store('receipts', Files::diskName());
+            $expense->receipt_path = Files::store($receipt, 'receipts', 'receipt');
         }
         if ($by->isAdmin()) {
             $expense->forceFill(['approved_by' => $by->id, 'approved_at' => now()]);

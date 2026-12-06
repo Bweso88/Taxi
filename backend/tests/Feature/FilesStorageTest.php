@@ -35,3 +35,17 @@ it('garde la photo du véhicule privée, accessible par lien signé', function (
     $this->get($url)->assertOk();
     $this->get(strtok($url, '?'))->assertForbidden();
 });
+
+it('renvoie un message clair si le stockage refuse le fichier, au lieu d\'une erreur 500', function () {
+    Storage::shouldReceive('disk')->andThrow(new RuntimeException('Missing region'));
+    actingAsAdmin();
+
+    $this->post('/api/v1/vehicles', [
+        'plate_number' => 'TX-101-AA', 'brand' => 'Toyota', 'model' => 'Corolla', 'fuel_type' => 'essence',
+        'photo' => UploadedFile::fake()->image('taxi.jpg'),
+    ], ['Accept' => 'application/json'])->assertUnprocessable()->assertJsonValidationErrors('photo');
+});
+
+it('diagnostique le stockage avec taxi:check-storage', function () {
+    $this->artisan('taxi:check-storage')->expectsOutputToContain('Stockage OK')->assertSuccessful();
+});

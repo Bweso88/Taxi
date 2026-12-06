@@ -1,6 +1,7 @@
 <?php
 
 use App\Modules\Core\Actions\ResetOperationalData;
+use App\Modules\Core\Support\Files;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Identity\Models\User;
@@ -41,3 +42,30 @@ Artisan::command('taxi:reset-data {--force : Ne pas demander de confirmation}', 
 
     return 0;
 })->purpose('Efface toute l\'activité en conservant taxis et chauffeurs');
+
+// Diagnostic du stockage des fichiers (justificatifs, photos) : écrit, relit et supprime un fichier test.
+// N'affiche aucune clé secrète.
+Artisan::command('taxi:check-storage', function () {
+    $name = Files::diskName();
+    $config = config("filesystems.disks.{$name}", []);
+    $this->info("Disque : {$name} · pilote : ".($config['driver'] ?? 'non défini'));
+    if (($config['driver'] ?? null) === 's3') {
+        $this->line('Bucket : '.(empty($config['bucket']) ? 'MANQUANT' : 'défini').' · région : '.($config['region'] ?? 'MANQUANTE')
+            .' · endpoint : '.(parse_url($config['endpoint'] ?? '', PHP_URL_HOST) ?: 'par défaut (AWS)')
+            .' · clés : '.(empty($config['key']) || empty($config['secret']) ? 'MANQUANTES' : 'définies'));
+    }
+    $path = 'diagnostic/test-'.now()->format('YmdHis').'.txt';
+    try {
+        $disk = Files::disk();
+        $disk->put($path, 'TAXI MANAGER');
+        $ok = $disk->get($path) === 'TAXI MANAGER';
+        $disk->delete($path);
+        $ok ? $this->info('Stockage OK : écriture, lecture et suppression réussies.') : $this->error('Lecture incorrecte du fichier test.');
+
+        return $ok ? 0 : 1;
+    } catch (Throwable $e) {
+        $this->error('Échec : '.class_basename($e).' — '.mb_substr($e->getMessage(), 0, 500));
+
+        return 1;
+    }
+})->purpose('Vérifie le stockage des fichiers (justificatifs, photos)');

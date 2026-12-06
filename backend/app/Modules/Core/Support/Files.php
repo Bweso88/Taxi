@@ -3,7 +3,11 @@
 namespace App\Modules\Core\Support;
 
 use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * Disque des fichiers de l'application (justificatifs, photos).
@@ -36,7 +40,8 @@ final class Files
                 'url' => $entry['url'] ?? null,
                 'endpoint' => $entry['endpoint'] ?? null,
                 'use_path_style_endpoint' => (bool) ($entry['use_path_style_endpoint'] ?? false),
-                'visibility' => 'private',
+                // Pas de « visibility » : aucun en-tête ACL n'est envoyé (Cloudflare R2 ne gère pas les ACL ;
+                // le bucket est privé et les fichiers sont servis par l'API).
                 'throw' => true,
                 'report' => false,
             ];
@@ -60,5 +65,26 @@ final class Files
     public static function disk(): Filesystem
     {
         return Storage::disk(self::diskName());
+    }
+
+    /**
+     * Enregistre un fichier envoyé. En cas d'échec du stockage, l'erreur est journalisée et un message
+     * clair est renvoyé sur le champ concerné (au lieu d'une erreur 500 « service indisponible »).
+     */
+    public static function store(UploadedFile $file, string $directory, string $field): string
+    {
+        try {
+            $path = $file->store($directory, self::diskName());
+        } catch (Throwable $e) {
+            Log::error('Enregistrement de fichier impossible', ['disk' => config('taxi.files_disk'), 'error' => $e->getMessage()]);
+            $path = false;
+        }
+        if (! $path) {
+            throw ValidationException::withMessages([
+                $field => 'Le fichier n\'a pas pu être enregistré (stockage indisponible). Réessayez sans le fichier ; le propriétaire peut lancer « php artisan taxi:check-storage » pour le diagnostic.',
+            ]);
+        }
+
+        return $path;
     }
 }
