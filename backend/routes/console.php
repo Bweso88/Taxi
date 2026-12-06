@@ -48,6 +48,9 @@ Artisan::command('taxi:reset-data {--force : Ne pas demander de confirmation}', 
 Artisan::command('taxi:check-storage', function () {
     $name = Files::diskName();
     $config = config("filesystems.disks.{$name}", []);
+    $cloud = array_keys(Files::cloudDisks(env('LARAVEL_CLOUD_DISK_CONFIG')));
+    $this->line('TAXI_FILES_DISK : '.(env('TAXI_FILES_DISK') ?: 'non défini').' · FILESYSTEM_DISK : '.(env('FILESYSTEM_DISK') ?: 'non défini')
+        .' · buckets Laravel Cloud : '.($cloud ? implode(', ', $cloud) : 'aucun'));
     $this->info("Disque : {$name} · pilote : ".($config['driver'] ?? 'non défini'));
     if (($config['driver'] ?? null) === 's3') {
         $this->line('Bucket : '.(empty($config['bucket']) ? 'MANQUANT' : 'défini').' · région : '.($config['region'] ?? 'MANQUANTE')
