@@ -20,3 +20,17 @@ it('complète la région d\'un disque S3 déclaré sans elle', function () {
         ->and(config('filesystems.disks.private.region'))->toBe('auto');
     Storage::forgetDisk('private');
 });
+
+it('bascule sur le bucket Laravel Cloud si le disque choisi est un S3 sans bucket', function () {
+    $json = '[{"disk":"private","access_key_id":"id","access_key_secret":"s","bucket":"fls-1","default_region":"auto","endpoint":"https:\/\/r2.example"}]';
+    putenv("LARAVEL_CLOUD_DISK_CONFIG={$json}");
+    config([
+        'taxi.files_disk' => 's3',
+        'filesystems.disks.s3' => ['driver' => 's3', 'bucket' => null],
+        'filesystems.disks.private' => Files::cloudDisks($json)['private'],
+        'filesystems.default' => 'private',
+    ]);
+
+    expect(Files::diskName())->toBe('private');
+    putenv('LARAVEL_CLOUD_DISK_CONFIG');
+});

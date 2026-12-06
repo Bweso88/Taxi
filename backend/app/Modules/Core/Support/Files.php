@@ -50,10 +50,21 @@ final class Files
         return $disks;
     }
 
-    /** Nom du disque, après avoir complété une éventuelle configuration S3 sans région. */
+    /**
+     * Nom du disque, après avoir complété une éventuelle configuration S3 sans région.
+     * Si le disque choisi est un S3 sans bucket (ex. TAXI_FILES_DISK=s3 sans variables AWS_*), le
+     * bucket Laravel Cloud est utilisé à la place.
+     */
     public static function diskName(): string
     {
         $name = config('taxi.files_disk');
+        if (config("filesystems.disks.{$name}.driver") === 's3' && ! config("filesystems.disks.{$name}.bucket")) {
+            $cloud = array_keys(self::cloudDisks(env('LARAVEL_CLOUD_DISK_CONFIG')));
+            $fallback = in_array(config('filesystems.default'), $cloud, true) ? config('filesystems.default') : ($cloud[0] ?? null);
+            if ($fallback && config("filesystems.disks.{$fallback}.bucket")) {
+                $name = $fallback;
+            }
+        }
         if (config("filesystems.disks.{$name}.driver") === 's3' && ! config("filesystems.disks.{$name}.region")) {
             config(["filesystems.disks.{$name}.region" => 'auto']);
             Storage::forgetDisk($name);
