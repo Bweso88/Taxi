@@ -24,6 +24,7 @@ class AppUser {
     this.phone,
     this.driver,
     this.managerPhone,
+    this.trackingEnabled = false,
   });
 
   factory AppUser.fromProfile(Json json) {
@@ -37,6 +38,7 @@ class AppUser {
       phone: user['phone'] as String?,
       driver: json['driver'] == null ? null : Driver.fromJson(asJson(json['driver'])),
       managerPhone: settings['manager_phone'] as String?,
+      trackingEnabled: settings['tracking_enabled'] == true,
     );
   }
 
@@ -47,6 +49,9 @@ class AppUser {
   final String? phone;
   final Driver? driver;
   final String? managerPhone;
+
+  /// Suivi de position des chauffeurs activé par le propriétaire.
+  final bool trackingEnabled;
 
   bool get isStaff => role != AppRole.driver;
   bool get isAdmin => role == AppRole.admin;

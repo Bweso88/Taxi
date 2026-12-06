@@ -200,6 +200,18 @@ change pas le résultat), mais il sort de la caisse (colonne « Remb. emprunts �
 Les intérêts (total − capital) sont affichés comme charge financière de la dette. Gestion réservée au
 propriétaire ; consultation par le gestionnaire et les lecteurs.
 
+### 4.8 bis Suivi de position des chauffeurs (désactivé par défaut)
+
+Module `Tracking`. Interrupteur `tracking_enabled` (paramètre, `'0'` par défaut) réservé au
+propriétaire ; tant qu'il est à `'0'`, l'interface est masquée et l'API répond 403. Règles :
+- le chauffeur donne son **accord explicite** une fois (`drivers.tracking_consent_at`) ;
+- la position n'est envoyée **que pendant le service** (`driver_shifts` : début / fin par le
+  chauffeur, fin automatique à la déconnexion ou à la désactivation du suivi) ; une notification
+  permanente « en service » reste affichée sur le téléphone (service de premier plan Android) ;
+- points envoyés par lots (`location_points`), intervalle `tracking_interval_minutes` (5 par défaut) ;
+- consultation **propriétaire uniquement** (dernière position, trajet du jour ouvert dans Google Maps) ;
+- purge automatique des points de plus de 90 jours (`taxi:purge-locations`, chaque jour à 3 h).
+
 ### 4.9 Synthèse — exemple de novembre (3 taxis)
 
 | Indicateur | Montant |

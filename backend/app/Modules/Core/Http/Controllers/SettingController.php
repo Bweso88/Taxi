@@ -5,6 +5,7 @@ namespace App\Modules\Core\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Modules\Core\Models\AuditLog;
 use App\Modules\Core\Models\Setting;
+use App\Modules\Tracking\Services\Tracking;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,15 @@ class SettingController extends Controller
             Setting::DEFAULT_COMMISSION_RATE => ['sometimes', 'numeric', 'min:0', 'max:100'],
             Setting::COMPANY_NAME => ['sometimes', 'string', 'max:120'],
             Setting::MANAGER_PHONE => ['sometimes', 'nullable', 'string', 'max:30'],
+            Setting::TRACKING_ENABLED => ['sometimes', 'boolean'],
+            Setting::TRACKING_INTERVAL => ['sometimes', 'integer', 'min:1', 'max:60'],
         ]);
+        if (array_key_exists(Setting::TRACKING_ENABLED, $data)) {
+            $data[Setting::TRACKING_ENABLED] = filter_var($data[Setting::TRACKING_ENABLED], FILTER_VALIDATE_BOOLEAN) ? '1' : '0';
+            if ($data[Setting::TRACKING_ENABLED] === '0') {
+                Tracking::closeOpenShifts();
+            }
+        }
         $old = Setting::allValues();
         foreach ($data as $key => $value) {
             Setting::put($key, $value === null ? null : (string) $value);

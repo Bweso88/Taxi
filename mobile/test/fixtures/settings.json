@@ -2,6 +2,8 @@
  "data": {
   "default_commission_rate": "25",
   "company_name": "TAXI MANAGER",
-  "manager_phone": null
+  "manager_phone": null,
+  "tracking_enabled": "0",
+  "tracking_interval_minutes": "5"
  }
 }

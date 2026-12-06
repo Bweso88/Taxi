@@ -58,6 +58,18 @@ class SettingsScreen extends ConsumerWidget {
                   InfoRow('Taux de commission par défaut', '${s['default_commission_rate']} %'),
                   InfoRow('Téléphone du gestionnaire', '${s['manager_phone'] ?? '—'}'),
                   InfoRow('Devise', 'FCFA (XAF)'),
+                  const Divider(height: 20),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    value: s['tracking_enabled'] == '1',
+                    onChanged: isAdmin ? (v) => _toggleTracking(context, ref, v) : null,
+                    title: const Text('Suivi de position des chauffeurs'),
+                    subtitle: Text(
+                      s['tracking_enabled'] == '1'
+                          ? 'Activé : les chauffeurs partagent leur position pendant leur service (envoi toutes les ${s['tracking_interval_minutes']} min).'
+                          : 'Désactivé : aucune position n\'est envoyée ni enregistrée.',
+                    ),
+                  ),
                   if (isAdmin) ...[
                     const SizedBox(height: 8),
                     SizedBox(
@@ -81,6 +93,30 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Active ou désactive le suivi. Désactiver termine les services en cours.
+  Future<void> _toggleTracking(BuildContext context, WidgetRef ref, bool enable) async {
+    final ok = await confirmAction(
+      context,
+      title: enable ? 'Activer le suivi de position' : 'Désactiver le suivi de position',
+      message: enable
+          ? 'Les chauffeurs verront « Commencer mon service » dans leur application. Ils devront accepter le partage de '
+                'leur position, qui n\'a lieu que pendant le service. Informez-les avant d\'activer.'
+          : 'Les services en cours seront terminés et plus aucune position ne sera enregistrée. Les positions déjà '
+                'enregistrées restent consultables jusqu\'à leur effacement automatique (90 jours).',
+      confirm: enable ? 'Activer' : 'Désactiver',
+    );
+    if (!ok || !context.mounted) return;
+    try {
+      await ref.read(staffRepositoryProvider).updateSettings({'tracking_enabled': enable});
+      ref
+        ..invalidate(_settingsProvider)
+        ..invalidate(sessionProvider);
+      if (context.mounted) showSuccess(context, enable ? 'Suivi activé' : 'Suivi désactivé');
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
   }
 
   Future<void> _editSettings(BuildContext context, WidgetRef ref, Json s) async {

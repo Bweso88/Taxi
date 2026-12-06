@@ -45,7 +45,18 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
     return Scaffold(
       appBar: TmHeader(
         subtitle: '${ref.watch(sessionProvider).value?.role.label ?? ''} · Flotte',
-        trailing: const NotificationBell(),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (isAdmin && (ref.watch(sessionProvider).value?.trackingEnabled ?? false))
+              IconButton(
+                tooltip: 'Taxis en service (positions)',
+                onPressed: () => context.push('/staff/tracking'),
+                icon: const Icon(Icons.location_on_outlined),
+              ),
+            const NotificationBell(),
+          ],
+        ),
         action: isAdmin && _tabs.index < 2
             ? HeaderButton(
                 label: 'Ajouter',

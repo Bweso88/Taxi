@@ -3,6 +3,12 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Android 13+ : autorisation d'afficher les rappels (assurances, vidanges, échéances). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Suivi de position pendant le service (désactivé tant que le propriétaire ne l'active pas). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     <application
         android:label="TAXI MANAGER"
         android:name="${applicationName}"

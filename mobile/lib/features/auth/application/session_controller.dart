@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/push/push_service.dart';
+import '../../tracking/tracking_controller.dart';
 import '../data/auth_repository.dart';
 import '../data/models.dart';
 
@@ -38,6 +39,11 @@ class SessionController extends AsyncNotifier<AppUser?> {
 
   Future<void> logout() async {
     await ref.read(pushServiceProvider).unregister();
+    // Un chauffeur qui se déconnecte en service arrête de partager sa position.
+    final isDriver = state.value?.role == AppRole.driver;
+    if (isDriver && (ref.read(trackingProvider).value?.inShift ?? false)) {
+      await ref.read(trackingProvider.notifier).endShift().catchError((_) {});
+    }
     await _repo.logout().catchError((_) {});
     state = const AsyncData(null);
   }

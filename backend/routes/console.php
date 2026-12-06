@@ -6,6 +6,7 @@ use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
 use App\Modules\Identity\Models\User;
 use App\Modules\Maintenance\Services\ReminderService;
+use App\Modules\Tracking\Services\Tracking;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -72,3 +73,10 @@ Artisan::command('taxi:check-storage', function () {
         return 1;
     }
 })->purpose('Vérifie le stockage des fichiers (justificatifs, photos)');
+
+// Suivi de position : effacement des positions de plus de 90 jours, chaque nuit.
+Artisan::command('taxi:purge-locations', function () {
+    $this->info(Tracking::purge().' position(s) effacée(s).');
+})->purpose('Efface les positions des chauffeurs de plus de 90 jours');
+
+Schedule::command('taxi:purge-locations')->dailyAt('03:00')->timezone('Africa/Brazzaville');

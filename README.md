@@ -127,6 +127,13 @@ dans l'app (cloche).
    `FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n…\n-----END PRIVATE KEY-----\n"` (valeur
    `private_key` copiée telle quelle, entre guillemets). Redéployer.
 
+### Suivi de position des chauffeurs (inactif)
+
+Développé mais **désactivé**. Pour l'activer : propriétaire → **Rapports → Paramètres →
+« Suivi de position des chauffeurs »**. Les chauffeurs voient alors sur leur accueil
+« Commencer mon service » (accord demandé la première fois) ; le propriétaire voit les positions
+via l'icône 📍 de l'écran Flotte. Le désactiver termine les services en cours et masque tout.
+
 ## Les trois distinctions respectées
 
 - **Recettes générées ≠ argent remis** : chaque recette garde les deux montants ; le reste non remis

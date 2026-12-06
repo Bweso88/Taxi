@@ -16,11 +16,19 @@ class Setting extends Model
 
     public const MANAGER_PHONE = 'manager_phone';
 
+    /** Suivi de position des chauffeurs en service : « 0 » (désactivé, par défaut) ou « 1 ». */
+    public const TRACKING_ENABLED = 'tracking_enabled';
+
+    /** Intervalle d'envoi de la position, en minutes. */
+    public const TRACKING_INTERVAL = 'tracking_interval_minutes';
+
     /** Valeurs utilisées tant qu'aucun paramètre n'est enregistré. */
     public const DEFAULTS = [
         self::DEFAULT_COMMISSION_RATE => '25',
         self::COMPANY_NAME => 'TAXI MANAGER',
         self::MANAGER_PHONE => null,
+        self::TRACKING_ENABLED => '0',
+        self::TRACKING_INTERVAL => '5',
     ];
 
     protected $primaryKey = 'key';

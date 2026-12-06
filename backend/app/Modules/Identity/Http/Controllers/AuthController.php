@@ -46,6 +46,7 @@ class AuthController extends Controller
                 'manager_phone' => Setting::get(Setting::MANAGER_PHONE),
                 'default_commission_rate' => Setting::defaultCommissionRate(),
                 'currency' => 'XAF',
+                'tracking_enabled' => Setting::get(Setting::TRACKING_ENABLED) === '1',
             ],
         ];
     }

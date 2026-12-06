@@ -7,6 +7,7 @@ import '../../core/format/formatters.dart';
 import '../../core/theme/tm_colors.dart';
 import '../../core/widgets/ui.dart';
 import '../shared/models.dart';
+import '../tracking/service_card.dart';
 import 'driver_header.dart';
 import 'driver_providers.dart';
 
@@ -61,6 +62,7 @@ class DriverHomeScreen extends ConsumerWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
+                const ServiceCard(),
                 if (driver.currentVehicle != null)
                   SizedBox(
                     width: double.infinity,

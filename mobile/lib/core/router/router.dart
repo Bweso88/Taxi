@@ -32,6 +32,7 @@ import '../../features/staff/creditors/debt_form_screen.dart';
 import '../../features/staff/schedules/insurance_form_screen.dart';
 import '../../features/staff/schedules/notifications_screen.dart';
 import '../../features/staff/shell/staff_shell.dart';
+import '../../features/tracking/tracking_screen.dart';
 
 /// Redirection pure (testable) selon l'état de session et le rôle.
 String? redirectFor(AsyncValue<AppUser?> session, String location) {
@@ -124,6 +125,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/staff/settings', builder: (_, _) => const SettingsScreen()),
       GoRoute(path: '/staff/repairs', builder: (_, _) => const RepairsScreen()),
       GoRoute(path: '/staff/notifications', builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: '/staff/tracking', builder: (_, _) => const TrackingScreen()),
       GoRoute(
         path: '/staff/vehicles/:id/insurance',
         builder: (_, s) => InsuranceFormScreen(vehicleId: _id(s)!),

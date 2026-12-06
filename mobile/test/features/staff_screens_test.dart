@@ -102,6 +102,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Taux de commission par défaut'), findsOneWidget);
+    expect(find.text('Suivi de position des chauffeurs'), findsOneWidget); // désactivé par défaut
+    await tester.scrollUntilVisible(find.text('Comptes du personnel'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('Comptes du personnel'), findsOneWidget);
   });
 

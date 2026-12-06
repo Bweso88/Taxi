@@ -75,6 +75,9 @@ Map<String, Json Function()> driverRoutes() => {
   '/me/revenues': () => fixture('me_revenues'),
   '/me/finances': () => fixture('me_finances'),
   '/me/vehicle': () => fixture('me_vehicle'),
+  '/me/tracking': () => {
+    'data': {'enabled': false, 'consented': false, 'interval_minutes': 5, 'shift': null},
+  },
 };
 
 Future<void> initFrench() async {
@@ -88,6 +91,7 @@ Future<ProviderContainer> pumpWithApi(
   Widget child,
   FakeApiClient api, {
   bool loggedIn = true,
+  List overrides = const [],
 }) async {
   await initFrench();
   tester.view.physicalSize = const Size(1170, 2532);
@@ -97,7 +101,11 @@ Future<ProviderContainer> pumpWithApi(
   final storage = InMemoryTokenStorage();
   if (loggedIn) await storage.write('test-token');
   final container = ProviderContainer(
-    overrides: [apiClientProvider.overrideWithValue(api), tokenStorageProvider.overrideWithValue(storage)],
+    overrides: [
+      apiClientProvider.overrideWithValue(api),
+      tokenStorageProvider.overrideWithValue(storage),
+      ...overrides,
+    ],
   );
   addTearDown(container.dispose);
 
