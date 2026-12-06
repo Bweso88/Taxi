@@ -524,6 +524,7 @@ class Alert {
     required this.type,
     required this.severity,
     required this.title,
+    this.key = '',
     this.detail,
     this.amount,
     this.vehicleId,
@@ -534,6 +535,7 @@ class Alert {
     type: j['type'] as String,
     severity: j['severity'] as String,
     title: j['title'] as String,
+    key: (j['key'] ?? '') as String,
     detail: j['detail'] as String?,
     amount: j['amount'] == null ? null : asInt(j['amount']),
     vehicleId: j['vehicle_id'] == null ? null : asInt(j['vehicle_id']),
@@ -543,6 +545,9 @@ class Alert {
   final String type;
   final String severity;
   final String title;
+
+  /// Clé stable de l'alerte (masquage par l'utilisateur).
+  final String key;
   final String? detail;
   final int? amount;
   final int? vehicleId;
@@ -606,7 +611,9 @@ List<T> mapList<T>(Object? list, T Function(Json) fromJson) => [
   for (final item in (list as List? ?? const [])) fromJson((item as Map).cast<String, dynamic>()),
 ];
 
-Json asJson(Object? value) => (value as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{};
+/// Objet JSON ; une liste vide (ex. « [] » renvoyé par PHP pour un tableau associatif vide) ou une
+/// valeur absente donnent un objet vide au lieu de faire planter l'écran.
+Json asJson(Object? value) => value is Map ? value.cast<String, dynamic>() : <String, dynamic>{};
 
 /// Liste JSON, qu'elle soit renvoyée telle quelle ou enveloppée dans `{ "data": [...] }`.
 List<Object?> unwrapList(Object? value) => switch (value) {

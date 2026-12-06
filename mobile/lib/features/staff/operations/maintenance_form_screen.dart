@@ -63,6 +63,7 @@ class _MaintenanceFormScreenState extends ConsumerState<MaintenanceFormScreen> w
   late String _type = widget.type ?? 'oil_change';
   DateTime _date = DateTime.now();
   DateTime? _nextDue;
+  bool _restore = true;
 
   Future<void> _save() async {
     final ok = await submit(() async {
@@ -79,6 +80,12 @@ class _MaintenanceFormScreenState extends ConsumerState<MaintenanceFormScreen> w
         'next_due_on': _nextDue == null ? null : isoDate(_nextDue!),
         'next_due_mileage': parseIntOrNull(_nextKm.text),
       });
+      final vehicle = (ref.read(vehiclesProvider).value ?? const <Vehicle>[])
+          .where((v) => v.id == _vehicleId)
+          .firstOrNull;
+      if (_restore && vehicle != null && vehicle.isDown) {
+        await ref.read(staffRepositoryProvider).changeVehicleStatus(vehicle.id, 'active', reason: 'Après intervention');
+      }
     });
     if (ok && mounted) {
       refreshFinancialData(ref);
@@ -180,6 +187,14 @@ class _MaintenanceFormScreenState extends ConsumerState<MaintenanceFormScreen> w
           onChanged: (d) => setState(() => _nextDue = d),
         ),
         NumberField(controller: _nextKm, label: 'Kilométrage', suffix: 'km'),
+        if ((ref.watch(vehiclesProvider).value ?? const <Vehicle>[]).any((v) => v.id == _vehicleId && v.isDown))
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            value: _restore,
+            onChanged: (v) => setState(() => _restore = v ?? false),
+            title: const Text('Remettre le taxi en service'),
+            subtitle: const Text('Le taxi est actuellement immobilisé'),
+          ),
         PrimaryButton(label: 'Enregistrer', loading: loading, onPressed: _save),
       ],
     );

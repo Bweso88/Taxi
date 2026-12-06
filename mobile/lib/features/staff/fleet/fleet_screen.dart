@@ -23,7 +23,6 @@ class FleetScreen extends ConsumerStatefulWidget {
 class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProviderStateMixin {
   late final _tabs = TabController(length: 4, vsync: this);
   String _search = '';
-  String _filter = 'all';
 
   @override
   void initState() {
@@ -112,7 +111,7 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
       final matches =
           _search.isEmpty ||
           '${v.plateNumber} ${v.brand} ${v.model} ${v.currentDriver?.label ?? ''}'.toLowerCase().contains(_search);
-      final status = switch (_filter) {
+      final status = switch (ref.watch(fleetFilterProvider)) {
         'active' => v.status == 'active',
         'late' => (v.stats['outstanding'] ?? 0) > 0,
         'down' => v.isDown,
@@ -140,8 +139,8 @@ class _FleetScreenState extends ConsumerState<FleetScreen> with SingleTickerProv
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
                       label: Text(label),
-                      selected: _filter == key,
-                      onSelected: (_) => setState(() => _filter = key),
+                      selected: ref.watch(fleetFilterProvider) == key,
+                      onSelected: (_) => ref.read(fleetFilterProvider.notifier).set(key),
                     ),
                   ),
               ],

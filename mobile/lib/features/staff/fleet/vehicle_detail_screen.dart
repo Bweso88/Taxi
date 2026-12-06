@@ -13,6 +13,7 @@ import '../../shared/models.dart';
 import '../../shared/staff_repository.dart';
 import '../shell/staff_providers.dart';
 import 'fleet_screen.dart';
+import 'vehicle_status_sheet.dart';
 
 typedef VehicleSheet = ({Vehicle vehicle, Json financials, Json history, List<MaintenanceRecord> maintenance});
 
@@ -118,6 +119,34 @@ class _Body extends ConsumerWidget {
             ],
           ),
         ),
+        if (v.isDown) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(color: TmColors.errorContainer, borderRadius: BorderRadius.circular(10)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Ce taxi est ${v.statusLabel.toLowerCase()}.',
+                  style: const TextStyle(fontWeight: FontWeight.w600, color: TmColors.onErrorContainer),
+                ),
+                if (canOperate) ...[
+                  const Text(
+                    'Une fois réparé, remettez-le en service : les jours d\'immobilisation s\'arrêtent.',
+                    style: TextStyle(fontSize: 13, color: TmColors.onErrorContainer),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: () => setVehicleStatus(context, ref, v, 'active'),
+                    icon: const Icon(Icons.check_circle),
+                    label: const Text('Remettre en service'),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
         if (canOperate) ...[
           const SizedBox(height: 12),
           Wrap(
@@ -141,8 +170,8 @@ class _Body extends ConsumerWidget {
               ),
               ActionChip(
                 avatar: const Icon(Icons.swap_horiz, size: 18),
-                label: const Text('Statut'),
-                onPressed: () => _changeStatus(context, ref, v),
+                label: const Text('Changer l\'état'),
+                onPressed: () => showVehicleStatusSheet(context, ref, v),
               ),
               if (isAdmin && v.status != 'sold')
                 ActionChip(
@@ -299,62 +328,6 @@ class _Body extends ConsumerWidget {
         'general': 'Frais généraux',
       }[g] ??
       g;
-
-  Future<void> _changeStatus(BuildContext context, WidgetRef ref, Vehicle v) async {
-    const statuses = {
-      'active': 'En activité',
-      'broken': 'En panne',
-      'maintenance': 'En maintenance',
-      'immobilized': 'Immobilisé',
-      'sold': 'Vendu',
-    };
-    final reason = TextEditingController();
-    final selected = await showModalBottomSheet<String>(
-      context: context,
-      useRootNavigator: true,
-      showDragHandle: true,
-      isScrollControlled: true,
-      builder: (sheet) => Padding(
-        padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.viewInsetsOf(sheet).bottom + 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text('Changer le statut', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 4),
-            const Text(
-              "Panne, maintenance et immobilisation ouvrent une période d'immobilisation ; le retour en activité la clôture.",
-              style: TextStyle(color: TmColors.textMuted, fontSize: 13),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: reason,
-              decoration: const InputDecoration(labelText: 'Motif (facultatif)'),
-            ),
-            const SizedBox(height: 8),
-            for (final e in statuses.entries)
-              if (e.key != v.status && (e.key != 'sold' || isAdmin))
-                ListTile(
-                  title: Text(e.value),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.pop(sheet, e.key),
-                ),
-          ],
-        ),
-      ),
-    );
-    if (selected == null || !context.mounted) return;
-    try {
-      await ref
-          .read(staffRepositoryProvider)
-          .changeVehicleStatus(v.id, selected, reason: reason.text.trim().isEmpty ? null : reason.text.trim());
-      ref.invalidate(vehicleSheetProvider(v.id));
-      refreshFinancialData(ref);
-      if (context.mounted) showSuccess(context, 'Statut mis à jour');
-    } catch (e) {
-      if (context.mounted) showError(context, e);
-    }
-  }
 
   Future<void> _assign(BuildContext context, WidgetRef ref, Vehicle v) async {
     final drivers = await ref.read(driversProvider.future);

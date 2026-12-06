@@ -15,6 +15,16 @@ class StaffPeriod extends Notifier<String> {
   void set(String period) => state = period;
 }
 
+/// Filtre de la liste des véhicules (Flotte) : all, active, late, down. Réglable depuis le tableau de bord.
+final fleetFilterProvider = NotifierProvider<FleetFilter, String>(FleetFilter.new);
+
+class FleetFilter extends Notifier<String> {
+  @override
+  String build() => 'all';
+
+  void set(String value) => state = value;
+}
+
 final dashboardProvider = FutureProvider.autoDispose<Json>(
   (ref) => ref.watch(staffRepositoryProvider).dashboard(ref.watch(staffPeriodProvider)),
 );

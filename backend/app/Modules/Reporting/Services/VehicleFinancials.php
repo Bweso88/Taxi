@@ -30,7 +30,8 @@ class VehicleFinancials
             ...$totals,
             'worked_days' => $workedDays,
             'downtime_days' => (int) $downtimeDays,
-            'expenses_by_group' => $this->summary->expensesByGroup($from, $to, ['vehicle_id' => $vehicle->id]),
+            // Objet JSON même vide (« {} » et non « [] »).
+            'expenses_by_group' => (object) $this->summary->expensesByGroup($from, $to, ['vehicle_id' => $vehicle->id])->all(),
             'daily_revenue' => $this->summary->dailyRevenue($from, $to, ['vehicle_id' => $vehicle->id]),
         ];
     }

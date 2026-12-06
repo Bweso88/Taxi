@@ -9,6 +9,7 @@ import '../../../core/widgets/charts.dart';
 import '../../../core/widgets/ui.dart';
 import '../../auth/application/session_controller.dart';
 import '../../shared/models.dart';
+import '../../shared/staff_repository.dart';
 import '../operations/new_operation_sheet.dart';
 import '../schedules/notifications_screen.dart';
 import '../schedules/schedule_providers.dart';
@@ -30,7 +31,7 @@ class DashboardScreen extends ConsumerWidget {
         action: (user?.canOperate ?? false)
             ? HeaderButton(
                 label: 'Opération',
-                onPressed: () => showNewOperationSheet(context, isAdmin: user?.isAdmin ?? false),
+                onPressed: () => showNewOperationSheet(context, ref, isAdmin: user?.isAdmin ?? false),
               )
             : null,
       ),
@@ -95,7 +96,10 @@ class _DashboardBody extends ConsumerWidget {
               value: '${k['vehicles_active']} / ${k['vehicles_total']}',
               icon: Icons.local_taxi,
               color: TmColors.primary,
-              onTap: () => context.go('/staff/fleet'),
+              onTap: () {
+                ref.read(fleetFilterProvider.notifier).set('active');
+                context.go('/staff/fleet');
+              },
             ),
             KpiCard(
               label: 'Dettes chauffeurs',
@@ -109,6 +113,10 @@ class _DashboardBody extends ConsumerWidget {
               value: '${k['vehicles_down']} taxi${asInt(k['vehicles_down']) > 1 ? 's' : ''}',
               icon: Icons.build,
               color: TmColors.warning,
+              onTap: () {
+                ref.read(fleetFilterProvider.notifier).set('down');
+                context.go('/staff/fleet');
+              },
             ),
             KpiCard(
               label: 'Dettes entreprise',
@@ -171,25 +179,52 @@ class _DashboardBody extends ConsumerWidget {
           'Alertes prioritaires',
           trailing: alerts.isEmpty
               ? const StatusBadge('Aucune', tone: Tone.success)
-              : StatusBadge('${alerts.length} alerte${alerts.length > 1 ? 's' : ''}', tone: Tone.error),
+              : TextButton.icon(
+                  onPressed: () => _dismiss(context, ref, alerts.map((a) => a.key).toList()),
+                  icon: const Icon(Icons.clear_all, size: 18),
+                  label: const Text('Tout effacer'),
+                ),
         ),
+        if (alerts.isNotEmpty)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 8),
+            child: Text(
+              'Glissez une alerte sur le côté pour la masquer. Elle revient si la situation change.',
+              style: TextStyle(fontSize: 12, color: TmColors.textMuted),
+            ),
+          ),
         if (alerts.isEmpty)
-          const Panel(
-            child: Text('Tout est en ordre.', style: TextStyle(color: TmColors.textMuted)),
+          Panel(
+            child: Row(
+              children: [
+                const Expanded(
+                  child: Text('Tout est en ordre.', style: TextStyle(color: TmColors.textMuted)),
+                ),
+                if (asInt(data['alerts_hidden']) > 0)
+                  TextButton(
+                    onPressed: () => _restore(context, ref),
+                    child: Text('Réafficher (${asInt(data['alerts_hidden'])})'),
+                  ),
+              ],
+            ),
           ),
         for (final a in alerts)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: AlertBanner(
-              title: a.title,
-              detail: a.detail,
-              trailing: a.amount == null ? null : fcfa(a.amount!),
-              tone: switch (a.severity) {
-                'critical' => Tone.error,
-                'warning' => Tone.warning,
-                _ => Tone.info,
-              },
-              onTap: () => _openAlert(context, a),
+          Dismissible(
+            key: ValueKey('alert-${a.key}-${a.title}'),
+            onDismissed: (_) => _dismiss(context, ref, [a.key]),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: AlertBanner(
+                title: a.title,
+                detail: a.detail,
+                trailing: a.amount == null ? null : fcfa(a.amount!),
+                tone: switch (a.severity) {
+                  'critical' => Tone.error,
+                  'warning' => Tone.warning,
+                  _ => Tone.info,
+                },
+                onTap: () => _openAlert(context, a),
+              ),
             ),
           ),
         const SizedBox(height: 12),
@@ -235,6 +270,26 @@ class _DashboardBody extends ConsumerWidget {
           ),
       ],
     );
+  }
+
+  /// Masque des alertes (les données ne sont pas effacées).
+  Future<void> _dismiss(BuildContext context, WidgetRef ref, List<String> keys) async {
+    try {
+      await ref.read(staffRepositoryProvider).dismissAlerts(keys);
+      ref.invalidate(dashboardProvider);
+      if (context.mounted) showSuccess(context, keys.length > 1 ? 'Alertes masquées' : 'Alerte masquée');
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
+  }
+
+  Future<void> _restore(BuildContext context, WidgetRef ref) async {
+    try {
+      await ref.read(staffRepositoryProvider).restoreAlerts();
+      ref.invalidate(dashboardProvider);
+    } catch (e) {
+      if (context.mounted) showError(context, e);
+    }
   }
 
   void _openAlert(BuildContext context, Alert a) {

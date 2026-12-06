@@ -10,6 +10,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
     Route::get('maintenance/summary', [MaintenanceController::class, 'summary']);
     Route::post('vehicles/{vehicle}/maintenance', [MaintenanceController::class, 'store']);
     Route::get('alerts', [MaintenanceController::class, 'alerts']);
+    Route::post('alerts/dismiss', [MaintenanceController::class, 'dismissAlerts']);
+    Route::post('alerts/restore', [MaintenanceController::class, 'restoreAlerts']);
 
     Route::get('oil-changes', [ScheduleController::class, 'oilChanges']);
     Route::patch('vehicles/{vehicle}/oil-schedule', [ScheduleController::class, 'setOilDay']);

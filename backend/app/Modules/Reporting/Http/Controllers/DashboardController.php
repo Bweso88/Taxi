@@ -13,6 +13,6 @@ class DashboardController extends Controller
     {
         abort_unless($request->user()->isStaff(), 403);
 
-        return response()->json(['data' => $dashboard->build($request->period(), $request->filters())]);
+        return response()->json(['data' => $dashboard->build($request->period(), $request->filters(), $request->user())]);
     }
 }

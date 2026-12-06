@@ -1,10 +1,12 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/tm_colors.dart';
+import '../fleet/vehicle_status_sheet.dart';
 
 /// Feuille « Nouvelle opération » : accès rapide aux saisies du quotidien.
-Future<void> showNewOperationSheet(BuildContext context, {required bool isAdmin}) {
+Future<void> showNewOperationSheet(BuildContext context, WidgetRef ref, {required bool isAdmin}) {
   return showModalBottomSheet<void>(
     context: context,
     useRootNavigator: true,
@@ -58,6 +60,10 @@ Future<void> showNewOperationSheet(BuildContext context, {required bool isAdmin}
                 'Vidange, réparation, pneus…',
                 () => go('/staff/maintenance/new'),
               ),
+              _tile(Icons.swap_horiz, 'État d\'un taxi', 'En panne, en maintenance, remettre en service…', () {
+                Navigator.pop(sheet);
+                pickVehicleAndChangeStatus(context, ref);
+              }),
             ],
           ),
         ),

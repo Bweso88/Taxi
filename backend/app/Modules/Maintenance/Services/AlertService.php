@@ -13,6 +13,7 @@ use App\Modules\Fleet\Enums\DriverStatus;
 use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
+use App\Modules\Identity\Models\User;
 use App\Modules\Maintenance\Enums\MaintenanceType;
 use App\Modules\Maintenance\Models\MaintenanceRecord;
 use App\Modules\Payroll\Models\DriverPayroll;
@@ -20,6 +21,7 @@ use App\Modules\Revenue\Enums\RevenueStatus;
 use App\Modules\Revenue\Models\DailyRevenue;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Alertes calculées à partir des données (aucune alerte stockée ne peut devenir obsolète).
@@ -32,6 +34,28 @@ class AlertService
     public const MAINTENANCE_KM_AHEAD = 1000;
 
     public const LICENSE_DAYS_AHEAD = 30;
+
+    /** Alertes de l'utilisateur, sans celles qu'il a masquées. */
+    public function forUser(User $user): Collection
+    {
+        $hidden = DB::table('alert_dismissals')->where('user_id', $user->id)->pluck('alert_key')->flip();
+
+        return $this->all()->reject(fn ($a) => $hidden->has($a['key']))->values();
+    }
+
+    /** @param list<string> $keys */
+    public function dismiss(User $user, array $keys): int
+    {
+        $rows = collect($keys)->unique()->map(fn ($k) => ['user_id' => $user->id, 'alert_key' => $k, 'dismissed_at' => now()])->all();
+        DB::table('alert_dismissals')->insertOrIgnore($rows);
+
+        return count($rows);
+    }
+
+    public function restore(User $user): void
+    {
+        DB::table('alert_dismissals')->where('user_id', $user->id)->delete();
+    }
 
     public function all(): Collection
     {
@@ -76,7 +100,7 @@ class AlertService
 
         return $vehicles->map(fn (Vehicle $v) => $this->alert('missing_revenue', 'warning',
             "Recette non déclarée · {$v->plate_number}",
-            'Aucune recette pour hier ('.$v->currentAssignment->driver->fullName().')', vehicleId: $v->id));
+            'Aucune recette pour hier ('.$v->currentAssignment->driver->fullName().')', vehicleId: $v->id, keyExtra: $yesterday));
     }
 
     public function pendingDeclarations(): Collection
@@ -222,8 +246,14 @@ class AlertService
                 ($d->license_expires_on->isPast() ? 'Expiré le ' : 'Expire le ').$d->license_expires_on->format('d/m/Y'), driverId: $d->id));
     }
 
-    private function alert(string $type, string $severity, string $title, string $detail, ?int $amount = null, ?int $vehicleId = null, ?int $driverId = null): array
+    /**
+     * Clé stable d'une alerte : elle change quand la situation change (autre date, autre montant),
+     * ce qui fait réapparaître une alerte masquée.
+     */
+    private function alert(string $type, string $severity, string $title, string $detail, ?int $amount = null, ?int $vehicleId = null, ?int $driverId = null, string $keyExtra = ''): array
     {
-        return compact('type', 'severity', 'title', 'detail', 'amount') + ['vehicle_id' => $vehicleId, 'driver_id' => $driverId];
+        $key = sha1(implode('|', [$type, $vehicleId, $driverId, $detail, $amount, $keyExtra]));
+
+        return compact('type', 'severity', 'title', 'detail', 'amount', 'key') + ['vehicle_id' => $vehicleId, 'driver_id' => $driverId];
     }
 }

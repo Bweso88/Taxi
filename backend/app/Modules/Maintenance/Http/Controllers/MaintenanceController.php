@@ -56,6 +56,24 @@ class MaintenanceController extends Controller
     {
         abort_unless($request->user()->isStaff(), 403);
 
-        return response()->json(['data' => $alerts->all()]);
+        return response()->json(['data' => $alerts->forUser($request->user())]);
+    }
+
+    /** Masque des alertes pour l'utilisateur (sans rien effacer des données). */
+    public function dismissAlerts(Request $request, AlertService $alerts): JsonResponse
+    {
+        abort_unless($request->user()->isStaff(), 403);
+        $data = $request->validate(['keys' => ['required', 'array', 'max:500'], 'keys.*' => ['string', 'size:40']]);
+
+        return response()->json(['dismissed' => $alerts->dismiss($request->user(), $data['keys'])]);
+    }
+
+    /** Réaffiche toutes les alertes masquées par l'utilisateur. */
+    public function restoreAlerts(Request $request, AlertService $alerts): JsonResponse
+    {
+        abort_unless($request->user()->isStaff(), 403);
+        $alerts->restore($request->user());
+
+        return response()->json(['data' => $alerts->forUser($request->user())]);
     }
 }

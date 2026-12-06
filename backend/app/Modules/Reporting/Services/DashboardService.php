@@ -11,6 +11,7 @@ use App\Modules\Fleet\Enums\DriverStatus;
 use App\Modules\Fleet\Enums\VehicleStatus;
 use App\Modules\Fleet\Models\Driver;
 use App\Modules\Fleet\Models\Vehicle;
+use App\Modules\Identity\Models\User;
 use App\Modules\Maintenance\Services\AlertService;
 use App\Modules\Payroll\Models\DriverPayroll;
 use Carbon\CarbonImmutable;
@@ -24,7 +25,7 @@ class DashboardService
 
     public function __construct(private FinanceSummary $summary, private AlertService $alerts) {}
 
-    public function build(Period $period, array $filters = []): array
+    public function build(Period $period, array $filters = [], ?User $user = null): array
     {
         $today = CarbonImmutable::today();
         $month = $this->summary->totals($period->startDate(), $period->endDate(), $filters);
@@ -85,7 +86,8 @@ class DashboardService
                 'name' => $d->fullName(),
                 ...$perDriver[$d->id],
             ])->sortByDesc('revenue')->values(),
-            'alerts' => $this->alerts->all()->take(10)->values(),
+            'alerts' => ($user ? $this->alerts->forUser($user) : $this->alerts->all())->take(10)->values(),
+            'alerts_hidden' => $user ? DB::table('alert_dismissals')->where('user_id', $user->id)->count() : 0,
         ];
     }
 

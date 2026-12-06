@@ -18,6 +18,11 @@ class StaffRepository {
 
   Future<List<Alert>> alerts() async => mapList((await _api.get('/alerts'))['data'], Alert.fromJson);
 
+  /// Masque des alertes pour l'utilisateur connecté (les données ne sont pas modifiées).
+  Future<void> dismissAlerts(List<String> keys) => _api.post('/alerts/dismiss', {'keys': keys});
+
+  Future<void> restoreAlerts() => _api.post('/alerts/restore');
+
   Future<Json> report(String type, String period) async =>
       asJson((await _api.get('/reports/$type', query: {'period': period}))['data']);
 
